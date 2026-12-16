@@ -2,9 +2,11 @@
 
 A single-company booking service for finding available rooms, managing reservations and handling changes. **Phase: Explore.** The owner selected the stack. MVP boundaries and formal specifications are pending. There is no application to run, build, lint or test yet.
 
+Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest checkpoint, branch and next review. This public learning repository uses synthetic data. Never include real credentials, employee data or recovery links.
+
 ## Project map
 
-- [Product and policies](docs/exploration/product.md) and [remaining decisions](docs/exploration/open-questions.md)
+- [Product](docs/exploration/product.md), [boundary scenarios](docs/exploration/edge-cases.md), [security](docs/exploration/security.md) and [remaining decisions](docs/exploration/open-questions.md)
 - [Architecture](docs/exploration/architecture.md), [decision records](docs/decisions/README.md) and [GRID design system](docs/exploration/design-system.md)
 - [Testing and traceability](docs/exploration/testing.md), [environments](docs/exploration/infrastructure.md) and [Git workflow](docs/exploration/git-workflow.md)
 

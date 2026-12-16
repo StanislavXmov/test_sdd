@@ -24,11 +24,11 @@ Validate untrusted requests on the server. Use Zod for data shape and local cons
 
 Use half-open timestamp ranges for bookings. Evaluate PostgreSQL exclusion constraints with GiST on room plus interval and organizer plus interval. Confirm operator support and extension permissions for the chosen identifier types. Use reviewed SQL migrations and test against real PostgreSQL.
 
-Cancellation must release availability while preserving history. Early completion needs an explicit effective end policy. Do not rely on a background status update or an availability pre-check alone to prevent races. Test concurrent creation, rescheduling, room deactivation and account blocking. Plan transaction boundaries for cancellations, notifications and audit records before Apply.
+Keep scheduled times and use actual early completion to release the remaining interval immediately. Quarter-hour alignment still applies to new starts. Use [optimistic concurrency](../decisions/0006-concurrency.md) for stale edits and recheck significant changes in bulk previews. Verify both room and organizer conflicts on writes. Specify audit, notification and transaction boundaries before Apply.
 
 ## Browser, API and sessions
 
-Serve the web client and /api on the same origin. Use PostgreSQL-backed sessions and an opaque random session ID in an HttpOnly, Secure, SameSite=Lax cookie. Check CSRF tokens and Origin on state changes. Working limits are 30 minutes idle and 12 hours absolute. Allow concurrent sessions. Logout revokes the current session. Blocking or resetting a password revokes all sessions. Enforce revocation on the server even when the client misses an event. See [access decision](../decisions/0002-access.md).
+Serve the web client and /api on the same origin. Use PostgreSQL-backed sessions and an opaque random session ID in an HttpOnly, Secure, SameSite=Lax cookie. Check CSRF tokens and Origin on state changes. Allow concurrent sessions. Logout revokes the current session. Apply [authorization policies](../decisions/0005-security.md) and [session rules](security.md) to requests and live streams. Server revocation remains authoritative when an event is missed.
 
 ## Frontend data flow
 

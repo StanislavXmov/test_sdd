@@ -14,7 +14,19 @@ Pin Node.js, pnpm and database image versions. Use one pnpm lockfile for the app
 
 Planned commands include `pnpm infra:up`, `pnpm infra:down`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm dev`, `pnpm storybook` and `pnpm verify`. They are design targets only. Publish tested instructions in the root README once implemented.
 
-Plan multi-stage builds. Serve static assets at / and forward /api, including SSE, on the same origin. Check streaming without proxy buffering and verify HTTPS cookie behavior. Exercise migrations, readiness, persistence across restart, backup and isolated restore. Resolve rollback and recovery objectives before release. No automated production deployment or external hosting is in scope. See [CI policy](git-workflow.md).
+Plan multi-stage builds. Serve static assets at / and forward /api, including SSE, on the same origin. Check streaming without proxy buffering and verify HTTPS cookie behavior. Exercise migrations, readiness, persistence across restart and rollback. No automated production deployment or external hosting is in scope. See [CI policy](git-workflow.md).
+
+## Secrets by environment
+
+Use ignored local environment files for development, ephemeral test credentials, GitHub Actions Secrets for CI and Docker Compose secrets for production rehearsal. Protect host files and separate values across environments. Validate required configuration with Zod and fail startup on missing secrets. No working defaults. Exclude secrets from the client bundle, image layers, Git, logs and build artifacts. Plan a manual rotation procedure and immediately revoke and replace exposed values.
+
+## Backup and recovery plan
+
+Target RPO is six hours and RTO is one hour. Both are unverified. Schedule PostgreSQL custom-format dumps every six hours while running and before production migrations. Encrypt, verify integrity, record outcomes and rotate after 30 days. Keep archives outside the data volume and keys separate from archives. The local host remains a single point of failure.
+
+Rehearse pg_restore weekly against an isolated database. Account for cluster roles separately. Invalidate restored sessions and one-time tokens before exposing the service. Document the age of the latest valid backup, restore duration, integrity checks and any missed schedules. Plan an independent storage location before corporate use. See [ADR 0007](../decisions/0007-recovery.md) and [retention](security.md).
+
+Proposed pnpm commands are `db:backup`, `db:restore`, `db:backup:list`, `db:backup:verify` and `db:backup:rotate`. No backup jobs exist yet.
 
 ## Observability
 

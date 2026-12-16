@@ -8,6 +8,9 @@ These records capture owner choices during Explore on 2026-12-16. Accepted means
 | [0002](0002-access.md) | Same-origin sessions and account activation | Accepted |
 | [0003](0003-browser.md) | Browser state, GRID and live updates | Accepted |
 | [0004](0004-delivery.md) | Verification and deployment model | Accepted |
+| [0005](0005-security.md) | Authorization and privileged actions | Accepted |
+| [0006](0006-concurrency.md) | Concurrent edits and bulk confirmation | Accepted |
+| [0007](0007-recovery.md) | Backup and recovery | Accepted |
 
 ## Maintenance
 

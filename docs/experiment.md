@@ -36,3 +36,12 @@ The owner authorized updating the discovery documents, adding ADRs and committin
 - **Timing.** The workspace check began at 20:42:59 MSK. The first file inventory after drafting the ADRs was at 20:45:04 MSK. This partial interval includes tool waits. Total planning time, token usage and separate specification maintenance effort remain unavailable.
 - **Handoff.** Earlier notes still described temporary credentials and periodic refresh. The updated product and architecture notes now cover link activation and SSE with fallback polling. No application measurements or regression results exist.
 - **Next.** Resume with [security and edge cases](exploration/open-questions.md), confirm MVP boundaries and plan change decomposition before Propose.
+
+## 2026-12-16 | Explore checkpoint 3
+
+Owner authorized documentation, local commit and push on `docs/explore-checkpoint-2`. See [current handoff](../PROJECT_STATUS.md). This entry supersedes the earlier next steps. No OpenSpec change or application work was authorized.
+
+- Counted 10 security selections (44–52 including 49.1) and 14 boundary decisions (53.1–53.14). These 24 replies exclude publication approval. They do not measure verified scenario coverage.
+- Recovery link validity changed from 24 hours to one hour. First activation remains 24 hours. Required equipment expanded from search filters to saved requirements and notifications. Business-record cleanup automation was deferred. These are pre-implementation refinements.
+- The workspace check began at 21:12:51 MSK. The interim inventory at 21:14:47 MSK preceded final review and publication. Total active planning time and actual token counts are unavailable. No application rework, regression, specification maintenance or mismatch measurement is available.
+- Handoff risk identified in the previous snapshot: the decision queue and summary still described resolved questions and the old link lifetime. The new status page directs the next session to the MVP audit. Record whether a fresh session reconstructs scope, pending decisions and approval boundaries without repeating resolved questions.

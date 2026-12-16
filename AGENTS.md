@@ -4,7 +4,7 @@ Evaluate OpenSpec during AI-assisted MVP development and later business rule cha
 
 ## Resume
 
-Current phase is Explore for a single-company meeting room booking service. Use the [project map](README.md) and latest [handoff](docs/experiment.md). Resume at [pending decisions](docs/exploration/open-questions.md) with security and boundary cases.
+Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) and check the current branch and working tree. This public educational project is in Explore for a single-company meeting room booking service. Use synthetic data only. The next task is the final MVP audit, followed by roadmap planning. Read the [project map](README.md) and only the relevant topic files. Do not restart the discovery questionnaire.
 
 Treat discovery notes as planning context. When a change is authorized, move agreed behavior into OpenSpec scenarios and technical decisions into design.md. Replace overlapping notes with references as specifications become authoritative. Do not treat option selections as approval to implement.
 
@@ -26,4 +26,4 @@ Follow the [Git workflow](docs/exploration/git-workflow.md). Obtain explicit aut
 
 Prefer simple, cohesive modules, clear names and minimal dependencies. Avoid speculative abstractions and duplication. Validate untrusted input and keep secrets out of files and logs. Preserve existing work. No destructive actions, commits or pushes without explicit permission.
 
-Update the experiment log at phase transitions and handoffs. Distinguish proposals from approvals. Never infer metrics from missing observations.
+Update PROJECT_STATUS.md at handoffs with the current phase, approvals, outstanding decisions and next action. Update the experiment log at phase transitions and handoffs. Distinguish proposals from approvals. Never infer metrics from missing observations.

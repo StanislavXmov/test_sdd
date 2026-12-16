@@ -14,6 +14,18 @@ For each change, enumerate requirement and scenario headings from its OpenSpec d
 | Revoked session | Block a user with two active sessions. Verify both lose server access even if SSE disconnects. |
 | One-time activation | Exercise expiry, replacement, replay and concurrent redemption. Check logs for token leakage using synthetic data. |
 
+## Checkpoint 3 regression cases
+
+Use synthetic fixtures and a controlled clock for [boundary decisions](edge-cases.md). Include the last allowed day, exact quarter-hour versus one second later, early completion, a meeting in progress during account blocking and a capacity reduction with conflicting bookings. Verify equipment loss notifications, duration-preserving transfers and grouped list isolation.
+
+Race two stale edits, replace one booking in a preview without changing the count, retry a bulk action and attempt simultaneous last-admin demotions. Check persisted state and event counts. Test activation and reset separately at their distinct expiry boundaries, unblocking before first activation and CLI recovery reissue.
+
+## Basic security automation
+
+The owner selected the basic security toolset for the public repository. Plan pnpm audit, Gitleaks, ESLint security rules, Vitest and Supertest for [access policies](security.md). Cover throttling across restarts, silent SSE traffic during idle expiry, role revocation, reauthentication and restricted response fields. Keep reports free of secrets. No automatic scanner or merge gate is currently configured. Confirm severity thresholds before enabling CI.
+
+Dedicated container scanning, mandatory CodeQL, SBOM generation and Dependabot automation are outside this baseline. The broader standard test strategy below still applies.
+
 ## Layers and targets
 
 - Vitest covers logic, shared schemas and time boundaries. Testing Library exercises user interactions and form errors.
