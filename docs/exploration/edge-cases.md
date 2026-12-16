@@ -1,6 +1,6 @@
-# Booking and account scenarios | Explore checkpoint 3
+# Booking and account scenarios | Explore checkpoint 4
 
-This index preserves the owner's fourteen decisions for the MVP audit. Use [product policies](product.md) and [security decisions](security.md) alongside these scenarios. The examples below have not been executed.
+This index preserves the owner's fourteen decisions for the MVP audit. Use [product policies](product.md) and [security decisions](security.md) alongside these scenarios. Apply [D1–D5](mvp-audit.md) alongside these decisions, especially for recovery, blocked recipients, equipment edits, field visibility and bulk confirmation. The examples below have not been executed.
 
 ## Time and availability
 
@@ -23,7 +23,7 @@ Store optional required equipment per booking. Prefill from search filters and a
 
 ### 53.7. Destructive operation preview
 
-Before room deactivation or account blocking, show affected bookings and current meeting information. Recheck identities and material changes at confirmation, including replacements with an unchanged count. If changed, retain the reason, refresh the preview and require confirmation again. A newly active meeting prevents room deactivation. Account blocking follows 53.4.
+Before room deactivation or account blocking, show affected bookings and current meeting information. Recheck identities and material changes at confirmation, including replacements with an unchanged count. If changed, retain the reason and internal comment, refresh the preview and require confirmation again. A newly active meeting prevents room deactivation. Account blocking follows 53.4.
 
 Apply the operation and related cancellations atomically. Roll back failures and prevent duplicate notifications on retries. Audit each affected booking.
 

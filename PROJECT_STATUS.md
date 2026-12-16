@@ -1,20 +1,19 @@
-# Project status | Explore checkpoint 3
+# Project status | Explore checkpoint 4
 
-**2026-12-16 · Branch `docs/explore-checkpoint-2` · Next action: final MVP audit.**
+**2026-12-16 · Branch `docs/explore-checkpoint-2` · Next action — obtain permission to propose step 01.**
 
-This branch contains checkpoint 3. Check `git status -sb` and `git log -1 --oneline` before resuming. Do not assume that master includes this snapshot.
+Start with `git status -sb` and `git log -1 --oneline`. This checkpoint is local. Do not assume master or origin includes it.
 
-## What is settled
+## Settled scope
 
-The owner selected an internal single-company meeting room service for employees and administrators. Discovery covers the product, GRID, stack, security through step 52 and scenarios 53.1–53.14. Seven [ADRs](docs/decisions/README.md) record the rationale. [README](README.md) links to the stack, infrastructure, tests and OpenSpec setup.
+The owner approved the [MVP audit and D1–D5](docs/exploration/mvp-audit.md), milestones A–C and the [24-step roadmap](docs/exploration/roadmap.md) with one active change at a time. Preserve the [product](docs/exploration/product.md), [security baseline](docs/exploration/security.md), [boundary scenarios](docs/exploration/edge-cases.md) and [seven ADRs](docs/decisions/README.md). The [experiment log](docs/experiment.md) records successful fresh-session recovery.
 
-## What is authorized
+## Authorization and inventory
 
-The owner authorized checkpoint documentation, a local commit and a push to this branch. No PR or merge is authorized. No application code, dependencies, operational controls or CI workflow have been implemented. At handoff OpenSpec reported zero active changes and zero durable specs. No proposal, implementation or archive approval exists. Discovery notes are planning evidence until requirements move into OpenSpec.
+Checkpoint 4 documentation and a local commit are authorized. No push, PR, merge, change creation, implementation or archive is authorized. No active changes or durable specs exist at this checkpoint. Application code, application dependencies, operational controls and CI are pending.
 
-## Resume in a fresh chat
+## Resume
 
-1. Follow [AGENTS.md](AGENTS.md). Use Russian for discussion and English for project artifacts. Verify the OpenSpec inventory using README commands.
-2. Read [product](docs/exploration/product.md), [security](docs/exploration/security.md), [edge cases](docs/exploration/edge-cases.md) and the [short decision queue](docs/exploration/open-questions.md). Summarize contradictions, missing acceptance criteria and scope risks. Prioritize decisions that change the MVP. Get owner agreement on the final scope.
-3. Then draft a roadmap of small OpenSpec changes with dependencies and testable outcomes. Defer implementation details to each proposal. Do not start a change or write feature code during this handoff.
-4. Record any missing context or repeated questions in the [experiment log](docs/experiment.md). A successful fresh-chat handoff has yet to be demonstrated.
+1. Follow [AGENTS.md](AGENTS.md) and verify the inventory with [README](README.md) commands. Discuss in Russian and write technical artifacts in English.
+2. Consult the [remaining decisions](docs/exploration/open-questions.md) by step. Do not repeat discovery or the MVP audit.
+3. After explicit permission, use openspec-propose for `initialize-application-workspace` on a planning branch containing this checkpoint. Review the [Git workflow](docs/exploration/git-workflow.md) and [test plan](docs/exploration/testing.md). Present the validated proposal for separate specification approval.

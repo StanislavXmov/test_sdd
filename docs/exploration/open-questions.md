@@ -1,23 +1,20 @@
-# Remaining decisions | Explore checkpoint 3
+# Remaining decisions | Explore checkpoint 4
 
-Use the [scenario index](edge-cases.md) and [security baseline](security.md) as the current discovery record. Do not reopen settled choices. Present a short risk-ranked review to the owner before finalizing MVP scope.
+[D1–D5 and the MVP boundary](mvp-audit.md) are settled. Address the following questions during the relevant [roadmap steps](roadmap.md). These are pending acceptance details.
 
-## Cross-policy questions for the MVP audit
+| Step | Question |
+|---|---|
+| 10 | How should a retry after a lost creation response recover the original result without duplicating a booking? |
+| 11 | How should a cancellation submitted at the transition to In Progress be resolved and reported using server time? |
+| 16 | What happens to sessions and the old password between ordinary reset issuance and redemption? D1 governs emergency recovery only. |
+| 21 | May an administrator block their own account when another active administrator exists? |
+| 19 | Which room metadata changes, including name and location, require organizer notifications? |
+| 13 | How is the inclusive one-year history cutoff calculated in Moscow, including leap days? |
+| 23–24 | Which dataset, request mix, duration and measurement conditions determine performance acceptance? |
 
-1. **Last administrator.** Emergency recovery targets active administrators and supports reissue. If a pending reset changes account status, how can the last administrator obtain a replacement link? Check the active-admin invariant during recovery and role changes.
-2. **Blocked organizer.** Future reservations are cancelled and access is revoked. Should cancellation notifications wait in the inbox for eventual reactivation? No email delivery was selected.
-3. **Equipment removal.** Existing bookings survive equipment loss. Decide whether editing only the title may preserve unmet requirements and how to communicate the mismatch. Transfers must still satisfy saved requirements.
-4. **Visibility.** Decide whether required equipment is visible to peers and which reason fields are safe in notifications and audit entries. Separate the one-year history window from deferred business-data cleanup.
-5. **Preview changes.** Specify which edits require renewed bulk confirmation. Confirm the behavior if a booking starts during account-block or room-deactivation confirmation.
+## Design details by step
 
-## Defer detailed choices to relevant change designs
-
-- Define IP throttling for shared office addresses, privileged confirmation for unblock and link reissue, session activity signaling, local HTTPS and log redaction tests.
-- Specify SSE recovery thresholds, stale slot UX, two-second measurement conditions and handling of missed events.
-- Select OpenAPI integration and drift checks, error formats, database extensions, transactions and event delivery guarantees.
-- Pin tool and image versions, choose a proxy, restrict metrics access, define CI severity gates, rollback and isolated recovery evidence.
-- Set test workload, coverage exclusions, browser matrix and GRID approval workflow. Decide whether GRID foundations belong in the first vertical slice.
-
-## Exit from Explore
-
-Review inclusions, exclusions and risks with the owner. Then propose an ordered roadmap with dependencies and acceptance boundaries. Keep change creation, implementation and archive approvals separate.
+- 01–02. Pin tools and images, define CI thresholds, local HTTPS, OpenAPI integration and drift checks, error formats, GRID review and browser matrix.
+- 03–06, 16–17 and 21. Define redaction tests, shared-office IP limits, activity signaling and privileged confirmation for unblock and link reissue.
+- 10–15 and 18–21. Verify database extension support, transaction boundaries, event guarantees, stale slot UX, SSE recovery thresholds, missed events and two-second measurement conditions.
+- 23–24. Select a proxy, restrict metrics access, define rollback and isolated recovery evidence. Record coverage exclusions as each test suite is introduced.

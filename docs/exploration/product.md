@@ -1,6 +1,6 @@
 # Meeting room booking | Product discovery
 
-Explore checkpoint 3, 2026-12-16. Read the [fourteen boundary decisions](edge-cases.md) and [security policies](security.md) with this overview. The owner selected these directions. The [MVP audit](open-questions.md) and formal change approval are pending.
+Explore checkpoint 4, 2026-12-16. Read the [fourteen boundary decisions](edge-cases.md) and [security policies](security.md) with this overview. The owner selected these directions. The owner approved the [MVP audit](mvp-audit.md). Formal change approvals are pending.
 
 ## Users and outcome
 
@@ -12,7 +12,7 @@ The home page shows one day across rooms. Users can select a free slot or search
 
 - A room has a name, capacity, floor, location, Active or Inactive status, optional description and equipment. The proposed fixed list covers TV, projector, whiteboard, video conferencing, HDMI, USB-C and conference phone.
 - A booking records title, optional description, room, date, start, end and participant count. The system assigns organizer, creation time and status. Count cannot exceed capacity. Required equipment is optional and can be prefilled from search. Preserve it when moving rooms.
-- The organizer and administrators see full details. Other employees see room, date, time and organizer with a busy indicator. Omit title, description and participant count from their API responses as well as the UI.
+- The organizer and administrators see full details. Other employees see room, date, time and organizer with a busy indicator. Omit title, description and participant count from their API responses as well as the UI. Apply [D4](mvp-audit.md) to equipment requirements and administrative reasons.
 
 ## Scheduling rules
 
@@ -63,4 +63,4 @@ Concurrency test candidate — 100 eligible distinct organizers simultaneously r
 
 ## Deferred from the working MVP
 
-Multi-company support, payments, SSO, named invitations, attendance confirmation, configurable booking policies, scheduled room closures, photos, floor maps, weekly and monthly schedules, drag-and-drop, email, push, reminders, audit export and offline access. Revisit scope with the owner before Propose. Automated disposal of business records is also deferred. Technical cleanup and backup rotation remain in scope.
+Multi-company support, payments, SSO, named invitations, attendance confirmation, configurable booking policies, scheduled room closures, photos, floor maps, weekly and monthly schedules, drag-and-drop, email, push, reminders, audit export and offline access. Recurring bookings and external calendar integrations, including Outlook and Google Calendar, are also deferred. Automated disposal of business records is also deferred. Technical cleanup and backup rotation remain in scope.

@@ -1,6 +1,6 @@
 # Security decisions | Explore checkpoint 3
 
-Owner selections from steps 44–52 for the public learning project. These are planning inputs. No controls have been implemented or verified. See [account transitions](edge-cases.md) and [remaining questions](open-questions.md).
+Owner selections from steps 44–52 for the public learning project. These are planning inputs. No controls have been implemented or verified. See [account transitions](edge-cases.md) and [approved cross-policy decisions](mvp-audit.md).
 
 ## 44. Passwords
 
@@ -29,7 +29,7 @@ Use the [same-origin session design](architecture.md). Rotate the session identi
 
 Warn two minutes before idle expiry and offer an explicit continue action. Synchronize logout across tabs. Close associated SSE streams on revocation. A fresh login is required at absolute expiry. A password check older than five minutes requires reauthentication for critical actions. Confirmation cannot extend the absolute lifetime.
 
-Critical actions include role changes, blocking an administrator, initiating another user's password reset and room deactivation with bulk cancellations. Apply the same privileged confirmation policy when issuing account links. See [administrative scenarios](edge-cases.md) for unblock and CLI exceptions to review.
+Critical actions include role changes, blocking an administrator, initiating another user's password reset and room deactivation with bulk cancellations. Apply the same privileged confirmation policy when issuing account links. See [administrative scenarios](edge-cases.md) and [D1](mvp-audit.md) for unblock and emergency CLI recovery.
 
 ## 47. Activation and recovery
 

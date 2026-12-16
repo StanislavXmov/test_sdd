@@ -45,3 +45,11 @@ Owner authorized documentation, local commit and push on `docs/explore-checkpoin
 - Recovery link validity changed from 24 hours to one hour. First activation remains 24 hours. Required equipment expanded from search filters to saved requirements and notifications. Business-record cleanup automation was deferred. These are pre-implementation refinements.
 - The workspace check began at 21:12:51 MSK. The interim inventory at 21:14:47 MSK preceded final review and publication. Total active planning time and actual token counts are unavailable. No application rework, regression, specification maintenance or mismatch measurement is available.
 - Handoff risk identified in the previous snapshot: the decision queue and summary still described resolved questions and the old link lifetime. The new status page directs the next session to the MVP audit. Record whether a fresh session reconstructs scope, pending decisions and approval boundaries without repeating resolved questions.
+
+## 2026-12-16 | Explore checkpoint 4
+
+The owner accepted the fresh-session handoff as successful and authorized documentation and a local commit only. Starting from `95aef94` on `docs/explore-checkpoint-2`, the session reconstructed scope, seven ADRs, decisions 53.1–53.14, pending work and authorization limits from the repository. No prior transcript was needed. No settled discovery question was repeated. The branch name still mentions checkpoint 2, so verify the commit before resuming.
+
+The owner resolved five cross-policy questions [D1–D5](exploration/mvp-audit.md), approved milestones A–C and deferred recurring bookings and external calendars. The owner separately approved the [24-step roadmap](exploration/roadmap.md) and execution principles. [Seven acceptance questions](exploration/open-questions.md) remain for future proposals. No change creation, specification, implementation, archive or publication was authorized.
+
+Node 22.24.0 and OpenSpec 2.4.1 matched the pinned setup. Doctor recognized the project. Both inventories were empty and strict validation had no items to check. This observation concerns repository-based context recovery during Explore. Durable spec maintenance, behavioral coverage, rework and regressions cannot yet be assessed. Full recovery time, separate waiting time and token totals are unavailable.
