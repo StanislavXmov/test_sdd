@@ -26,6 +26,16 @@ Use half-open timestamp ranges for bookings. Evaluate PostgreSQL exclusion const
 
 Cancellation must release availability while preserving history. Early completion needs an explicit effective end policy. Do not rely on a background status update or an availability pre-check alone to prevent races. Test concurrent creation, rescheduling, room deactivation and account blocking. Plan transaction boundaries for cancellations, notifications and audit records before Apply.
 
+## Browser, API and sessions
+
+Serve the web client and /api on the same origin. Use PostgreSQL-backed sessions and an opaque random session ID in an HttpOnly, Secure, SameSite=Lax cookie. Check CSRF tokens and Origin on state changes. Working limits are 30 minutes idle and 12 hours absolute. Allow concurrent sessions. Logout revokes the current session. Blocking or resetting a password revokes all sessions. Enforce revocation on the server even when the client misses an event. See [access decision](../decisions/0002-access.md).
+
+## Frontend data flow
+
+TanStack Router owns typed file routes and validated search parameters for dates, filters and pagination. TanStack Query owns server state. Use React state and context for local UI, TanStack Form with shared Zod schemas for inputs. Keep secrets out of persisted filters. Apply authorization at the API boundary regardless of client route guards.
+
+REST carries reads and writes. One SSE connection per active tab signals booking, room, notification and session changes. Authorize event delivery and omit confidential payloads. Invalidate affected queries, reconnect automatically and refetch after reconnection. Fall back to polling during prolonged outages. The healthy-connection update target is two seconds, pending measurement criteria. See [browser decision](../decisions/0003-browser.md).
+
 ## Verification implications
 
-Proposed checks include shared schema tests, API authorization and redaction tests, migration and concurrency tests, browser journeys and Storybook visual comparisons. Exclude stateful database and load tests from cache reuse when collecting fresh evidence. Tool choices, deployment and performance test conditions remain open.
+See [verification strategy](testing.md) and [deployment and observability](infrastructure.md). Run stateful and load tests without reusing cached results when collecting fresh evidence.

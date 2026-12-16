@@ -4,7 +4,7 @@ Evaluate OpenSpec during AI-assisted MVP development and later business rule cha
 
 ## Resume
 
-Current phase is Explore for a single-company meeting room booking service. Read [product discovery](docs/exploration/product.md), [architecture](docs/exploration/architecture.md), [GRID integration](docs/exploration/design-system.md) and [pending decisions](docs/exploration/open-questions.md). The latest handoff in docs/experiment.md supersedes the initial setup snapshot. Resume with authentication and deployment origin.
+Current phase is Explore for a single-company meeting room booking service. Use the [project map](README.md) and latest [handoff](docs/experiment.md). Resume at [pending decisions](docs/exploration/open-questions.md) with security and boundary cases.
 
 Treat discovery notes as planning context. When a change is authorized, move agreed behavior into OpenSpec scenarios and technical decisions into design.md. Replace overlapping notes with references as specifications become authoritative. Do not treat option selections as approval to implement.
 
@@ -12,7 +12,7 @@ Read README.md for shell setup and commands, docs/experiment.md for handoff, and
 
 - .tools/ pins development tools. .agents/skills/ contains official Codex workflows.
 - openspec/specs/ holds current requirements. openspec/changes/ holds proposed deltas, tasks and design decisions. Preserve history in changes/archive/. Do not duplicate requirements here.
-- Update README with actual run, build, lint, analysis and test commands when the stack is approved.
+- Update README with tested run, build, lint, analysis and test commands as they become available.
 
 ## Workflow
 
@@ -21,6 +21,8 @@ Read README.md for shell setup and commands, docs/experiment.md for handoff, and
 3. Wait for explicit Product Owner approval of the specification before openspec-apply-change. Record approval and scope in the experiment log. Implement only approved tasks in small increments. Check off completed work. Pause affected tasks on contradictions or scope changes and seek resolution.
 4. Verify each scenario against code and automated tests. Cover boundaries, failures and regressions. Run build, tests, lint, static analysis and strict validation. Review logic, security, performance, compatibility and maintainability. Report evidence by requirement, failures, gaps and skipped checks. CLI validation alone cannot verify behavior.
 5. After successful verification and separate explicit owner approval, use openspec-archive-change with spec synchronization. Inspect resulting specs, validate all, update documentation and record results.
+
+Follow the [Git workflow](docs/exploration/git-workflow.md). Obtain explicit authorization for each commit, push and merge. Link significant architecture choices to [ADRs](docs/decisions/README.md) and map every approved scenario to evidence using the [test plan](docs/exploration/testing.md).
 
 Prefer simple, cohesive modules, clear names and minimal dependencies. Avoid speculative abstractions and duplication. Validate untrusted input and keep secrets out of files and logs. Preserve existing work. No destructive actions, commits or pushes without explicit permission.
 

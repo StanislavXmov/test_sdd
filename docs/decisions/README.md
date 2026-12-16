@@ -1,0 +1,14 @@
+# Architecture decision records
+
+These records capture owner choices during Explore on 2026-12-16. Accepted means the direction was selected. Implementation requires a separately approved OpenSpec change.
+
+| ID | Decision | Status |
+|---|---|---|
+| [0001](0001-application.md) | Workspace, service boundaries and persistence | Accepted |
+| [0002](0002-access.md) | Same-origin sessions and account activation | Accepted |
+| [0003](0003-browser.md) | Browser state, GRID and live updates | Accepted |
+| [0004](0004-delivery.md) | Verification and deployment model | Accepted |
+
+## Maintenance
+
+Use the next four-digit identifier and a descriptive filename. Record date, status, context, alternatives, decision and consequences. Mark unresolved choices as Proposed. On replacement, add a new record and link both records using Superseded and Supersedes. Retain the original rationale. Link the relevant OpenSpec change and PR when available. Keep behavior in specifications and change-specific implementation detail in design.md.

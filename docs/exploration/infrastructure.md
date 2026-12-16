@@ -1,0 +1,29 @@
+# Environments and operations | Explore
+
+The owner selected hybrid development and local rehearsal of a production Docker Compose configuration. No application containers, public host or deployment pipeline have been provisioned.
+
+| Environment | Where components run | Isolation |
+|---|---|---|
+| Development | Local Node.js, pnpm, Turborepo, Vite, NestJS and Storybook. PostgreSQL in Compose. | Development data and repeatable fixtures |
+| Integration tests | Test runner with PostgreSQL via Testcontainers | Disposable databases independent of developer data |
+| Production rehearsal | Local Compose stack serving static web assets, reverse proxy, API and PostgreSQL | Dedicated persistent data volume and environment configuration |
+
+## Reproducibility and release rehearsal
+
+Pin Node.js, pnpm and database image versions. Use one pnpm lockfile for the application workspace. The existing npm lockfile under `.tools` belongs to OpenSpec. Provide a secret-free environment example and validate configuration with Zod at startup.
+
+Planned commands include `pnpm infra:up`, `pnpm infra:down`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm dev`, `pnpm storybook` and `pnpm verify`. They are design targets only. Publish tested instructions in the root README once implemented.
+
+Plan multi-stage builds. Serve static assets at / and forward /api, including SSE, on the same origin. Check streaming without proxy buffering and verify HTTPS cookie behavior. Exercise migrations, readiness, persistence across restart, backup and isolated restore. Resolve rollback and recovery objectives before release. No automated production deployment or external hosting is in scope. See [CI policy](git-workflow.md).
+
+## Observability
+
+Use Pino with nestjs-pino, JSON in production and readable local output. Correlate requests and centralized errors by request ID. Keep technical logs separate from the audit trail. Exclude credentials, cookies, tokens, activation and reset URLs, meeting titles and descriptions across proxy, API and CLI logs.
+
+| Planned endpoint | Purpose |
+|---|---|
+| `/api/health/live` | Process liveness |
+| `/api/health/ready` | Application readiness including database connectivity |
+| `/api/metrics` | Restricted Prometheus-compatible exposition |
+
+Track request counts, duration and errors, active SSE connections, connection pool usage, booking conflicts and booking creation latency. Avoid user identifiers and raw URLs as labels. Prometheus server, Grafana, Loki and distributed tracing remain deferred.

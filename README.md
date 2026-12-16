@@ -1,6 +1,14 @@
-# OpenSpec development experiment
+# Meeting room booking | OpenSpec experiment
 
-Explore is active. The Product Owner has yet to select a product, MVP or application stack. There is no application to run, build, lint or test yet.
+A single-company booking service for finding available rooms, managing reservations and handling changes. **Phase: Explore.** The owner selected the stack. MVP boundaries and formal specifications are pending. There is no application to run, build, lint or test yet.
+
+## Project map
+
+- [Product and policies](docs/exploration/product.md) and [remaining decisions](docs/exploration/open-questions.md)
+- [Architecture](docs/exploration/architecture.md), [decision records](docs/decisions/README.md) and [GRID design system](docs/exploration/design-system.md)
+- [Testing and traceability](docs/exploration/testing.md), [environments](docs/exploration/infrastructure.md) and [Git workflow](docs/exploration/git-workflow.md)
+
+The planned pnpm and Turborepo workspace pairs React and Vite with a NestJS REST API and PostgreSQL. Only the OpenSpec tooling below is available today.
 
 ## Windows x64 setup
 

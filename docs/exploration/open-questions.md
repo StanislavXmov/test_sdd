@@ -4,7 +4,7 @@ These are pending questions. Resolve one decision at a time with the Product Own
 
 ## Next discussion
 
-**Authentication and sessions.** Will the browser and API share an origin in production? This affects cookie scope, cross-origin requests and deployment. Compare server-managed sessions and tokens against immediate revocation on account blocking. Define session lifetime, first administrator provisioning, temporary password delivery and recovery before implementation.
+**Security.** What password policy and failed sign-in protections should apply? Then define safe link delivery, session rotation, precise revocation timing, idle timeout behavior during SSE traffic and local HTTPS for secure cookies. The [access model](../decisions/0002-access.md) is selected.
 
 ## Product boundaries to clarify
 
@@ -17,17 +17,17 @@ These are pending questions. Resolve one decision at a time with the Product Own
 | Room changes | What happens when capacity drops below the participant count of an existing booking? If the affected booking count changes after preview, should deactivation require confirmation again? |
 | Administrative changes | Can administrators change duration or only shift the interval? Must a replacement room retain the original equipment? |
 | Privacy | Which reason fields can appear in notifications and audit entries? Define safe redaction for free text and failed login identifiers. |
-| Notifications | Decide refresh latency, retention and whether bulk actions create per-booking or grouped notifications. |
+| Notifications | Define retention, grouping for bulk actions and how to measure the two-second SSE target. |
 | Records | Determine retention for audit events, inactive accounts and booking history. Clarify access to historical schedules. |
 
 ## Architecture and verification
 
-- Select frontend state management, data fetching, form handling, calendar refresh and stale-view conflict behavior.
+- Decide SSE reconnect and polling thresholds, conflict UX and handling of concurrent edits.
 - Choose OpenAPI integration and contract drift checks. Define API errors and validation boundaries.
 - Confirm database extensions, transaction boundaries and failure handling for audit and notification writes.
-- Agree on security controls, logging, monitoring, backups and restoration expectations.
-- Select runtime versions, Docker setup, CI/CD, deployment topology, migration process and rollback strategy.
-- Select test tools, representative dataset, workload mix, duration and measurement environment for [performance targets](product.md).
+- Define log retention, redaction tests, metrics access and backup recovery objectives.
+- Pin runtime and image versions, choose a reverse proxy, define migration and rollback procedures and CI triggers.
+- Define representative data, workload mix, duration, coverage exclusions and measurement environment for [test targets](testing.md).
 - Confirm supported browser versions, device coverage, accessibility criteria and visual approval workflow for [GRID](design-system.md).
 
 ## Before Propose

@@ -26,3 +26,13 @@ The owner authorized documenting discovery. Read the [product](exploration/produ
 | Handoff | Initial setup notes predate product selection. Use this entry for current context. No agent transition measured. |
 
 OpenSpec inventory at handoff contained no changes or durable specs. No implementation or archive approval was given. Record future clarification counts per resolved question, separately from discovery replies.
+
+## 2026-12-16 | Explore checkpoint 2
+
+The owner authorized updating the discovery documents, adding ADRs and committing locally. No push, merge, application implementation or OpenSpec change was requested. The inventory still contains no changes or durable specs.
+
+- **Decisions.** Four [ADRs](decisions/README.md) group the selected architecture. See the [test plan](exploration/testing.md), [infrastructure](exploration/infrastructure.md) and [Git workflow](exploration/git-workflow.md).
+- **Discovery evidence.** Counted 14 additional option selections from deployment origin through local production rehearsal, excluding documentation approval. One explicit revision replaced temporary passwords with single-use links before implementation. This is a planning revision, with no code rework to measure.
+- **Timing.** The workspace check began at 20:42:59 MSK. The first file inventory after drafting the ADRs was at 20:45:04 MSK. This partial interval includes tool waits. Total planning time, token usage and separate specification maintenance effort remain unavailable.
+- **Handoff.** Earlier notes still described temporary credentials and periodic refresh. The updated product and architecture notes now cover link activation and SSE with fallback polling. No application measurements or regression results exist.
+- **Next.** Resume with [security and edge cases](exploration/open-questions.md), confirm MVP boundaries and plan change decomposition before Propose.
