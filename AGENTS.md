@@ -4,6 +4,10 @@ Evaluate OpenSpec during AI-assisted MVP development and later business rule cha
 
 ## Resume
 
+Current phase is Explore for a single-company meeting room booking service. Read [product discovery](docs/exploration/product.md), [architecture](docs/exploration/architecture.md), [GRID integration](docs/exploration/design-system.md) and [pending decisions](docs/exploration/open-questions.md). The latest handoff in docs/experiment.md supersedes the initial setup snapshot. Resume with authentication and deployment origin.
+
+Treat discovery notes as planning context. When a change is authorized, move agreed behavior into OpenSpec scenarios and technical decisions into design.md. Replace overlapping notes with references as specifications become authoritative. Do not treat option selections as approval to implement.
+
 Read README.md for shell setup and commands, docs/experiment.md for handoff, and openspec/config.yaml for schema guidance. Run `openspec.cmd list --json` and `openspec.cmd list --specs`. Read relevant specs, the active change and its approval record before editing. Missing approval means pending.
 
 - .tools/ pins development tools. .agents/skills/ contains official Codex workflows.
