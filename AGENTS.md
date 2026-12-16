@@ -1,0 +1,23 @@
+# Project instructions
+
+Evaluate OpenSpec during AI-assisted MVP development and later business rule changes. Communicate in Russian. Write code, identifiers and technical artifacts in English.
+
+## Resume
+
+Read README.md for shell setup and commands, docs/experiment.md for handoff, and openspec/config.yaml for schema guidance. Run `openspec.cmd list --json` and `openspec.cmd list --specs`. Read relevant specs, the active change and its approval record before editing. Missing approval means pending.
+
+- .tools/ pins development tools. .agents/skills/ contains official Codex workflows.
+- openspec/specs/ holds current requirements. openspec/changes/ holds proposed deltas, tasks and design decisions. Preserve history in changes/archive/. Do not duplicate requirements here.
+- Update README with actual run, build, lint, analysis and test commands when the stack is approved.
+
+## Workflow
+
+1. Use openspec-explore to establish users, outcomes, constraints, risks, alternatives and exclusions. The Product Owner decides scope and critical architecture.
+2. Use openspec-propose for significant changes. Follow CLI instructions and prepare proposal.md, design.md, testable spec scenarios and tasks.md. Record decisions, alternatives and consequences in design.md. Run `openspec.cmd validate <change-id> --strict`. Present the plan.
+3. Wait for explicit Product Owner approval of the specification before openspec-apply-change. Record approval and scope in the experiment log. Implement only approved tasks in small increments. Check off completed work. Pause affected tasks on contradictions or scope changes and seek resolution.
+4. Verify each scenario against code and automated tests. Cover boundaries, failures and regressions. Run build, tests, lint, static analysis and strict validation. Review logic, security, performance, compatibility and maintainability. Report evidence by requirement, failures, gaps and skipped checks. CLI validation alone cannot verify behavior.
+5. After successful verification and separate explicit owner approval, use openspec-archive-change with spec synchronization. Inspect resulting specs, validate all, update documentation and record results.
+
+Prefer simple, cohesive modules, clear names and minimal dependencies. Avoid speculative abstractions and duplication. Validate untrusted input and keep secrets out of files and logs. Preserve existing work. No destructive actions, commits or pushes without explicit permission.
+
+Update the experiment log at phase transitions and handoffs. Distinguish proposals from approvals. Never infer metrics from missing observations.
