@@ -56,16 +56,26 @@ Node 22.24.0 and OpenSpec 2.4.1 matched the pinned setup. Doctor recognized the 
 
 ## 2026-12-17 | Propose 01
 
-The owner requested Propose for [initialize-application-workspace](../openspec/changes/initialize-application-workspace/proposal.md) on top of checkpoint 4 (`64e8e03`). Specification approval and Apply remain pending. The initial inventories were empty. OpenSpec reported all four planning artifacts complete. Both strict change and inventory validation passed. Two delta specs contain six requirements and thirteen scenarios. All twelve tasks remain open. No application behavior has been tested.
+The owner requested Propose for [initialize-application-workspace](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) on top of checkpoint 4 (`64e8e03`). Specification approval and Apply remain pending. The initial inventories were empty. OpenSpec reported all four planning artifacts complete. Both strict change and inventory validation passed. Two delta specs contain six requirements and thirteen scenarios. All twelve tasks remain open. No application behavior has been tested.
 
 Observed planning interval from the workspace check to strict validation was 18:28:03–18:30:16 MSK, including tool waits. Separate waiting time, active effort and token totals are unavailable. Review the proposed probe timeout, local transport and CI policy before implementation.
 
 ## 2026-12-17 | Change 01 approved
 
-The Product Owner approved [initialize-application-workspace](../openspec/changes/initialize-application-workspace/proposal.md) as recorded in `dc22610`, including the design, application-workspace and service-health deltas (six requirements, thirteen scenarios) and twelve tasks. Scope covers workspace setup, local database migrations, the web shell, health endpoints, contracts and baseline verification in development and CI. The local branch `change/initialize-application-workspace` starts at that revision. Strict validation passed again. Apply has not started and no behavioral evidence exists yet.
+The Product Owner approved [initialize-application-workspace](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) as recorded in `dc22610`, including the design, application-workspace and service-health deltas (six requirements, thirteen scenarios) and twelve tasks. Scope covers workspace setup, local database migrations, the web shell, health endpoints, contracts and baseline verification in development and CI. The local branch `change/initialize-application-workspace` starts at that revision. Strict validation passed again. Apply has not started and no behavioral evidence exists yet.
 
 ## 2026-12-17 | Apply 01 and local verification
 
 The owner explicitly requested Apply. The observed interval from workspace inspection to CLI confirmation of all twelve tasks was 18:39:11–18:55:16 MSK. It includes setup, permission waits, implementation and testing. Separate active durations, waiting totals and token usage are unavailable. No scope revisions were requested.
 
 Docker startup and sandbox access required retries. The first database outage test used an unavailable Testcontainers method. Switching the test to Docker CLI resolved that failure. The [verification report](verification/initialize-application-workspace.md) maps thirteen scenarios to evidence, including the limits of local workflow checks. All ten automated tests passed on a clean source checkout. Hosted CI is pending. The owner authorized a separate local implementation commit on 2026-12-17. Publication and archive approval remain pending.
+
+## 2026-12-17 | Hosted verification 01
+
+The owner authorized the push, PR and CI check. After REST creation failed with HTTP 500, GitHub CLI created [draft PR #1](https://github.com/StanislavXmov/test_sdd/pull/1) against master. The [verify](https://github.com/StanislavXmov/test_sdd/actions/runs/50097018627/job/154458274173) job passed in 80 seconds for PR head 670c2a4. GitHub warned about the Node 20 runtime target of checkout and setup-node v4. Archive and merge await separate approval.
+
+## 2026-12-17 | Archive 01
+
+The owner authorized archiving Change 01 with spec synchronization. The [archive](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) retains all planning artifacts and metadata. Only relative links in the archived design needed adjustment. Both new durable specs passed strict validation. Purpose and requirement bodies matched the deltas across six requirements and thirteen scenarios. No active changes remain.
+
+The local post-archive pnpm verify run passed lint, type checks, builds and all ten automated tests. The observed interval from the first archive check at 19:12:51 MSK through the test start at 19:14:03 MSK includes tool waits. Vitest reported 12.37 seconds. Active maintenance time is unavailable. The owner subsequently authorized a separate archive commit and push to PR #1. Merge approval remains pending.

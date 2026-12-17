@@ -1,6 +1,6 @@
 # Meeting room booking | OpenSpec experiment
 
-A single-company booking service for finding available rooms, managing reservations and handling changes. [Change 01](openspec/changes/initialize-application-workspace/proposal.md) provides the application workspace and health checks. See [local verification](docs/verification/initialize-application-workspace.md).
+A single-company booking service for finding available rooms, managing reservations and handling changes. [Change 01](openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) provides the application workspace and health checks. See [local verification](docs/verification/initialize-application-workspace.md).
 
 ## Application prerequisites
 
@@ -21,6 +21,8 @@ Install Chromium with `pnpm exec playwright install chromium --only-shell`. Run 
 GitHub Actions runs frozen installation, verification, strict OpenSpec validation, Gitleaks and `pnpm audit --audit-level high` on pull requests and master pushes. Secret findings, high or critical vulnerabilities and scanner errors fail CI. Review lower severities separately.
 
 ## Project map
+
+- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md) and [service health](openspec/specs/service-health/spec.md)
 
 - [Approved MVP audit](docs/exploration/mvp-audit.md) and [24-step roadmap](docs/exploration/roadmap.md)
 

@@ -1,6 +1,6 @@
 # Change 01 verification | 2026-12-17
 
-Revision for every row: the implementation snapshot based on approved plan `dc22610` on branch `change/initialize-application-workspace`. An isolated temporary Git index and checkout-index reproduced the pending files before commit. Identify the implementation commit with `git log -1 --diff-filter=A -- apps/api/src/health.ts`. Repeat the checks against the committed revision before archive. Hosted CI remains pending.
+Revision for every row: the implementation snapshot based on approved plan `dc22610` on branch `change/initialize-application-workspace`. An isolated temporary Git index and checkout-index reproduced the pending files before commit. Identify the implementation commit with `git log -1 --diff-filter=A -- apps/api/src/health.ts`. Repeat the checks against the committed revision before archive. Hosted CI passed for head 670c2a4 in [draft PR #1](https://github.com/StanislavXmov/test_sdd/pull/1) via [verify](https://github.com/StanislavXmov/test_sdd/actions/runs/50097018627/job/154458274173) (80 seconds).
 
 ## Reproduction and evidence
 
@@ -25,7 +25,7 @@ Windows x64, Node 22.24.0, pnpm 11.1.1, Docker Desktop Linux engine 27.4.0, Post
 | Explicit database migrations | Unavailable migration target | H | Pass, nonzero exit with redaction |
 | Verification workflow | Healthy revision | [Verification runner](../../scripts/verify.mjs), D, H | Pass, fresh checks with isolated database |
 | Verification workflow | Failed gate | W | Pass, TS2322 stopped verification at typecheck |
-| Verification workflow | CI policy | C, [workflow](../../.github/workflows/verify.yml) | Local structure passed, hosted triggers untested |
+| Verification workflow | CI policy | C, [workflow](../../.github/workflows/verify.yml) | Local structure and hosted PR run passed, master push untested |
 | Process liveness | Database outage | D | Pass, 200 with no-store during pause |
 | Database readiness | Successful probe | D | Pass, 200 with strict body |
 | Database readiness | Failed or stalled probe | D, H | Pass, 503 during pause, acquisition and query share deadline |
@@ -35,5 +35,5 @@ Windows x64, Node 22.24.0, pnpm 11.1.1, Docker Desktop Linux engine 27.4.0, Post
 
 - Compose stop and restart preserved a synthetic sentinel of 42. The actual root commands `pnpm infra:up`, `pnpm db:migrate`, `pnpm dev`, and `pnpm infra:down` worked using disposable environment variables. The proxy returned ready. No persistent development credentials were created.
 - Gitleaks v8.24.2 reported no findings in six commits or the clean source checkout. A missing scan directory returned exit 1. `pnpm audit --audit-level high` exited 0 with six moderate findings affecting esbuild, uuid, minimatch and glob. Review compatible upgrades. ESLint 9 emitted a deprecation warning during install.
-- Strict OpenSpec validation passed. No earlier durable scenarios exist. No failing local scenarios remain. Hosted GitHub Actions, full Linux verification, coverage percentages and release workload measurements are unavailable. The CI test checks the workflow declaration. A hosted run is still needed to verify trigger execution and permissions.
+- Strict OpenSpec validation passed. No earlier durable scenarios exist. No failing local scenarios remain. The Linux PR workflow passed. The master push trigger, coverage percentages and release workload measurements remain unverified. GitHub reported that checkout and setup-node v4 were forced to run on Node 24.
 - Review found a test harness incompatibility with the installed Testcontainers API. The corrected test pauses only its own container using Docker CLI and resumes it in a finally block. Public responses expose fixed statuses only. The database deadline includes waiting for a connection. Local HTTP is limited to loopback before authentication work.
