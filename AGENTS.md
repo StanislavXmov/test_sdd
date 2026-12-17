@@ -4,7 +4,7 @@ Evaluate OpenSpec during AI-assisted MVP development and later business rule cha
 
 ## Resume
 
-Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) and check the current branch and working tree. This public educational project is in Explore for a single-company meeting room booking service. Use synthetic data only. The MVP audit and roadmap are approved. Obtain explicit permission before proposing roadmap step 01. Read the [project map](README.md) and only the relevant topic files. Do not restart the discovery questionnaire.
+Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) and check the current branch and working tree. This public educational project is a single-company meeting room booking service. Use synthetic data only. The MVP audit and roadmap are approved. Check the latest approval record before starting another change. Read the [project map](README.md) and only the relevant topic files. Do not restart the discovery questionnaire.
 
 Treat discovery notes as planning context. When a change is authorized, move agreed behavior into OpenSpec scenarios and technical decisions into design.md. Replace overlapping notes with references as specifications become authoritative. Do not treat option selections as approval to implement.
 

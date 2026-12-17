@@ -1,0 +1,28 @@
+name: Workspace verification
+on:
+  pull_request:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENSPEC_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@11.1.1 @fission-ai/openspec@2.4.1
+      - run: pnpm install --frozen-lockfile
+      - run: openspec validate --all --strict
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git /repo --redact
+      - run: pnpm audit --audit-level high
+      - run: pnpm exec playwright install --with-deps chromium --only-shell
+      - run: pnpm verify

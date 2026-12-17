@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "name": "@rooms/web",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@rooms/contracts": "workspace:*",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^8"
+  }
+}

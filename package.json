@@ -1,0 +1,31 @@
+{
+  "private": true,
+  "version": "0.0.0",
+  "name": "rooms",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": "22.24.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint apps packages scripts",
+    "dev": "turbo run dev",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:migrate": "pnpm --filter @rooms/api migrate",
+    "test": "vitest run",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "turbo": "^2",
+    "eslint": "^9",
+    "typescript-eslint": "^8",
+    "eslint-plugin-security": "^3",
+    "vitest": "^4",
+    "@types/node": "^22",
+    "playwright": "^1",
+    "yaml": "^2"
+  }
+}

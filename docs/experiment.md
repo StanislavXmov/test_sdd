@@ -59,3 +59,13 @@ Node 22.24.0 and OpenSpec 2.4.1 matched the pinned setup. Doctor recognized the 
 The owner requested Propose for [initialize-application-workspace](../openspec/changes/initialize-application-workspace/proposal.md) on top of checkpoint 4 (`64e8e03`). Specification approval and Apply remain pending. The initial inventories were empty. OpenSpec reported all four planning artifacts complete. Both strict change and inventory validation passed. Two delta specs contain six requirements and thirteen scenarios. All twelve tasks remain open. No application behavior has been tested.
 
 Observed planning interval from the workspace check to strict validation was 18:28:03–18:30:16 MSK, including tool waits. Separate waiting time, active effort and token totals are unavailable. Review the proposed probe timeout, local transport and CI policy before implementation.
+
+## 2026-12-17 | Change 01 approved
+
+The Product Owner approved [initialize-application-workspace](../openspec/changes/initialize-application-workspace/proposal.md) as recorded in `dc22610`, including the design, application-workspace and service-health deltas (six requirements, thirteen scenarios) and twelve tasks. Scope covers workspace setup, local database migrations, the web shell, health endpoints, contracts and baseline verification in development and CI. The local branch `change/initialize-application-workspace` starts at that revision. Strict validation passed again. Apply has not started and no behavioral evidence exists yet.
+
+## 2026-12-17 | Apply 01 and local verification
+
+The owner explicitly requested Apply. The observed interval from workspace inspection to CLI confirmation of all twelve tasks was 18:39:11–18:55:16 MSK. It includes setup, permission waits, implementation and testing. Separate active durations, waiting totals and token usage are unavailable. No scope revisions were requested.
+
+Docker startup and sandbox access required retries. The first database outage test used an unavailable Testcontainers method. Switching the test to Docker CLI resolved that failure. The [verification report](verification/initialize-application-workspace.md) maps thirteen scenarios to evidence, including the limits of local workflow checks. All ten automated tests passed on a clean source checkout. Hosted CI is pending. The owner authorized a separate local implementation commit on 2026-12-17. Publication and archive approval remain pending.
