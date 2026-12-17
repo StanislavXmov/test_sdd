@@ -93,3 +93,19 @@ The workspace observation at 19:34:12 MSK through initial strict validation at 1
 ## 2026-12-17 | Change 02 specification approved
 
 The Product Owner approved the [GRID foundations specification](../openspec/changes/establish-grid-foundations/specs/grid-foundations/spec.md) after confirming the existing [design](../openspec/changes/establish-grid-foundations/design.md) uses local shadcn/ui components backed by Base UI and styled with GRID through Tailwind CSS. This clarification required no scope change. The five requirements and twelve scenarios cover isolated Storybook previews, shared styling, the primary MD button, labeled field and readable Russian samples. The local change branch starts at c1fc2dd. All eleven tasks remain open. Apply has not started. Visual references await separate review in task 4.2.
+
+## 2026-12-17 | Apply 02
+
+The owner requested Apply for the approved GRID foundations scope. First timed implementation observation at 19:48:31 MSK. Handoff observation at 21:08:57 MSK includes tool and approval waits. Separate waiting, active implementation, spec maintenance and token totals are unavailable. The React skill informed direct imports and derived control states. No measured attribution is available.
+
+[Local verification](verification/establish-grid-foundations.md) maps all twelve scenarios and the Change 01 regressions. Display line height and focus targeting needed correction before review. A broken token fixture failed the gate as intended. The Windows suite passed before the final Linux-only change from element to full-page capture. The Linux browser matrix then passed with all 20 candidate widths checked. No baseline is accepted yet. Task 4.2 awaits owner review. No implementation commit, hosted run or archive.
+
+## 2026-12-17 | GRID visual approval
+
+The Product Owner approved the 20 Linux reference images presented for task 4.2. Resumed Apply at 21:12:50 MSK. Approval covers the 360 and 1440 px views with packaged fonts. No commit, publication or archive authorization.
+
+Apply completed at the 21:16:14 MSK handoff observation including waits. OpenSpec reported all_done (11/11). The isolated mismatch failed as intended. All 20 approved PNGs matched on Linux. Windows frozen install and uncached verification passed again, including 80 catalog cases and 11 Vitest tests. All three OpenSpec items passed strict validation. Separate active time and token totals are unavailable. Hosted CI remains pending.
+
+## 2026-12-17 | Change 02 implementation commit
+
+The owner authorized one local implementation commit with the approved visual references. Publication, PR creation and archive remain pending.

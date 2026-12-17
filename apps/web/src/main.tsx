@@ -13,7 +13,10 @@ function App() {
       setMessage('Сервис доступен')
     }).catch(() => setMessage('Сервис временно недоступен'))
   }, [])
-  return <section><h1>Переговорные</h1><p role="status">{message}</p></section>
+  return <section className="border-l-4 border-accent pl-space-16">
+    <h1 className="display">Переговорные</h1>
+    <p className="label mt-space-8" role="status">{message}</p>
+  </section>
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
