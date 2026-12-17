@@ -7,6 +7,9 @@
     "node": "22.24.0"
   },
   "scripts": {
+    "storybook": "pnpm --filter @rooms/web exec storybook dev --host 127.0.0.1 --port 6006",
+    "storybook:build": "pnpm --filter @rooms/web exec storybook build --quiet",
+    "storybook:test": "node apps/web/catalog.mjs",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "eslint apps packages scripts",

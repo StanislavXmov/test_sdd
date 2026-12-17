@@ -10,7 +10,8 @@ Treat discovery notes as planning context. When a change is authorized, move agr
 
 Read README.md for shell setup and commands, docs/experiment.md for handoff, and openspec/config.yaml for schema guidance. Run `openspec.cmd list --json` and `openspec.cmd list --specs`. Read relevant specs, the active change and its approval record before editing. Missing approval means pending.
 
-- .tools/ pins development tools. .agents/skills/ contains official Codex workflows.
+- .tools/ pins development tools. .agents/skills/ contains OpenSpec workflows and project skills.
+- From step 02, use [vercel-react-best-practices](.agents/skills/vercel-react-best-practices/SKILL.md) when writing or reviewing React components and Storybook examples. Apply guidance relevant to the Vite client. Skip Next.js-specific rules and preserve approved OpenSpec scenarios, GRID and ADRs.
 - openspec/specs/ holds current requirements. openspec/changes/ holds proposed deltas, tasks and design decisions. Preserve history in changes/archive/. Do not duplicate requirements here.
 - Update README with tested run, build, lint, analysis and test commands as they become available.
 

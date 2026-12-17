@@ -15,7 +15,18 @@ export async function smoke() {
       await page.goto(origin)
       assert.equal((await ready).status(), 200)
       await page.getByRole('heading', { name: 'Переговорные' }).waitFor()
-      await page.getByText('Сервис доступен').waitFor()
+      await page.getByRole('status').filter({ hasText: 'Сервис доступен' }).waitFor()
+      await checkTypography(page)
     } finally { await browser.close() }
   } finally { await web.close() }
+}
+
+export async function checkTypography(page) {
+  for (const [selector, family, weight] of [['.display', 'Space Grotesk', '700'], ['.label', 'Inter', '500']]) {
+    const style = await page.locator(selector).first().evaluate(node => {
+      const { color, fontFamily, fontWeight } = getComputedStyle(node)
+      return [color, fontFamily.split(',')[0].replaceAll('"', ''), fontWeight]
+    })
+    assert.deepEqual(style, ['rgb(16, 16, 16)', family, weight])
+  }
 }

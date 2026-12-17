@@ -14,6 +14,14 @@ Run `pnpm infra:up`, `pnpm db:migrate` and `pnpm dev` in order. Open http://127.
 
 Public GET probes at `/api/health/live` and `/api/health/ready` indicate process liveness and database connectivity. Readiness returns 503 on failure or a two-second acquisition and query timeout. It does not check the schema. Use loopback HTTP only for this anonymous shell.
 
+## GRID catalog
+
+With the same Node and pnpm versions, run `pnpm install --frozen-lockfile` and `pnpm storybook`. Open http://127.0.0.1:6006. Run `pnpm storybook:build` to generate apps/web/storybook-static. Neither command needs Docker, an environment file or the API.
+
+Run `pnpm storybook:test` after the static build and Chromium installation. The same browser checks run in `pnpm verify` and GitHub Actions. Linux also requires exact PNG matches against [20 approved views](apps/web/baselines) at 360 and 1440 px with packaged fonts. A mismatch saves the actual image in `test-results/grid` and fails the gate. Windows runs the interaction, layout and accessibility checks only for the catalog.
+
+For a new visual review, run `node apps/web/catalog.mjs --capture` on Linux with the matching Playwright Chromium version. This separate command writes candidates to `test-results/grid` without comparing or replacing approved images. Review differences with the Product Owner before updating references. See [Change 02 evidence](docs/verification/establish-grid-foundations.md).
+
 ## Verification
 
 Install Chromium with `pnpm exec playwright install chromium --only-shell`. Run `pnpm verify` for fresh lint, type checking, builds, Vitest, contract comparison, isolated PostgreSQL and Chromium tests. Stop development servers first to free ports 3000 and 5173. Tests use Docker and the pnpm store populated during installation. Run `pnpm lint`, `pnpm typecheck`, `pnpm build` and then `pnpm test` for individual checks. Tests use compiled API and contracts.
@@ -22,7 +30,7 @@ GitHub Actions runs frozen installation, verification, strict OpenSpec validatio
 
 ## Project map
 
-- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md) and [service health](openspec/specs/service-health/spec.md)
+- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md), [GRID foundations](openspec/specs/grid-foundations/spec.md) and [service health](openspec/specs/service-health/spec.md)
 
 - [Approved MVP audit](docs/exploration/mvp-audit.md) and [24-step roadmap](docs/exploration/roadmap.md)
 

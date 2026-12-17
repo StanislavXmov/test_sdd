@@ -1,8 +1,8 @@
-# Project status | Change 01 archived
+# Project status | Change 02 archived
 
-**2026-12-17 · Branch `change/initialize-application-workspace` · Next action — review the final PR #1 checks before requesting merge approval.**
+**2026-12-17 · Branch `change/establish-grid-foundations` · Next action — verify the archive revision in PR #2 before requesting merge approval for [Change 02](openspec/changes/archive/2026-12-17-establish-grid-foundations/proposal.md).**
 
-Start with `git status -sb` and `git log -1 --oneline`. Implementation 670c2a4 is published in [draft PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
+Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
 ## Settled scope
 
@@ -10,10 +10,10 @@ The owner approved the [MVP audit and D1–D5](docs/exploration/mvp-audit.md), m
 
 ## Authorization and inventory
 
-The owner approved Change 01 at `dc22610`, requested Apply and authorized a separate local implementation commit. All 12 tasks are checked. Local verification and strict validation passed. Six moderate audit findings remain. The [archive](openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) preserves the planning artifacts. Two durable specs cover six requirements and thirteen scenarios. No changes are active. The owner authorized branch publication and PR creation. The owner authorized archiving, committing and pushing the archive to the PR branch. Merge requires separate approval.
+Change 01 is merged. Three durable specs cover eleven requirements and twenty-five scenarios. No changes are active. The owner approved the [Change 02 specification](openspec/specs/grid-foundations/spec.md) on 2026-12-17. Use shadcn/ui with Base UI and GRID styling per [ADR 0003](docs/decisions/0003-browser.md). Apply authorized on 2026-12-17. All eleven tasks complete. The owner approved the 20 Linux visual baselines on 2026-12-17. See [verification](docs/verification/establish-grid-foundations.md). The owner authorized one local implementation commit. [Draft PR #2](https://github.com/StanislavXmov/test_sdd/pull/2) is open against master. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50124858836) passed for 3aa8de1. The owner authorized local archive with spec synchronization. The owner authorized the archive commit, push to PR #2 and CI verification. Merge awaits separate approval.
 
 ## Resume
 
 1. Follow [AGENTS.md](AGENTS.md) and verify the inventory with [README](README.md) commands. Discuss in Russian and write technical artifacts in English.
 2. Consult the [remaining decisions](docs/exploration/open-questions.md) by step. Do not repeat discovery or the MVP audit.
-3. Follow the [Git workflow](docs/exploration/git-workflow.md) and [test plan](docs/exploration/testing.md). Hosted CI passed for 670c2a4. Recheck the final revision on GitHub before merge.
+3. Follow the [Git workflow](docs/exploration/git-workflow.md) and [test plan](docs/exploration/testing.md). Keep the approved PNG files under apps/web/baselines with the implementation. Check CI again after publishing the archive revision. Preserve the React skill commit and pending Change 01 handoff notes.
