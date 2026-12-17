@@ -86,13 +86,13 @@ The owner requested project-level React guidance. Installed [Vercel React Best P
 
 ## 2026-12-17 | Propose 02
 
-The owner requested [establish-grid-foundations](../openspec/changes/establish-grid-foundations/proposal.md) on the planning branch containing React skill commit c1fc2dd. Read-only inspection of GRID confirmed 43 variables and the primary button and field bindings. The observed hover background uses ink despite a separate accent-hover alias. The proposal distinguishes web adaptations from observed variants. The React skill informed state derivation and import boundaries. No productivity impact can be inferred.
+The owner requested [establish-grid-foundations](../openspec/changes/archive/2026-12-17-establish-grid-foundations/proposal.md) on the planning branch containing React skill commit c1fc2dd. Read-only inspection of GRID confirmed 43 variables and the primary button and field bindings. The observed hover background uses ink despite a separate accent-hover alias. The proposal distinguishes web adaptations from observed variants. The React skill informed state derivation and import boundaries. No productivity impact can be inferred.
 
 The workspace observation at 19:34:12 MSK through initial strict validation at 19:37:17 MSK includes tool waits. Separate active time and token totals are unavailable. Four planning artifacts are complete. One proposed capability contains five requirements and twelve scenarios. All eleven tasks are pending. Strict validation passed for the proposal and both durable specs. No implementation or visual approval has occurred.
 
 ## 2026-12-17 | Change 02 specification approved
 
-The Product Owner approved the [GRID foundations specification](../openspec/changes/establish-grid-foundations/specs/grid-foundations/spec.md) after confirming the existing [design](../openspec/changes/establish-grid-foundations/design.md) uses local shadcn/ui components backed by Base UI and styled with GRID through Tailwind CSS. This clarification required no scope change. The five requirements and twelve scenarios cover isolated Storybook previews, shared styling, the primary MD button, labeled field and readable Russian samples. The local change branch starts at c1fc2dd. All eleven tasks remain open. Apply has not started. Visual references await separate review in task 4.2.
+The Product Owner approved the [GRID foundations specification](../openspec/changes/archive/2026-12-17-establish-grid-foundations/specs/grid-foundations/spec.md) after confirming the existing [design](../openspec/changes/archive/2026-12-17-establish-grid-foundations/design.md) uses local shadcn/ui components backed by Base UI and styled with GRID through Tailwind CSS. This clarification required no scope change. The five requirements and twelve scenarios cover isolated Storybook previews, shared styling, the primary MD button, labeled field and readable Russian samples. The local change branch starts at c1fc2dd. All eleven tasks remain open. Apply has not started. Visual references await separate review in task 4.2.
 
 ## 2026-12-17 | Apply 02
 
@@ -109,3 +109,17 @@ Apply completed at the 21:16:14 MSK handoff observation including waits. OpenSpe
 ## 2026-12-17 | Change 02 implementation commit
 
 The owner authorized one local implementation commit with the approved visual references. Publication, PR creation and archive remain pending.
+
+## 2026-12-17 | Hosted verification 02
+
+The owner authorized push, draft PR creation and CI inspection. [Draft PR #2](https://github.com/StanislavXmov/test_sdd/pull/2) targets master from change/establish-grid-foundations. The [verify job](https://github.com/StanislavXmov/test_sdd/actions/runs/50124858836/job/154556381342) passed for head 3aa8de1 from 21:20:53 to 21:22:52 MSK (119 seconds). Frozen installation, strict validation, Gitleaks, high-severity audit gate, Chromium setup and pnpm verify all passed. Archive and merge remain pending.
+
+## 2026-12-17 | Archive 02
+
+The Product Owner authorized archiving [Change 02](../openspec/changes/archive/2026-12-17-establish-grid-foundations/proposal.md) with spec synchronization. The [GRID spec](../openspec/specs/grid-foundations/spec.md) preserves the purpose, five requirements and twelve scenarios. All five archived files matched the implementation revision after accounting for relative links in the design. All 82 relative paths checked resolved. Three durable specs passed strict validation. No changes remain active.
+
+Windows pnpm verify passed after archive with 80 catalog cases and 11 Vitest tests (21:26:36 MSK, 14.60 s for Vitest). The observed archive interval from 21:24:07 to 21:27:00 MSK includes tool waits. Separate active time and token totals are unavailable. Archive commit, push and merge await authorization.
+
+## 2026-12-17 | Archive publication 02
+
+The owner authorized a separate archive commit, push to draft PR #2 and another GitHub Actions check. Merge remains pending.

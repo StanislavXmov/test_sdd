@@ -30,7 +30,7 @@ GitHub Actions runs frozen installation, verification, strict OpenSpec validatio
 
 ## Project map
 
-- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md) and [service health](openspec/specs/service-health/spec.md)
+- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md), [GRID foundations](openspec/specs/grid-foundations/spec.md) and [service health](openspec/specs/service-health/spec.md)
 
 - [Approved MVP audit](docs/exploration/mvp-audit.md) and [24-step roadmap](docs/exploration/roadmap.md)
 

@@ -1,6 +1,6 @@
 # GRID integration | Explore
 
-The owner selected [GRID in Figma](https://www.figma.com/design/IDDsJhuvkGe3ysw5n0ESjM/GRID?node-id=0-1) as the visual reference. The file uses the OFF-GRID naming convention. Only the Figma design exists. Keep the original file unchanged unless the owner explicitly requests edits.
+The owner selected [GRID in Figma](https://www.figma.com/design/IDDsJhuvkGe3ysw5n0ESjM/GRID?node-id=0-1) as the visual reference. The file uses the OFF-GRID naming convention. The [GRID foundations specification](../../openspec/specs/grid-foundations/spec.md) governs implemented behavior. See the [archived design](../../openspec/changes/archive/2026-12-17-establish-grid-foundations/design.md) for mappings and adaptations. Keep the original file unchanged unless the owner explicitly requests edits.
 
 ## Inventory observed in Figma
 

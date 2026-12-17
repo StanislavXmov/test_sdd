@@ -2,7 +2,7 @@
 
 ## Context
 
-[Roadmap step 02](../../../docs/exploration/roadmap.md) follows the [workspace](../../specs/application-workspace/spec.md) and [health](../../specs/service-health/spec.md) contracts. The current [React shell](../../../apps/web/src/main.tsx) loads readiness once. Its global stylesheet hardcodes colors, sizes and element selectors. [Chromium smoke coverage](../../../apps/web/smoke.mjs) depends on the existing heading and ready message. Keep both contracts unchanged.
+[Roadmap step 02](../../../../docs/exploration/roadmap.md) follows the [workspace](../../../specs/application-workspace/spec.md) and [health](../../../specs/service-health/spec.md) contracts. The current [React shell](../../../../apps/web/src/main.tsx) loads readiness once. Its global stylesheet hardcodes colors, sizes and element selectors. [Chromium smoke coverage](../../../../apps/web/smoke.mjs) depends on the existing heading and ready message. Keep both contracts unchanged.
 
 ## Goals / Non-Goals
 
@@ -35,11 +35,11 @@ Semantic names carry the `color/` prefix. Metrics in CSS pixels: space 0/2/4/8/1
 
 ### 2. Limit the component surface
 
-Follow [ADR 0003](../../../docs/decisions/0003-browser.md). Keep local shadcn/ui components backed by Base UI in apps/web. Keep story files outside the production import graph. A published package and all 46 sets would add maintenance before their use cases exist.
+Follow [ADR 0003](../../../../docs/decisions/0003-browser.md). Keep local shadcn/ui components backed by Base UI in apps/web. Keep story files outside the production import graph. A published package and all 46 sets would add maintenance before their use cases exist.
 
 - [Button](https://www.figma.com/design/IDDsJhuvkGe3ysw5n0ESjM/GRID?node-id=2-222) primary MD uses a 40 px action inside a 48 px example frame. Default uses accent/ink. [Hover](https://www.figma.com/design/IDDsJhuvkGe3ysw5n0ESjM/GRID?node-id=2-201) uses ink/inverse despite the accent-hover alias. Disabled uses surface-strong/muted. Use minimum height to allow wrapping. Propose a visible offset 2 px ink focus outline and an accessible busy variant retaining the label. These are web adaptations. Use native button activation and block repeated calls during pending work.
 - [Input / Field](https://www.figma.com/design/IDDsJhuvkGe3ysw5n0ESjM/GRID?node-id=2-282) uses a 40 px input surface with a label above and a hint or error below. Map default to canvas/line, focus to a 2 px accent border, error to danger and disabled to surface-strong. Reserve border space to prevent jumps. Use a stronger visible boundary if contrast checks fail and document the deviation. Keep focus distinct even during errors. Associate unique label and description IDs, use native disabled semantics and expose invalid state.
-- Derive disabled, busy and error presentation from props during render. Keep demo state in stories. Avoid effects that mirror props, nested component definitions and speculative memoization. Apply the [React skill](../../../.agents/skills/vercel-react-best-practices/SKILL.md) to client rendering and bundle boundaries only.
+- Derive disabled, busy and error presentation from props during render. Keep demo state in stories. Avoid effects that mirror props, nested component definitions and speculative memoization. Apply the [React skill](../../../../.agents/skills/vercel-react-best-practices/SKILL.md) to client rendering and bundle boundaries only.
 
 ### 3. Typography and review
 
