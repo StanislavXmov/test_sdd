@@ -79,3 +79,7 @@ The owner authorized the push, PR and CI check. After REST creation failed with 
 The owner authorized archiving Change 01 with spec synchronization. The [archive](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) retains all planning artifacts and metadata. Only relative links in the archived design needed adjustment. Both new durable specs passed strict validation. Purpose and requirement bodies matched the deltas across six requirements and thirteen scenarios. No active changes remain.
 
 The local post-archive pnpm verify run passed lint, type checks, builds and all ten automated tests. The observed interval from the first archive check at 19:12:51 MSK through the test start at 19:14:03 MSK includes tool waits. Vitest reported 12.37 seconds. Active maintenance time is unavailable. The owner subsequently authorized a separate archive commit and push to PR #1. Merge approval remains pending.
+
+## 2026-12-17 | React skill before step 02
+
+The owner requested project-level React guidance. Installed [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) v1.0.0 (MIT) under `.agents/skills/vercel-react-best-practices`. This changes the assistance available from step 02 onward. Track any observed effects separately from OpenSpec. No impact has been measured yet.
