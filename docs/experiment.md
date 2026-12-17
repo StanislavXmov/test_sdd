@@ -26,3 +26,56 @@ The owner authorized documenting discovery. Read the [product](exploration/produ
 | Handoff | Initial setup notes predate product selection. Use this entry for current context. No agent transition measured. |
 
 OpenSpec inventory at handoff contained no changes or durable specs. No implementation or archive approval was given. Record future clarification counts per resolved question, separately from discovery replies.
+
+## 2026-12-16 | Explore checkpoint 2
+
+The owner authorized updating the discovery documents, adding ADRs and committing locally. No push, merge, application implementation or OpenSpec change was requested. The inventory still contains no changes or durable specs.
+
+- **Decisions.** Four [ADRs](decisions/README.md) group the selected architecture. See the [test plan](exploration/testing.md), [infrastructure](exploration/infrastructure.md) and [Git workflow](exploration/git-workflow.md).
+- **Discovery evidence.** Counted 14 additional option selections from deployment origin through local production rehearsal, excluding documentation approval. One explicit revision replaced temporary passwords with single-use links before implementation. This is a planning revision, with no code rework to measure.
+- **Timing.** The workspace check began at 20:42:59 MSK. The first file inventory after drafting the ADRs was at 20:45:04 MSK. This partial interval includes tool waits. Total planning time, token usage and separate specification maintenance effort remain unavailable.
+- **Handoff.** Earlier notes still described temporary credentials and periodic refresh. The updated product and architecture notes now cover link activation and SSE with fallback polling. No application measurements or regression results exist.
+- **Next.** Resume with [security and edge cases](exploration/open-questions.md), confirm MVP boundaries and plan change decomposition before Propose.
+
+## 2026-12-16 | Explore checkpoint 3
+
+Owner authorized documentation, local commit and push on `docs/explore-checkpoint-2`. See [current handoff](../PROJECT_STATUS.md). This entry supersedes the earlier next steps. No OpenSpec change or application work was authorized.
+
+- Counted 10 security selections (44–52 including 49.1) and 14 boundary decisions (53.1–53.14). These 24 replies exclude publication approval. They do not measure verified scenario coverage.
+- Recovery link validity changed from 24 hours to one hour. First activation remains 24 hours. Required equipment expanded from search filters to saved requirements and notifications. Business-record cleanup automation was deferred. These are pre-implementation refinements.
+- The workspace check began at 21:12:51 MSK. The interim inventory at 21:14:47 MSK preceded final review and publication. Total active planning time and actual token counts are unavailable. No application rework, regression, specification maintenance or mismatch measurement is available.
+- Handoff risk identified in the previous snapshot: the decision queue and summary still described resolved questions and the old link lifetime. The new status page directs the next session to the MVP audit. Record whether a fresh session reconstructs scope, pending decisions and approval boundaries without repeating resolved questions.
+
+## 2026-12-16 | Explore checkpoint 4
+
+The owner accepted the fresh-session handoff as successful and authorized documentation and a local commit only. Starting from `95aef94` on `docs/explore-checkpoint-2`, the session reconstructed scope, seven ADRs, decisions 53.1–53.14, pending work and authorization limits from the repository. No prior transcript was needed. No settled discovery question was repeated. The branch name still mentions checkpoint 2, so verify the commit before resuming.
+
+The owner resolved five cross-policy questions [D1–D5](exploration/mvp-audit.md), approved milestones A–C and deferred recurring bookings and external calendars. The owner separately approved the [24-step roadmap](exploration/roadmap.md) and execution principles. [Seven acceptance questions](exploration/open-questions.md) remain for future proposals. No change creation, specification, implementation, archive or publication was authorized.
+
+Node 22.24.0 and OpenSpec 2.4.1 matched the pinned setup. Doctor recognized the project. Both inventories were empty and strict validation had no items to check. This observation concerns repository-based context recovery during Explore. Durable spec maintenance, behavioral coverage, rework and regressions cannot yet be assessed. Full recovery time, separate waiting time and token totals are unavailable.
+
+## 2026-12-17 | Propose 01
+
+The owner requested Propose for [initialize-application-workspace](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) on top of checkpoint 4 (`64e8e03`). Specification approval and Apply remain pending. The initial inventories were empty. OpenSpec reported all four planning artifacts complete. Both strict change and inventory validation passed. Two delta specs contain six requirements and thirteen scenarios. All twelve tasks remain open. No application behavior has been tested.
+
+Observed planning interval from the workspace check to strict validation was 18:28:03–18:30:16 MSK, including tool waits. Separate waiting time, active effort and token totals are unavailable. Review the proposed probe timeout, local transport and CI policy before implementation.
+
+## 2026-12-17 | Change 01 approved
+
+The Product Owner approved [initialize-application-workspace](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) as recorded in `dc22610`, including the design, application-workspace and service-health deltas (six requirements, thirteen scenarios) and twelve tasks. Scope covers workspace setup, local database migrations, the web shell, health endpoints, contracts and baseline verification in development and CI. The local branch `change/initialize-application-workspace` starts at that revision. Strict validation passed again. Apply has not started and no behavioral evidence exists yet.
+
+## 2026-12-17 | Apply 01 and local verification
+
+The owner explicitly requested Apply. The observed interval from workspace inspection to CLI confirmation of all twelve tasks was 18:39:11–18:55:16 MSK. It includes setup, permission waits, implementation and testing. Separate active durations, waiting totals and token usage are unavailable. No scope revisions were requested.
+
+Docker startup and sandbox access required retries. The first database outage test used an unavailable Testcontainers method. Switching the test to Docker CLI resolved that failure. The [verification report](verification/initialize-application-workspace.md) maps thirteen scenarios to evidence, including the limits of local workflow checks. All ten automated tests passed on a clean source checkout. Hosted CI is pending. The owner authorized a separate local implementation commit on 2026-12-17. Publication and archive approval remain pending.
+
+## 2026-12-17 | Hosted verification 01
+
+The owner authorized the push, PR and CI check. After REST creation failed with HTTP 500, GitHub CLI created [draft PR #1](https://github.com/StanislavXmov/test_sdd/pull/1) against master. The [verify](https://github.com/StanislavXmov/test_sdd/actions/runs/50097018627/job/154458274173) job passed in 80 seconds for PR head 670c2a4. GitHub warned about the Node 20 runtime target of checkout and setup-node v4. Archive and merge await separate approval.
+
+## 2026-12-17 | Archive 01
+
+The owner authorized archiving Change 01 with spec synchronization. The [archive](../openspec/changes/archive/2026-12-17-initialize-application-workspace/proposal.md) retains all planning artifacts and metadata. Only relative links in the archived design needed adjustment. Both new durable specs passed strict validation. Purpose and requirement bodies matched the deltas across six requirements and thirteen scenarios. No active changes remain.
+
+The local post-archive pnpm verify run passed lint, type checks, builds and all ten automated tests. The observed interval from the first archive check at 19:12:51 MSK through the test start at 19:14:03 MSK includes tool waits. Vitest reported 12.37 seconds. Active maintenance time is unavailable. The owner subsequently authorized a separate archive commit and push to PR #1. Merge approval remains pending.

@@ -22,6 +22,12 @@ Keep Storybook and components inside the web application. Map GRID variables and
 | Administration | Table, Pagination, Alert Dialog | Confirmation preview and reason input |
 | Notifications and feedback | Alert, Toast, Skeleton, Drawer | Persistent inbox and unread state |
 
+## Binding GRID to application state
+
+Use TanStack Form with shared Zod schemas for fields. Display Russian validation and API errors beside the relevant control, focus the first invalid field, prevent duplicate submissions and preserve non-sensitive edits after request failures. Confirm before discarding unsaved changes. Include loading, conflict and recovery stories for booking forms.
+
+Use TanStack Router for navigation and TanStack Query for live lists. When SSE refreshes the schedule, keep unsaved form data separate from server state. The UX for a slot taken during editing remains open. See [visual and accessibility checks](testing.md).
+
 ## Review checklist for future changes
 
 1. Inspect relevant Figma variants and token bindings. Record source links in the change design.

@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@nestjs/core': false
+  esbuild: true
+  protobufjs: false
+  cpu-features: false
+  ssh2: false

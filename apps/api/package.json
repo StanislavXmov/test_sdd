@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "version": "0.0.0",
+  "name": "@rooms/api",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx --env-file-if-exists=../../.env src/main.ts",
+    "migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts"
+  },
+  "dependencies": {
+    "@rooms/contracts": "workspace:*",
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "rxjs": "^7",
+    "reflect-metadata": "^0.2",
+    "pg": "^8",
+    "drizzle-orm": "^0.45",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/pg": "^8",
+    "drizzle-kit": "^0.31",
+    "supertest": "^7",
+    "@types/supertest": "^6",
+    "testcontainers": "^11",
+    "tsx": "^4"
+  }
+}

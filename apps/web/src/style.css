@@ -1,0 +1,5 @@
+body { margin: 0; background: #f7f7f4; color: #202122; font-family: system-ui, sans-serif; }
+main { min-height: 100svh; display: grid; place-items: center; }
+section { border-left: 5px solid #ff4f24; padding: 0 1.5rem; }
+h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 4rem); letter-spacing: -.04em; }
+p { margin: .5rem 0 0; }

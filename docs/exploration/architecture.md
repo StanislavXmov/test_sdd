@@ -24,8 +24,18 @@ Validate untrusted requests on the server. Use Zod for data shape and local cons
 
 Use half-open timestamp ranges for bookings. Evaluate PostgreSQL exclusion constraints with GiST on room plus interval and organizer plus interval. Confirm operator support and extension permissions for the chosen identifier types. Use reviewed SQL migrations and test against real PostgreSQL.
 
-Cancellation must release availability while preserving history. Early completion needs an explicit effective end policy. Do not rely on a background status update or an availability pre-check alone to prevent races. Test concurrent creation, rescheduling, room deactivation and account blocking. Plan transaction boundaries for cancellations, notifications and audit records before Apply.
+Keep scheduled times and use actual early completion to release the remaining interval immediately. Quarter-hour alignment still applies to new starts. Use [optimistic concurrency](../decisions/0006-concurrency.md) for stale edits and recheck significant changes in bulk previews. Verify both room and organizer conflicts on writes. Specify audit, notification and transaction boundaries before Apply.
+
+## Browser, API and sessions
+
+Serve the web client and /api on the same origin. Use PostgreSQL-backed sessions and an opaque random session ID in an HttpOnly, Secure, SameSite=Lax cookie. Check CSRF tokens and Origin on state changes. Allow concurrent sessions. Logout revokes the current session. Apply [authorization policies](../decisions/0005-security.md) and [session rules](security.md) to requests and live streams. Server revocation remains authoritative when an event is missed.
+
+## Frontend data flow
+
+TanStack Router owns typed file routes and validated search parameters for dates, filters and pagination. TanStack Query owns server state. Use React state and context for local UI, TanStack Form with shared Zod schemas for inputs. Keep secrets out of persisted filters. Apply authorization at the API boundary regardless of client route guards.
+
+REST carries reads and writes. One SSE connection per active tab signals booking, room, notification and session changes. Authorize event delivery and omit confidential payloads. Invalidate affected queries, reconnect automatically and refetch after reconnection. Fall back to polling during prolonged outages. The healthy-connection update target is two seconds, pending measurement criteria. See [browser decision](../decisions/0003-browser.md).
 
 ## Verification implications
 
-Proposed checks include shared schema tests, API authorization and redaction tests, migration and concurrency tests, browser journeys and Storybook visual comparisons. Exclude stateful database and load tests from cache reuse when collecting fresh evidence. Tool choices, deployment and performance test conditions remain open.
+See [verification strategy](testing.md) and [deployment and observability](infrastructure.md). Run stateful and load tests without reusing cached results when collecting fresh evidence.

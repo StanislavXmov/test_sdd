@@ -1,35 +1,20 @@
-# Decision queue | Explore
+# Remaining decisions | Explore checkpoint 4
 
-These are pending questions. Resolve one decision at a time with the Product Owner. Carry answers into the relevant OpenSpec change when authorized.
+[D1–D5 and the MVP boundary](mvp-audit.md) are settled. Address the following questions during the relevant [roadmap steps](roadmap.md). These are pending acceptance details.
 
-## Next discussion
-
-**Authentication and sessions.** Will the browser and API share an origin in production? This affects cookie scope, cross-origin requests and deployment. Compare server-managed sessions and tokens against immediate revocation on account blocking. Define session lifetime, first administrator provisioning, temporary password delivery and recovery before implementation.
-
-## Product boundaries to clarify
-
-| Topic | Decision or example |
+| Step | Question |
 |---|---|
-| Horizon | Does 30 days include today, end at the same local time 30 days later or include the entire final date? Which booking endpoint determines eligibility? |
-| Start time | At exactly 10:00, can a user still book 10:00? Define the authoritative clock and rounding rule. |
-| Early finish | A 10:00–11:00 meeting ends at 10:07. When can the next booking start? Preserve planned and actual times and clarify the minimum duration rule. |
-| Account blocking | What happens to a meeting already underway when its organizer is blocked? How should cancellations be communicated to a blocked user? |
-| Room changes | What happens when capacity drops below the participant count of an existing booking? If the affected booking count changes after preview, should deactivation require confirmation again? |
-| Administrative changes | Can administrators change duration or only shift the interval? Must a replacement room retain the original equipment? |
-| Privacy | Which reason fields can appear in notifications and audit entries? Define safe redaction for free text and failed login identifiers. |
-| Notifications | Decide refresh latency, retention and whether bulk actions create per-booking or grouped notifications. |
-| Records | Determine retention for audit events, inactive accounts and booking history. Clarify access to historical schedules. |
+| 10 | How should a retry after a lost creation response recover the original result without duplicating a booking? |
+| 11 | How should a cancellation submitted at the transition to In Progress be resolved and reported using server time? |
+| 16 | What happens to sessions and the old password between ordinary reset issuance and redemption? D1 governs emergency recovery only. |
+| 21 | May an administrator block their own account when another active administrator exists? |
+| 19 | Which room metadata changes, including name and location, require organizer notifications? |
+| 13 | How is the inclusive one-year history cutoff calculated in Moscow, including leap days? |
+| 23–24 | Which dataset, request mix, duration and measurement conditions determine performance acceptance? |
 
-## Architecture and verification
+## Design details by step
 
-- Select frontend state management, data fetching, form handling, calendar refresh and stale-view conflict behavior.
-- Choose OpenAPI integration and contract drift checks. Define API errors and validation boundaries.
-- Confirm database extensions, transaction boundaries and failure handling for audit and notification writes.
-- Agree on security controls, logging, monitoring, backups and restoration expectations.
-- Select runtime versions, Docker setup, CI/CD, deployment topology, migration process and rollback strategy.
-- Select test tools, representative dataset, workload mix, duration and measurement environment for [performance targets](product.md).
-- Confirm supported browser versions, device coverage, accessibility criteria and visual approval workflow for [GRID](design-system.md).
-
-## Before Propose
-
-Review final MVP exclusions and proposed defaults with the owner. Decide whether GRID foundations deserve a separate change or belong in the first vertical slice. No change has been created. Approval to document discovery does not authorize implementation.
+- 01–02. Pin tools and images, define CI thresholds, local HTTPS, OpenAPI integration and drift checks, error formats, GRID review and browser matrix.
+- 03–06, 16–17 and 21. Define redaction tests, shared-office IP limits, activity signaling and privileged confirmation for unblock and link reissue.
+- 10–15 and 18–21. Verify database extension support, transaction boundaries, event guarantees, stale slot UX, SSE recovery thresholds, missed events and two-second measurement conditions.
+- 23–24. Select a proxy, restrict metrics access, define rollback and isolated recovery evidence. Record coverage exclusions as each test suite is introduced.

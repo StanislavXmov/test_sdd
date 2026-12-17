@@ -1,6 +1,6 @@
 # Meeting room booking | Product discovery
 
-Explore snapshot, 2026-12-16. The owner selected the product and options below. Details describe the working interpretation of those options for review. [Open questions](open-questions.md) identify decisions still needed before proposal approval. No implementation is authorized.
+Explore checkpoint 4, 2026-12-16. Read the [fourteen boundary decisions](edge-cases.md) and [security policies](security.md) with this overview. The owner selected these directions. The owner approved the [MVP audit](mvp-audit.md). Formal change approvals are pending.
 
 ## Users and outcome
 
@@ -11,8 +11,8 @@ The home page shows one day across rooms. Users can select a free slot or search
 ## Rooms and bookings
 
 - A room has a name, capacity, floor, location, Active or Inactive status, optional description and equipment. The proposed fixed list covers TV, projector, whiteboard, video conferencing, HDMI, USB-C and conference phone.
-- A booking records title, optional description, room, date, start, end and participant count. The system assigns organizer, creation time and status. Count cannot exceed capacity.
-- The organizer and administrators see full details. Other employees see room, date, time and organizer with a busy indicator. Omit title, description and participant count from their API responses as well as the UI.
+- A booking records title, optional description, room, date, start, end and participant count. The system assigns organizer, creation time and status. Count cannot exceed capacity. Required equipment is optional and can be prefilled from search. Preserve it when moving rooms.
+- The organizer and administrators see full details. Other employees see room, date, time and organizer with a busy indicator. Omit title, description and participant count from their API responses as well as the UI. Apply [D4](mvp-audit.md) to equipment requirements and administrative reasons.
 
 ## Scheduling rules
 
@@ -23,7 +23,7 @@ Use Europe/Moscow for everyone, independent of device settings. Store instants i
 | Hours | Monday through Friday, 08:00 to 20:00 |
 | Start and end | Quarter-hour boundaries, no bookings in the past |
 | Duration | 15 minutes through 4 hours |
-| Horizon | 30 days, exact cutoff pending |
+| Horizon | Today plus the next 30 calendar days, inclusive, recalculated at Moscow midnight |
 | Daily count | No separate cap |
 | Conflicts | No overlapping reservations for a room or organizer, including across rooms |
 
@@ -38,13 +38,15 @@ For an existing 10:00–11:00 reservation, 09:00–10:00 and 11:00–12:00 fit. 
 | Completed | View | View |
 | Cancelled | View | View |
 
-Scheduled meetings enter In Progress at start and Completed at end or early finish. Cancelling a scheduled meeting makes it Cancelled. Keep history and prohibit physical deletion. Administrators cannot change another organizer's title or description, book on their behalf or bypass scheduling limits. Changing another person's booking requires a reason, notification and audit entry.
+Scheduled meetings enter In Progress at start and Completed at end or early finish. Cancelling a scheduled meeting makes it Cancelled. Keep history and prohibit physical deletion. Administrators cannot change another organizer's title or description, book on their behalf or bypass scheduling limits. Changing another person's booking requires a reason, notification and audit entry. An administrator moving another person's meeting preserves its duration. Peers see only anonymous occupancy in the historical calendar.
 
 ## Administrative workflows
 
 - **Rooms.** Administrators create, edit, deactivate and reactivate rooms. Block deactivation during a meeting. Otherwise preview the affected count, require a reason and confirmation, deactivate and cancel future bookings. Notify affected organizers. Reject new bookings while inactive. Reactivation never restores cancelled bookings. Retain the room record.
-- **Accounts.** Administrators provision employees with first name, last name, unique email, role, status, creation time and a temporary password. Require a password change at first login. Users can change their password and administrators can initiate resets. No public registration. Blocking revokes active sessions and cancels future bookings. Keep account history. Protect the last active administrator against blocking and demotion.
-- **Notifications.** Persist in-app notifications for changes by others, including administrative cancellations, room deactivation and rescheduling. Show the reason and relevant changes, unread count, individual and bulk mark-as-read. Refresh on page load and periodically. Suppress notifications for a user's own actions.
+- **Accounts.** Administrators provision employees with first name, last name, unique email, role, status and creation time. No public registration. Users can change their own password. Blocking revokes all sessions and cancels future bookings. Keep account history. Protect the last active administrator against blocking and demotion.
+- **Activation and recovery.** The administrator delivers a single-use link through a trusted channel. First activation allows 24 hours. Recovery allows one hour. Reissue replaces the previous link. Require a new password after unblocking previously active users.
+- **First administrator.** A server CLI provisions the first administrator only when none exists. Audit creation, prevent duplicate accounts and support link reissue before initial activation. No default credentials. A separate emergency CLI process recovers access for an existing active administrator.
+- **Notifications.** Persist in-app notifications for changes by others, including administrative cancellations, room deactivation and rescheduling. Show the reason, changes, unread count and individual and bulk mark-as-read controls. Fetch on load and refresh via SSE, with polling as fallback. Suppress self-notifications. Group multiple affected meetings per recipient and operation into one expandable item.
 - **Audit.** Administrators can filter by period, actor, event and object. Record account creation, blocking, role changes, password resets, room management, booking creation, edits, cancellations, early finishes, automated actions and login successes and failures. Capture timestamp, actor, action, object type and ID, outcome and relevant before/after values and reason where applicable. Exclude secrets, tokens, passwords, meeting titles and descriptions. No editing or deletion through the application.
 
 ## Performance targets for review
@@ -61,4 +63,4 @@ Concurrency test candidate — 100 eligible distinct organizers simultaneously r
 
 ## Deferred from the working MVP
 
-Multi-company support, payments, SSO, named invitations, attendance confirmation, configurable booking policies, scheduled room closures, photos, floor maps, weekly and monthly schedules, drag-and-drop, email, push, reminders, audit export and offline access. Revisit scope with the owner before Propose.
+Multi-company support, payments, SSO, named invitations, attendance confirmation, configurable booking policies, scheduled room closures, photos, floor maps, weekly and monthly schedules, drag-and-drop, email, push, reminders, audit export and offline access. Recurring bookings and external calendar integrations, including Outlook and Google Calendar, are also deferred. Automated disposal of business records is also deferred. Technical cleanup and backup rotation remain in scope.
