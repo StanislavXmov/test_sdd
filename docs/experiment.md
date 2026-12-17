@@ -83,3 +83,13 @@ The local post-archive pnpm verify run passed lint, type checks, builds and all 
 ## 2026-12-17 | React skill before step 02
 
 The owner requested project-level React guidance. Installed [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) v1.0.0 (MIT) under `.agents/skills/vercel-react-best-practices`. This changes the assistance available from step 02 onward. Track any observed effects separately from OpenSpec. No impact has been measured yet.
+
+## 2026-12-17 | Propose 02
+
+The owner requested [establish-grid-foundations](../openspec/changes/establish-grid-foundations/proposal.md) on the planning branch containing React skill commit c1fc2dd. Read-only inspection of GRID confirmed 43 variables and the primary button and field bindings. The observed hover background uses ink despite a separate accent-hover alias. The proposal distinguishes web adaptations from observed variants. The React skill informed state derivation and import boundaries. No productivity impact can be inferred.
+
+The workspace observation at 19:34:12 MSK through initial strict validation at 19:37:17 MSK includes tool waits. Separate active time and token totals are unavailable. Four planning artifacts are complete. One proposed capability contains five requirements and twelve scenarios. All eleven tasks are pending. Strict validation passed for the proposal and both durable specs. No implementation or visual approval has occurred.
+
+## 2026-12-17 | Change 02 specification approved
+
+The Product Owner approved the [GRID foundations specification](../openspec/changes/establish-grid-foundations/specs/grid-foundations/spec.md) after confirming the existing [design](../openspec/changes/establish-grid-foundations/design.md) uses local shadcn/ui components backed by Base UI and styled with GRID through Tailwind CSS. This clarification required no scope change. The five requirements and twelve scenarios cover isolated Storybook previews, shared styling, the primary MD button, labeled field and readable Russian samples. The local change branch starts at c1fc2dd. All eleven tasks remain open. Apply has not started. Visual references await separate review in task 4.2.
