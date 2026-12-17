@@ -1,6 +1,6 @@
 # Meeting room booking | OpenSpec experiment
 
-A single-company booking service for finding available rooms, managing reservations and handling changes. **Phase: Explore.** The owner selected the stack. The owner approved the MVP boundary and roadmap. Formal specifications are pending. There is no application to run, build, lint or test yet.
+A single-company booking service for finding available rooms, managing reservations and handling changes. **Phase: Propose.** The owner approved the stack, MVP boundary and roadmap. [Change 01](openspec/changes/initialize-application-workspace/proposal.md) awaits specification approval. There is no application to run, build, lint or test yet.
 
 Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest checkpoint, branch and next review. This public learning repository uses synthetic data. Never include real credentials, employee data or recovery links.
 

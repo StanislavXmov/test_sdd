@@ -53,3 +53,9 @@ The owner accepted the fresh-session handoff as successful and authorized docume
 The owner resolved five cross-policy questions [D1–D5](exploration/mvp-audit.md), approved milestones A–C and deferred recurring bookings and external calendars. The owner separately approved the [24-step roadmap](exploration/roadmap.md) and execution principles. [Seven acceptance questions](exploration/open-questions.md) remain for future proposals. No change creation, specification, implementation, archive or publication was authorized.
 
 Node 22.24.0 and OpenSpec 2.4.1 matched the pinned setup. Doctor recognized the project. Both inventories were empty and strict validation had no items to check. This observation concerns repository-based context recovery during Explore. Durable spec maintenance, behavioral coverage, rework and regressions cannot yet be assessed. Full recovery time, separate waiting time and token totals are unavailable.
+
+## 2026-12-17 | Propose 01
+
+The owner requested Propose for [initialize-application-workspace](../openspec/changes/initialize-application-workspace/proposal.md) on top of checkpoint 4 (`64e8e03`). Specification approval and Apply remain pending. The initial inventories were empty. OpenSpec reported all four planning artifacts complete. Both strict change and inventory validation passed. Two delta specs contain six requirements and thirteen scenarios. All twelve tasks remain open. No application behavior has been tested.
+
+Observed planning interval from the workspace check to strict validation was 18:28:03–18:30:16 MSK, including tool waits. Separate waiting time, active effort and token totals are unavailable. Review the proposed probe timeout, local transport and CI policy before implementation.

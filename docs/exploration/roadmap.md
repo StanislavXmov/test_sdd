@@ -1,6 +1,6 @@
 # MVP roadmap | Explore checkpoint 4
 
-The Product Owner approved this sequence on 2026-12-16. These are planning identifiers only. No proposal or implementation is authorized. See the [scope and decisions](mvp-audit.md), [design queue](open-questions.md) and [ADRs](../decisions/README.md).
+The Product Owner approved this sequence on 2026-12-16. Roadmap approval alone grants no permission to propose or implement changes. See [current authorization](../../PROJECT_STATUS.md), [scope and decisions](mvp-audit.md), [design queue](open-questions.md) and [ADRs](../decisions/README.md).
 
 Proceed in order with one active change at a time. Dependencies identify direct prerequisites. Step 21 follows 20 to reuse experience with bulk confirmation without mandating a shared component. Obtain owner agreement before changing the decomposition.
 
