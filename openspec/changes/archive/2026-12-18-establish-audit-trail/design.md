@@ -2,11 +2,11 @@
 
 ## Context
 
-The [proposal](proposal.md) prepares step 04. Before Change 03, the API and migrator shared DATABASE_URL and the database test assumed one migration. Revision `42c4df4` separates credentials and implements the approved audit behavior. The approved structural revision builds on that baseline. Follow [ADR 0001](../../../docs/decisions/0001-application.md), [ADR 0005](../../../docs/decisions/0005-security.md) and [ADR 0006](../../../docs/decisions/0006-concurrency.md).
+The [proposal](proposal.md) prepares step 04. Before Change 03, the API and migrator shared DATABASE_URL and the database test assumed one migration. Revision `42c4df4` separates credentials and implements the approved audit behavior. The approved structural revision builds on that baseline. Follow [ADR 0001](../../../../docs/decisions/0001-application.md), [ADR 0005](../../../../docs/decisions/0005-security.md) and [ADR 0006](../../../../docs/decisions/0006-concurrency.md).
 
 ## Goals / Non-Goals
 
-Provide one internal transaction boundary usable by API and CLI callers. Prove it with synthetic operations against isolated PostgreSQL. Future producers own action definitions, authorization, retries and business validation. Keep health probes independent. Leave audit reads for administrators to step 22 and defer automated disposal under the [retention policy](../../../docs/exploration/security.md).
+Provide one internal transaction boundary usable by API and CLI callers. Prove it with synthetic operations against isolated PostgreSQL. Future producers own action definitions, authorization, retries and business validation. Keep health probes independent. Leave audit reads for administrators to step 22 and defer automated disposal under the [retention policy](../../../../docs/exploration/security.md).
 
 ## Decisions
 
@@ -24,13 +24,13 @@ Separate the migration owner from a non-owner runtime login with schema usage an
 
 ### Field policies (03.3–03.5)
 
-Build events from typed, action-specific Zod projections with trusted metadata. Reject unknown actions and invalid shapes. Drop unlisted keys at every level. Compare projected values, preserving explicit nulls for cleared fields. Omit empty snapshots. Full snapshots would retain unrelated data. Keep [D4](../../../docs/exploration/mvp-audit.md) explanation and internal comment in distinct fields.
+Build events from typed, action-specific Zod projections with trusted metadata. Reject unknown actions and invalid shapes. Drop unlisted keys at every level. Compare projected values, preserving explicit nulls for cleared fields. Omit empty snapshots. Full snapshots would retain unrelated data. Keep [D4](../../../../docs/exploration/mvp-audit.md) explanation and internal comment in distinct fields.
 
 Check allowed text before side effects, including embedded activation and reset URLs, bearer credentials and password assignments with case and whitespace variants. Reject unsafe user text and record only safe refusal metadata. As a proposed default, replace unsafe generated text with [REDACTED]. Reject malformed identifiers instead of masking them. A denylist alone cannot protect newly introduced fields.
 
 ### Backend module refactor
 
-Approved under [ADR 0008](../../../docs/decisions/0008-backend-module-architecture.md). Keep the existing [audit scenarios](specs/audit-trail/spec.md), [health contracts](../../specs/service-health/spec.md) and [workspace behavior](../../specs/application-workspace/spec.md) intact. The original task groups and [verification report](../../../docs/verification/establish-audit-trail.md) describe the baseline.
+Approved under [ADR 0008](../../../../docs/decisions/0008-backend-module-architecture.md). Keep the existing [audit scenarios](specs/audit-trail/spec.md), [health contracts](../../../specs/service-health/spec.md) and [workspace behavior](../../../specs/application-workspace/spec.md) intact. The original task groups and [verification report](../../../../docs/verification/establish-audit-trail.md) describe the baseline.
 
 | Current source | Target location under apps/api/src | Ownership |
 |---|---|---|

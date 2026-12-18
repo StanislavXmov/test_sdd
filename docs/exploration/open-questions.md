@@ -15,6 +15,6 @@
 ## Design details by step
 
 - 01–02. Pin tools and images, define CI thresholds, local HTTPS, OpenAPI integration and drift checks, error formats, GRID review and browser matrix.
-- 03–06, 16–17 and 21. Define redaction tests, shared-office IP limits, activity signaling and privileged confirmation for unblock and link reissue.
+- 04–06, 16–17 and 21. Extend [audit redaction checks](../verification/establish-audit-trail.md) to actual link formats and callers. Define shared-office IP limits, activity signaling and privileged confirmation for unblock and link reissue.
 - 10–15 and 18–21. Verify database extension support, transaction boundaries, event guarantees, stale slot UX, SSE recovery thresholds, missed events and two-second measurement conditions.
 - 23–24. Select a proxy, restrict metrics access, define rollback and isolated recovery evidence. Record coverage exclusions as each test suite is introduced.

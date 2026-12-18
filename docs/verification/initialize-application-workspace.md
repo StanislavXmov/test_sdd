@@ -9,8 +9,8 @@ Windows x64, Node 22.24.0, pnpm 11.1.1, Docker Desktop Linux engine 27.4.0, Post
 | Evidence | Automated test name |
 |---|---|
 | [W](../../scripts/workspace.test.mjs) | clean frozen install, type error, failed gate and manifest drift |
-| [H](../../apps/api/test/health.test.mjs) | reject invalid settings, unreachable migration target is redacted, deadline includes acquisition, strict health responses and OpenAPI snapshot |
-| [D](../../apps/api/test/database.test.mjs) | isolated migrations, outage, recovery and browser, including [Chromium checks](../../apps/web/smoke.mjs) |
+| [H](https://github.com/StanislavXmov/test_sdd/blob/670c2a4ebab57dff6b538ae2c5e3276cb77febee/apps/api/test/health.test.mjs) | reject invalid settings, unreachable migration target is redacted, deadline includes acquisition, strict health responses and OpenAPI snapshot |
+| [D](https://github.com/StanislavXmov/test_sdd/blob/670c2a4ebab57dff6b538ae2c5e3276cb77febee/apps/api/test/database.test.mjs) | isolated migrations, outage, recovery and browser, including [Chromium checks](../../apps/web/smoke.mjs) |
 | [C](../../scripts/workflow.test.mjs) | CI policy requires all gates and propagates scanner failures |
 
 ## Scenario mapping

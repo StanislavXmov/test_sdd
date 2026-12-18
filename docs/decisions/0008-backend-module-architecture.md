@@ -1,6 +1,6 @@
 # 0008 | Backend module architecture
 
-**Status** Accepted on 2026-12-18 for [Change 03](../../openspec/changes/establish-audit-trail/proposal.md). The Product Owner approved the five decisions below and the revised plan.
+**Status** Accepted on 2026-12-18 for [Change 03](../../openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md). The Product Owner approved the five decisions below and the revised plan.
 
 ## Context
 
@@ -20,4 +20,4 @@ A flat source directory requires fewer imports but leaves ownership implicit. Gl
 
 ## Consequences
 
-Consumers depend on a small public surface. Internal refactors can preserve that surface. The team must maintain alias resolution for development, tests and compiled Node execution and guard against cycles through public entry points. Static checks cover source imports. Runtime dependency wiring still needs integration tests. See the [migration and verification plan](../../openspec/changes/establish-audit-trail/design.md#backend-module-refactor).
+Consumers depend on a small public surface. Internal refactors can preserve that surface. The team must maintain alias resolution for development, tests and compiled Node execution and guard against cycles through public entry points. Static checks cover source imports. Runtime dependency wiring still needs integration tests. See the [migration and verification plan](../../openspec/changes/archive/2026-12-18-establish-audit-trail/design.md#backend-module-refactor).

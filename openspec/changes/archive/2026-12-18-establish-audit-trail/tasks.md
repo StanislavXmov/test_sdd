@@ -21,11 +21,11 @@
 ## 4. Integrated verification
 
 - [x] 4.1 Run pnpm verify and strict OpenSpec validation for the change and full inventory. Confirm migration, health, API contract and browser regression results.
-- [x] 4.2 Map every scenario to evidence in docs/verification/establish-audit-trail.md following the [test plan](../../../docs/exploration/testing.md). Record review findings, gaps and skipped checks. Verify the scenario inventory against the report.
+- [x] 4.2 Map every scenario to evidence in docs/verification/establish-audit-trail.md following the [test plan](../../../../docs/exploration/testing.md). Record review findings, gaps and skipped checks. Verify the scenario inventory against the report.
 
 ## 5. Approved backend refactor
 
-Groups 1–4 describe the verified implementation at `42c4df4`. The Product Owner approved group 5 and [ADR 0008](../../../docs/decisions/0008-backend-module-architecture.md) on 2026-12-18.
+Groups 1–4 describe the verified implementation at `42c4df4`. The Product Owner approved group 5 and [ADR 0008](../../../../docs/decisions/0008-backend-module-architecture.md) on 2026-12-18.
 
 - [x] 5.1 Configure API aliases and separate test type checking from production emission. Verify source resolution in tsx and Vitest, compiled imports in Node and a clean build without test files or unresolved aliases.
 - [x] 5.2 Move configuration, pool ownership and explicit migration startup into infrastructure. Update scripts and database test paths. Verify fresh, upgrade and repeat migrations, restricted grants and invalid settings without secret output.

@@ -25,6 +25,8 @@ Run `pnpm --filter @rooms/api typecheck` to check TypeScript including colocated
 
 ## Internal audit writer
 
+See the [audit trail specification](openspec/specs/audit-trail/spec.md) and [Change 03 evidence](docs/verification/establish-audit-trail.md).
+
 Import the [public API](apps/api/src/modules/audit/index.ts) through `@modules/audit`. Register trusted server-defined policies through `AuditModule.register` and inject `AuditWriter`. The default composition registers an empty map until a feature supplies actions. Each action defines its object type, a Zod object of permitted scalar fields, optional reason codes and its administrative or generated text policy. Never derive a policy from request fields. Omit credentials, request identifiers, meeting content and personal data from these schemas. See the [synthetic policies](apps/api/test/fixtures/audit.ts).
 
 Call `run(actor, primary, related, work)` with verified actor metadata, preallocated UUIDs and complete approved snapshots. Use explicit nulls for cleared fields. Only pass trusted generated text through generatedText. Keep the internal comment out of notifications. The value checks catch recognizable patterns only. Validate business input and extend the checks as link formats evolve.
@@ -47,7 +49,7 @@ GitHub Actions runs frozen installation, verification, strict OpenSpec validatio
 
 ## Project map
 
-- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md), [GRID foundations](openspec/specs/grid-foundations/spec.md) and [service health](openspec/specs/service-health/spec.md)
+- Current specifications for [application workspace](openspec/specs/application-workspace/spec.md), [GRID foundations](openspec/specs/grid-foundations/spec.md), [service health](openspec/specs/service-health/spec.md) and [audit trail](openspec/specs/audit-trail/spec.md)
 
 - [Approved MVP audit](docs/exploration/mvp-audit.md) and [24-step roadmap](docs/exploration/roadmap.md)
 

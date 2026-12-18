@@ -138,13 +138,13 @@ The owner authorized taking [PR #2](https://github.com/StanislavXmov/test_sdd/pu
 
 ## 2026-12-18 | Change 03 Explore and Propose
 
-The owner resolved nine planning choices (03.1–03.9) and authorized [establish-audit-trail](../openspec/changes/establish-audit-trail/proposal.md) proposal creation only. Preserved the Change 02 handoff edits on codex/propose-audit-trail from a69f1f6. The existing shared database setting led to a proposed credential split. Generated text masking and optional reason codes also await review.
+The owner resolved nine planning choices (03.1–03.9) and authorized [establish-audit-trail](../openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) proposal creation only. Preserved the Change 02 handoff edits on codex/propose-audit-trail from a69f1f6. The existing shared database setting led to a proposed credential split. Generated text masking and optional reason codes also await review.
 
 Observed planning checkpoint 18:43:37 MSK through validation at 18:45:46 MSK includes an 11.8 s branch command with permission handling. Exact phase start, separate waiting and active time, and token counts are unavailable. All four artifacts are complete. Strict change and inventory validation passed (one change and three specs). Six requirements contain 17 scenarios. All 11 implementation tasks are pending. No behavioral evidence collected. Next step is Product Owner review. Specification approval and apply authorization remain pending.
 
 ## 2026-12-18 | Change 03 specification approval
 
-The Product Owner approved the [audit trail specification](../openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) as presented, covering six requirements and 17 scenarios. Scope includes decisions 03.1–03.9, separate runtime and migration credentials, masking of sensitive generated text and optional safe reason codes. Strict validation passed again. All 11 tasks remain pending. Await explicit authorization to apply. No implementation or behavioral verification has started.
+The Product Owner approved the [audit trail specification](../openspec/changes/archive/2026-12-18-establish-audit-trail/specs/audit-trail/spec.md) as presented, covering six requirements and 17 scenarios. Scope includes decisions 03.1–03.9, separate runtime and migration credentials, masking of sensitive generated text and optional safe reason codes. Strict validation passed again. All 11 tasks remain pending. Await explicit authorization to apply. No implementation or behavioral verification has started.
 
 ## 2026-12-18 | Change 03 apply authorization
 
@@ -168,7 +168,7 @@ Observed planning checkpoint 19:15:04 MSK through validation at 19:16:27 MSK. Se
 
 ## 2026-12-18 | Change 03 architecture approval
 
-The Product Owner approved [ADR 0008](decisions/0008-backend-module-architecture.md) and the [updated Change 03 plan](../openspec/changes/establish-audit-trail/proposal.md). The five backend conventions now apply. Tasks 5.1–5.7 remain open pending explicit authorization to start the refactor. The 17 audit scenarios and verified implementation at 42c4df4 are unchanged.
+The Product Owner approved [ADR 0008](decisions/0008-backend-module-architecture.md) and the [updated Change 03 plan](../openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md). The five backend conventions now apply. Tasks 5.1–5.7 remain open pending explicit authorization to start the refactor. The 17 audit scenarios and verified implementation at 42c4df4 are unchanged.
 
 ## 2026-12-18 | Change 03 refactoring authorization
 
@@ -183,3 +183,17 @@ All 18 tasks are complete locally. Windows pnpm verify passed 40 Vitest cases in
 ## 2026-12-18 | Change 03 refactoring commit authorization
 
 The Product Owner authorized one separate local commit of the verified backend refactor, tests and supporting documentation. All 18 tasks are complete. Publication, archive and merge remain pending.
+
+## 2026-12-18 | Change 03 publication and hosted verification
+
+The owner authorized push, draft PR publication and CI verification. [Draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) targets master with four commits through 2135229. The [Linux verify job](https://github.com/StanislavXmov/test_sdd/actions/runs/50338673962/job/155285119194) passed every step from 19:30:23 to 19:31:48 MSK (85 seconds), including frozen install, strict validation, Gitleaks, high-severity dependency audit and pnpm verify. GitHub reported CLEAN at the same head. GitHub also warned that checkout@v4 and setup-node@v4 target deprecated Node 20 and were run under Node 24. Archive with sync and merge await separate approvals.
+
+## 2026-12-18 | Change 03 local archive
+
+The owner authorized local archive with synchronization. The [archive](../openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) preserves all five files from 2135229 with only relative link adjustments. The [audit trail specification](../openspec/specs/audit-trail/spec.md) retains the purpose, six requirements and 17 scenarios. All four durable specs passed strict validation. No active changes remain.
+
+Windows pnpm verify passed after archival with 80 GRID cases and 40 Vitest tests in 12 files (19:35:05 MSK, 21.12 s). The observed archive interval from 19:32:55 through 19:35:39 MSK includes tool waits. Separate active time and token totals are unavailable. Two stale Change 01 evidence links now reference verified revision 670c2a4. Archive commit, publication, another CI run and merge await separate authorization.
+
+## 2026-12-18 | Change 03 archive publication authorization
+
+The owner authorized a separate archive commit, push to draft PR #3 and another CI check. Merge remains pending.

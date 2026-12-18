@@ -15,7 +15,7 @@ The first administrator provisioning command in step 04 needs a durable record o
 
 The implementation at `42c4df4` passed local verification. Before step 04 reuses the writer, isolate audit and health in NestJS feature modules with explicit public exports. Separate application startup, shared helpers and database infrastructure. Enforce import boundaries in lint and colocate unit tests while keeping integration tests, browser journeys and fixtures outside production output.
 
-This revision follows [ADR 0008](../../../docs/decisions/0008-backend-module-architecture.md). It preserves all six audit requirements and 17 scenarios. It adds no endpoints, business workflows, schema changes or credential changes beyond the verified implementation. The Product Owner approved this revision on 2026-12-18.
+This revision follows [ADR 0008](../../../../docs/decisions/0008-backend-module-architecture.md). It preserves all six audit requirements and 17 scenarios. It adds no endpoints, business workflows, schema changes or credential changes beyond the verified implementation. The Product Owner approved this revision on 2026-12-18.
 
 ## Capabilities
 

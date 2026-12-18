@@ -1,6 +1,6 @@
 # Change 03 verification | 2026-12-18
 
-Baseline implementation `42c4df4` followed by architecture approval `9ce1584`. Refactor verified in the local working tree on `change/establish-audit-trail`. Identify the refactor commit after publication with `git log -1 --diff-filter=A -- apps/api/src/app.module.ts`. See the [approved scenarios](../../openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) and [design](../../openspec/changes/establish-audit-trail/design.md).
+Baseline implementation `42c4df4` followed by architecture approval `9ce1584`. Refactor `2135229` on [draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) passed [Linux verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50338673962/job/155285119194), including Gitleaks, the high-severity dependency audit and pnpm verify. See the [approved scenarios](../../openspec/specs/audit-trail/spec.md) and [design](../../openspec/changes/archive/2026-12-18-establish-audit-trail/design.md).
 
 ## Reproduction and results
 
