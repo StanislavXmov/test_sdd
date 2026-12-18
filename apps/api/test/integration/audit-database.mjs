@@ -1,10 +1,22 @@
 import { expect, vi } from 'vitest'
 import { randomUUID } from 'node:crypto'
-import { AuditWriter, auditLossCount, Denied, SensitiveInput } from '../dist/audit.js'
-import { actor, change, job, policies } from './audit-fixtures.mjs'
+import { AuditWriter, auditLossCount, Denied, SensitiveInput } from '../../dist/modules/audit/index.js'
+import { NestFactory } from '@nestjs/core'
+import { AppModule } from '../../dist/app.module.js'
+import { actor, change, job, policies } from '../fixtures/audit.ts'
 
 export async function auditScenarios(owner, runtime) {
-  const writer = new AuditWriter(runtime, policies)
+  const context = await NestFactory.createApplicationContext(AppModule.register(runtime, policies), {
+    logger: false, abortOnError: false,
+  })
+  try {
+    await verifyWriter(owner, context.get(AuditWriter))
+  } finally {
+    await context.close()
+  }
+}
+
+async function verifyWriter(owner, writer) {
   const events = async id => (await owner.query(
     'SELECT * FROM rooms.audit_events WHERE object_id = $1', [id])).rows
   const values = async () => (await owner.query('TABLE rooms.sentinel')).rows

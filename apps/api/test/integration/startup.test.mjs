@@ -1,10 +1,7 @@
-import { test, expect, vi, afterEach } from 'vitest'
+import { test, expect } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { probe } from '../dist/health.js'
 import contracts from '@rooms/contracts'
 import { readFileSync } from 'node:fs'
-
-afterEach(() => vi.useRealTimers())
 
 test('strict health responses and OpenAPI snapshot', () => {
   const snapshot = JSON.parse(readFileSync('packages/contracts/openapi.json', 'utf8'))
@@ -34,25 +31,8 @@ test.each(['', 'synthetic-marker', 'postgres://rooms_runtime:synthetic-marker@lo
   'postgres://rooms:synthetic-marker@127.0.0.1:1/rooms'
 ])('invalid or unreachable migration target is redacted %s', value => {
   const env = { ...process.env, MIGRATION_DATABASE_URL: value }
-  const result = spawnSync(process.execPath, ['apps/api/dist/migrate.js'], { env, encoding: 'utf8' })
+  const result = spawnSync(process.execPath, ['apps/api/dist/infrastructure/database/migrate.js'], { env, encoding: 'utf8' })
   expect(result.status).toBe(1)
   expect(result.stderr).toContain('Migration failed')
   expect(result.stderr + result.stdout).not.toContain('synthetic-marker')
 }, 15000)
-
-test.each([500, 2200])('deadline includes %i ms acquisition', async delay => {
-  vi.useFakeTimers()
-  const release = vi.fn()
-  const query = vi.fn(() => new Promise(() => {}))
-  const connect = () => new Promise(resolve => setTimeout(() => resolve({ release, query }), delay))
-  const done = vi.fn()
-  const result = probe({ connect }).then(done)
-  await vi.advanceTimersByTimeAsync(1999)
-  expect(done).not.toHaveBeenCalled()
-  await vi.advanceTimersByTimeAsync(1)
-  expect(done).toHaveBeenCalledWith(false)
-  await vi.advanceTimersByTimeAsync(200)
-  await result
-  expect(release).toHaveBeenCalledExactlyOnceWith(true)
-  expect(query).toHaveBeenCalledTimes(delay < 2000 ? 1 : 0)
-})

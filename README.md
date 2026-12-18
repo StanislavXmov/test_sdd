@@ -17,9 +17,15 @@ Install with `pnpm install --frozen-lockfile`. Use two distinct random alphanume
 
 Public GET probes at `/api/health/live` and `/api/health/ready` indicate process liveness and database connectivity. Readiness returns 503 on failure or a two-second acquisition and query timeout. It does not check the schema. Use loopback HTTP only for this anonymous shell.
 
+## Backend modules
+
+Follow [ADR 0008](docs/decisions/0008-backend-module-architecture.md). [AppModule](apps/api/src/app.module.ts) composes database infrastructure, health and audit. Use direct relative imports inside each feature and its public alias from other features. Run `pnpm lint` to check boundaries. The [ESLint tests](scripts/api-boundaries.test.mjs) exercise allowed and forbidden imports.
+
+Run `pnpm --filter @rooms/api typecheck` to check TypeScript including colocated unit specs. The API build excludes specs and rewrites aliases in JavaScript and declarations with tsc-alias. Keep TypeScript and Vitest mappings aligned. Run `pnpm exec vitest run apps/api/src` for unit tests. Run `pnpm exec vitest run apps/api/test` after building for isolated integration and browser tests with Docker and Chromium. Tests use [synthetic fixtures](apps/api/test/fixtures).
+
 ## Internal audit writer
 
-Use the restricted pool and a trusted, server-defined action map with `AuditWriter` in [audit.ts](apps/api/src/audit.ts). Each action defines its object type, a Zod object of permitted scalar fields, optional reason codes and its administrative or generated text policy. Never derive a policy from request fields. Omit credentials, request identifiers, meeting content and personal data from these schemas. See the [synthetic policies](apps/api/test/audit-fixtures.mjs).
+Import the [public API](apps/api/src/modules/audit/index.ts) through `@modules/audit`. Register trusted server-defined policies through `AuditModule.register` and inject `AuditWriter`. The default composition registers an empty map until a feature supplies actions. Each action defines its object type, a Zod object of permitted scalar fields, optional reason codes and its administrative or generated text policy. Never derive a policy from request fields. Omit credentials, request identifiers, meeting content and personal data from these schemas. See the [synthetic policies](apps/api/test/fixtures/audit.ts).
 
 Call `run(actor, primary, related, work)` with verified actor metadata, preallocated UUIDs and complete approved snapshots. Use explicit nulls for cleared fields. Only pass trusted generated text through generatedText. Keep the internal comment out of notifications. The value checks catch recognizable patterns only. Validate business input and extend the checks as link formats evolve.
 

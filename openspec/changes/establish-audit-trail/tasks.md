@@ -27,10 +27,10 @@
 
 Groups 1–4 describe the verified implementation at `42c4df4`. The Product Owner approved group 5 and [ADR 0008](../../../docs/decisions/0008-backend-module-architecture.md) on 2026-12-18.
 
-- [ ] 5.1 Configure API aliases and separate test type checking from production emission. Verify source resolution in tsx and Vitest, compiled imports in Node and a clean build without test files or unresolved aliases.
-- [ ] 5.2 Move configuration, pool ownership and explicit migration startup into infrastructure. Update scripts and database test paths. Verify fresh, upgrade and repeat migrations, restricted grants and invalid settings without secret output.
-- [ ] 5.3 Extract AppModule and the health feature. Colocate probe unit specs. Verify application shutdown, public health responses, database outage, recovery and the two-second deadline.
-- [ ] 5.4 Split the audit feature and register its public providers. Colocate event, redaction and writer specs. Resolve the writer through NestJS without HTTP and verify actor snapshots, private fields, shared exception identity, rollback and independent attempts.
-- [ ] 5.5 Separate integration, E2E and fixture files. Update compiled entry points and verify Vitest discovers each migrated test once, including isolated PostgreSQL and Chromium smoke tests.
-- [ ] 5.6 Enforce public feature boundaries with ESLint. Demonstrate passing local and public imports and failing deep aliases, relative bypasses, self-imports, type imports and private re-exports. Confirm violations fail the lint gate.
-- [ ] 5.7 Update README paths and verification evidence. Run pnpm verify, strict change and inventory validation. Match all 17 unchanged audit scenarios to current tests and report health, migration and build regressions or skipped checks.
+- [x] 5.1 Configure API aliases and separate test type checking from production emission. Verify source resolution in tsx and Vitest, compiled imports in Node and a clean build without test files or unresolved aliases.
+- [x] 5.2 Move configuration, pool ownership and explicit migration startup into infrastructure. Update scripts and database test paths. Verify fresh, upgrade and repeat migrations, restricted grants and invalid settings without secret output.
+- [x] 5.3 Extract AppModule and the health feature. Colocate probe unit specs. Verify application shutdown, public health responses, database outage, recovery and the two-second deadline.
+- [x] 5.4 Split the audit feature and register its public providers. Colocate event, redaction and writer specs. Resolve the writer through NestJS without HTTP and verify actor snapshots, private fields, shared exception identity, rollback and independent attempts.
+- [x] 5.5 Separate integration, E2E and fixture files. Update compiled entry points and verify Vitest discovers each migrated test once, including isolated PostgreSQL and Chromium smoke tests.
+- [x] 5.6 Enforce public feature boundaries with ESLint. Demonstrate passing local and public imports and failing deep aliases, relative bypasses, self-imports, type imports and private re-exports. Confirm violations fail the lint gate.
+- [x] 5.7 Update README paths and verification evidence. Run pnpm verify, strict change and inventory validation. Match all 17 unchanged audit scenarios to current tests and report health, migration and build regressions or skipped checks.

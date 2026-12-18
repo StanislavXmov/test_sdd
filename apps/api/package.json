@@ -3,28 +3,29 @@
   "version": "0.0.0",
   "name": "@rooms/api",
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc && tsc-alias",
+    "typecheck": "tsc -p tsconfig.test.json",
     "dev": "tsx --env-file-if-exists=../../.env src/main.ts",
-    "migrate": "tsx --env-file-if-exists=../../.env.migration src/migrate.ts"
+    "migrate": "tsx --env-file-if-exists=../../.env.migration src/infrastructure/database/migrate.ts"
   },
   "dependencies": {
-    "@rooms/contracts": "workspace:*",
     "@nestjs/common": "^11",
     "@nestjs/core": "^11",
     "@nestjs/platform-express": "^11",
-    "rxjs": "^7",
-    "reflect-metadata": "^0.2",
-    "pg": "^8",
+    "@rooms/contracts": "workspace:*",
     "drizzle-orm": "^0.45",
+    "pg": "^8",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
     "zod": "^4"
   },
   "devDependencies": {
     "@types/pg": "^8",
+    "@types/supertest": "^6",
     "drizzle-kit": "^0.31",
     "supertest": "^7",
-    "@types/supertest": "^6",
     "testcontainers": "^11",
+    "tsc-alias": "1.8.16",
     "tsx": "^4"
   }
 }

@@ -1,23 +1,11 @@
 import { DatabaseError, type Pool, type PoolClient } from 'pg'
-import {
-  Denied, identity, operation, success,
-  type Actor, type Change, type Operation, type Outcome, type Policies,
-} from './audit-event'
-export { Denied, SensitiveInput } from './audit-event'
+import { identity, operation, success } from './audit.event'
+import { Denied } from './audit.errors'
+import { append } from './audit.repository'
+import type { Actor, Change, Policies } from './audit.types'
 
-type Event = ReturnType<typeof identity> & Partial<ReturnType<typeof success>>
 type Work<T> = (transaction: Pick<PoolClient, 'query'>) => Promise<T>
-
-function append(client: PoolClient, op: Operation, event: Event, outcome: Outcome, reason?: string) {
-  const user = op.actor.kind === 'USER' ? op.actor : undefined
-  return client.query(`INSERT INTO rooms.audit_events
-    (operation_id, actor_kind, user_id, actor_role, action, object_type, object_id,
-     outcome, reason_code, explanation, internal_comment, generated_text, before_values, after_values)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
-  [op.id, op.actor.kind, user?.userId, user?.role, event.action, event.objectType,
-    event.objectId, outcome, reason, event.explanation, event.internalComment,
-    event.generatedText, event.before, event.after])
-}
+type Connections = Pick<Pool, 'connect'>
 
 let losses = 0
 export function auditLossCount() {
@@ -25,7 +13,7 @@ export function auditLossCount() {
 }
 
 // Bound acquisition and insertion together. A late checkout must never write.
-async function independent(pool: Pool, write: (client: PoolClient) => Promise<unknown>) {
+async function independent(pool: Connections, write: (client: PoolClient) => Promise<unknown>) {
   let client: PoolClient | undefined
   let expired = false
   let timer: NodeJS.Timeout | undefined
@@ -52,7 +40,7 @@ async function independent(pool: Pool, write: (client: PoolClient) => Promise<un
 }
 
 export class AuditWriter {
-  constructor(private readonly pool: Pool, private readonly policies: Policies) {}
+  constructor(private readonly pool: Connections, private readonly policies: Policies) {}
 
   async run<T>(actor: Actor, primary: Change, related: readonly Change[], work: Work<T>): Promise<T> {
     const op = operation(actor)

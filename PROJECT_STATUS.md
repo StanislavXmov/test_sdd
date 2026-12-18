@@ -1,6 +1,6 @@
-# Project status | Change 03 backend refactor approved
+# Project status | Change 03 backend refactor locally verified
 
-**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) on `change/establish-audit-trail`. Implementation `42c4df4` verified. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan approved.**
+**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) on `change/establish-audit-trail`. Baseline `42c4df4` and local refactor verified. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan approved.**
 
 Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
@@ -18,7 +18,7 @@ The Product Owner approved the [specification](openspec/changes/establish-audit-
 
 ## Approved structural revision
 
-The owner approved [ADR 0008](docs/decisions/0008-backend-module-architecture.md), the [design](openspec/changes/establish-audit-trail/design.md#backend-module-refactor) and [tasks 5.1–5.7](openspec/changes/establish-audit-trail/tasks.md). The 17 audit scenarios remain unchanged. The owner authorized one local documentation commit and implementation of tasks 5.1–5.7. Start at 5.1. Existing verification covers the baseline only.
+The owner approved [ADR 0008](docs/decisions/0008-backend-module-architecture.md), the [design](openspec/changes/establish-audit-trail/design.md#backend-module-refactor) and [tasks 5.1–5.7](openspec/changes/establish-audit-trail/tasks.md). The 17 audit scenarios remain unchanged. The owner authorized local documentation commit `9ce1584` and implementation of tasks 5.1–5.7. All 18 tasks are complete. [Updated verification](docs/verification/establish-audit-trail.md) covers the refactor and all 17 scenarios. The owner authorized a separate local refactoring commit. Await explicit authorization for push and PR publication.
 
 ## Resume
 

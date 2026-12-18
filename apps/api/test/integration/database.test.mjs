@@ -1,14 +1,11 @@
 import { test, expect } from 'vitest'
-import { GenericContainer, Wait } from 'testcontainers'
 import { randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { parse } from 'yaml'
-import pg from 'pg'
 import request from 'supertest'
-import { createApi } from '../dist/health.js'
+import { createApi } from '../../dist/app.module.js'
 import contracts from '@rooms/contracts'
-import { smoke } from '../../web/smoke.mjs'
+import { withDatabase } from '../fixtures/database.mjs'
 import { auditScenarios } from './audit-database.mjs'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate as applyBaseline } from 'drizzle-orm/node-postgres/migrator'
@@ -48,26 +45,14 @@ async function privileges(runtime, migrate) {
   expect((await runtime.query('TABLE rooms.audit_events')).rows).toEqual([row])
 }
 
-test('isolated migrations, outage, recovery and browser', async () => {
-  const password = randomUUID()
-  const image = parse(readFileSync('compose.yaml', 'utf8')).services.db.image
-  const db = await new GenericContainer(image)
-    .withEnvironment({ POSTGRES_PASSWORD: password })
-    .withExposedPorts(5432)
-    .withWaitStrategy(Wait.forLogMessage('database system is ready to accept connections', 2))
-    .start()
-  const url = 'postgres://postgres:' + password + '@' + db.getHost() + ':' + db.getMappedPort(5432) + '/postgres'
-  const pool = new pg.Pool({connectionString: url})
-  const runtimePassword = randomUUID()
-  const runtime = new pg.Pool({connectionString: url.replace('postgres:' + password, 'rooms_runtime:' + runtimePassword), max: 1, connectionTimeoutMillis: 2000})
+test('isolated migrations, outage, recovery and audit', () => withDatabase(async ({ db, pool, runtime, url }) => {
   const api = await createApi(runtime)
   try {
-    await api.listen(3000, '127.0.0.1')
+    await api.init()
     expect((await pool.query("SELECT to_regnamespace('rooms') AS name")).rows[0].name).toBeNull()
-    const migrate = (target = url) => execFileSync(process.execPath, ['apps/api/dist/migrate.js'], {
+    const migrate = (target = url) => execFileSync(process.execPath, ['apps/api/dist/infrastructure/database/migrate.js'], {
       env: { ...process.env, MIGRATION_DATABASE_URL: target }
     })
-    await pool.query("CREATE ROLE rooms_runtime LOGIN PASSWORD '" + runtimePassword + "'")
     await pool.query('CREATE DATABASE fresh')
     migrate(url.replace(/postgres$/, 'fresh'))
     await baseline(pool)
@@ -93,11 +78,7 @@ test('isolated migrations, outage, recovery and browser', async () => {
       await check('ready', 503, contracts.Unavailable)
     } finally { execFileSync('docker', ['unpause', db.getId()]) }
     await check('ready', 200, contracts.Ready)
-    await smoke()
   } finally {
     await api.close()
-    await runtime.end()
-    await pool.end()
-    await db.stop()
   }
-}, 120000)
+}), 120000)

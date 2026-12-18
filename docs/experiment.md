@@ -173,3 +173,13 @@ The Product Owner approved [ADR 0008](decisions/0008-backend-module-architecture
 ## 2026-12-18 | Change 03 refactoring authorization
 
 The owner authorized a local architecture documentation commit followed by implementation of tasks 5.1–5.7. The refactoring code commit and publication remain separate decisions.
+
+## 2026-12-18 | Change 03 refactoring handoff
+
+The owner authorized the documentation commit 9ce1584 and the refactor. The first observed checkpoint at 19:18:14 MSK includes preparation for the documentation commit. The evidence check ran at 19:26:54 MSK. Separate implementation time, waiting time and token totals are unavailable. The [verification report](verification/establish-audit-trail.md) records the initial lint false positive, its fix and the successful rerun.
+
+All 18 tasks are complete locally. Windows pnpm verify passed 40 Vitest cases in 12 files (19:26:13 MSK, 22.99 s) and 80 GRID cases. All 17 original scenarios remain mapped. Strict validation passed. The refactoring code, tests and updated evidence remain uncommitted for review. No push, PR, archive or merge authorized.
+
+## 2026-12-18 | Change 03 refactoring commit authorization
+
+The Product Owner authorized one separate local commit of the verified backend refactor, tests and supporting documentation. All 18 tasks are complete. Publication, archive and merge remain pending.
