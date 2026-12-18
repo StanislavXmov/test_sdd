@@ -1,6 +1,6 @@
-# Project status | Change 03 archived locally
+# Project status | Change 03 merged
 
-**2026-12-18 · [Change 03](openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) on `change/establish-audit-trail`. Baseline `42c4df4` and local refactor verified. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan approved.**
+**2026-12-18 · [Change 03](openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) merged into `origin/master` as `677ef27`. Await authorization for step 04, `bootstrap-admin-account`. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan approved.**
 
 Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
@@ -18,7 +18,7 @@ The Product Owner approved the [specification](openspec/specs/audit-trail/spec.m
 
 ## Approved structural revision
 
-The owner approved [ADR 0008](docs/decisions/0008-backend-module-architecture.md), the [design](openspec/changes/archive/2026-12-18-establish-audit-trail/design.md#backend-module-refactor) and [tasks 5.1–5.7](openspec/changes/archive/2026-12-18-establish-audit-trail/tasks.md). The 17 audit scenarios remain unchanged. The owner authorized local documentation commit `9ce1584` and implementation of tasks 5.1–5.7. All 18 tasks are complete. [Updated verification](docs/verification/establish-audit-trail.md) covers the refactor and all 17 scenarios. Refactor commit `2135229` is the head of [draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) into master. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50338673962/job/155285119194) passed. The owner authorized local archive with spec synchronization. The owner authorized a separate archive commit, push to PR #3 and another CI run. Merge remains pending.
+The owner approved [ADR 0008](docs/decisions/0008-backend-module-architecture.md), the [design](openspec/changes/archive/2026-12-18-establish-audit-trail/design.md#backend-module-refactor) and [tasks 5.1–5.7](openspec/changes/archive/2026-12-18-establish-audit-trail/tasks.md). The 17 audit scenarios remain unchanged. The owner authorized local documentation commit `9ce1584` and implementation of tasks 5.1–5.7. All 18 tasks are complete. [Updated verification](docs/verification/establish-audit-trail.md) covers the refactor and all 17 scenarios. Refactor commit `2135229` passed the first CI run on [draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) into master. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50338673962/job/155285119194) passed. The owner authorized local archive with spec synchronization. The owner authorized a separate archive commit, push to PR #3 and another CI run. Archive commit `b4f0767` was the verified head of PR #3. [Archive verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50340000856/job/155289708689) passed. The owner authorized marking PR #3 ready, squash merge and master verification. GitHub merged the reviewed tree as `677ef27`. [Master verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50340719654/job/155292243052) passed.
 
 ## Resume
 

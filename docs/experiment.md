@@ -197,3 +197,11 @@ Windows pnpm verify passed after archival with 80 GRID cases and 40 Vitest tests
 ## 2026-12-18 | Change 03 archive publication authorization
 
 The owner authorized a separate archive commit, push to draft PR #3 and another CI check. Merge remains pending.
+
+## 2026-12-18 | Change 03 hosted archive verification
+
+Archive commit b4f0767 reached [draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3). The [Linux verify job](https://github.com/StanislavXmov/test_sdd/actions/runs/50340000856/job/155289708689) passed all steps from 19:37:23 to 19:39:16 MSK (113 seconds), including strict OpenSpec validation, Gitleaks, the high-severity dependency audit and pnpm verify. GitHub reported CLEAN for the same head. The PR remains open in draft against master. Merge awaits approval.
+
+## 2026-12-18 | Change 03 merged
+
+The owner authorized taking [PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) out of draft, squash merge and verification on master. GitHub merged the checked head b4f0767 as 677ef27 at 19:40:53 MSK. The Git trees matched. The [master push job](https://github.com/StanislavXmov/test_sdd/actions/runs/50340719654/job/155292243052) passed every step from 19:41:20 to 19:43:23 MSK (123 seconds), including strict OpenSpec validation, Gitleaks, the high-severity dependency audit and pnpm verify. Change 03 is complete. Step 04 awaits authorization.
