@@ -1,6 +1,6 @@
-# Project status | Change 02 archived
+# Project status | Change 03 specification approved
 
-**2026-12-17 · Branch `change/establish-grid-foundations` · Next action — verify the archive revision in PR #2 before requesting merge approval for [Change 02](openspec/changes/archive/2026-12-17-establish-grid-foundations/proposal.md).**
+**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) specification approved on `codex/propose-audit-trail` from `origin/master` at `a69f1f6`.**
 
 Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
@@ -10,10 +10,14 @@ The owner approved the [MVP audit and D1–D5](docs/exploration/mvp-audit.md), m
 
 ## Authorization and inventory
 
-Change 01 is merged. Three durable specs cover eleven requirements and twenty-five scenarios. No changes are active. The owner approved the [Change 02 specification](openspec/specs/grid-foundations/spec.md) on 2026-12-17. Use shadcn/ui with Base UI and GRID styling per [ADR 0003](docs/decisions/0003-browser.md). Apply authorized on 2026-12-17. All eleven tasks complete. The owner approved the 20 Linux visual baselines on 2026-12-17. See [verification](docs/verification/establish-grid-foundations.md). The owner authorized one local implementation commit. [Draft PR #2](https://github.com/StanislavXmov/test_sdd/pull/2) is open against master. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50124858836) passed for 3aa8de1. The owner authorized local archive with spec synchronization. The owner authorized the archive commit, push to PR #2 and CI verification. Merge awaits separate approval.
+Change 01 is merged. Three durable specs cover eleven requirements and twenty-five scenarios. Change 03 is the only active proposal. The owner approved the [Change 02 specification](openspec/specs/grid-foundations/spec.md) on 2026-12-17. Use shadcn/ui with Base UI and GRID styling per [ADR 0003](docs/decisions/0003-browser.md). Apply authorized on 2026-12-17. All eleven tasks complete. The owner approved the 20 Linux visual baselines on 2026-12-17. See [verification](docs/verification/establish-grid-foundations.md). The owner authorized one local implementation commit. [PR #2](https://github.com/StanislavXmov/test_sdd/pull/2) was squash merged into master as `a69f1f6`. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50124858836) passed for 3aa8de1. The owner authorized local archive with spec synchronization. The owner authorized the archive commit, push to PR #2 and CI verification. The owner authorized squash merge and master verification.
+
+## Change 03 approval
+
+The Product Owner approved the [specification](openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) on 2026-12-18, including decisions 03.1–03.9, separate migration credentials, generated text masking and optional reason codes in the [design](openspec/changes/establish-audit-trail/design.md). Strict validation passed. All [11 tasks](openspec/changes/establish-audit-trail/tasks.md) and behavioral verification remain pending. The owner authorized implementation on 2026-12-18 and one local planning commit on `change/establish-audit-trail`. Resume with task 1.1 using openspec-apply-change. Git publication and archive remain separate decisions.
 
 ## Resume
 
 1. Follow [AGENTS.md](AGENTS.md) and verify the inventory with [README](README.md) commands. Discuss in Russian and write technical artifacts in English.
 2. Consult the [remaining decisions](docs/exploration/open-questions.md) by step. Do not repeat discovery or the MVP audit.
-3. Follow the [Git workflow](docs/exploration/git-workflow.md) and [test plan](docs/exploration/testing.md). Keep the approved PNG files under apps/web/baselines with the implementation. Check CI again after publishing the archive revision. Preserve the React skill commit and pending Change 01 handoff notes.
+3. Follow the [Git workflow](docs/exploration/git-workflow.md) and [test plan](docs/exploration/testing.md). Keep the approved PNG files under apps/web/baselines with the implementation. [Archive verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50126450831) passed for PR head 1ba0a1a. [Master verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50127236630) passed. Preserve local handoff notes and start future work from the merged revision.

@@ -80,6 +80,10 @@ The owner authorized archiving Change 01 with spec synchronization. The [archive
 
 The local post-archive pnpm verify run passed lint, type checks, builds and all ten automated tests. The observed interval from the first archive check at 19:12:51 MSK through the test start at 19:14:03 MSK includes tool waits. Vitest reported 12.37 seconds. Active maintenance time is unavailable. The owner subsequently authorized a separate archive commit and push to PR #1. Merge approval remains pending.
 
+## 2026-12-17 | Change 01 merged
+
+The owner approved a squash merge. [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1) left draft status and merged into master as 30de41c at 19:19:28 MSK. The [archive revision check](https://github.com/StanislavXmov/test_sdd/actions/runs/50098566766) passed in 84 seconds for c5b8fbc. The [master push check](https://github.com/StanislavXmov/test_sdd/actions/runs/50099321392) passed in 68 seconds. Both runs warned about the Node 20 target of checkout and setup-node v4. The merged tree matched the reviewed branch. No subsequent change is authorized.
+
 ## 2026-12-17 | React skill before step 02
 
 The owner requested project-level React guidance. Installed [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices) v1.0.0 (MIT) under `.agents/skills/vercel-react-best-practices`. This changes the assistance available from step 02 onward. Track any observed effects separately from OpenSpec. No impact has been measured yet.
@@ -123,3 +127,25 @@ Windows pnpm verify passed after archive with 80 catalog cases and 11 Vitest tes
 ## 2026-12-17 | Archive publication 02
 
 The owner authorized a separate archive commit, push to draft PR #2 and another GitHub Actions check. Merge remains pending.
+
+## 2026-12-17 | Hosted archive verification 02
+
+Archive commit 1ba0a1a reached [draft PR #2](https://github.com/StanislavXmov/test_sdd/pull/2). The [verify job](https://github.com/StanislavXmov/test_sdd/actions/runs/50126450831/job/154561962324) passed all steps from 21:28:45 to 21:30:37 MSK (112 seconds). GitHub reported CLEAN for the same head. Merge remains pending.
+
+## 2026-12-17 | Change 02 merged
+
+The owner authorized taking [PR #2](https://github.com/StanislavXmov/test_sdd/pull/2) out of draft, squash merge and verification on master. GitHub merged the reviewed head 1ba0a1a as a69f1f6 at 21:32:26 MSK. The Git trees matched. The [master push job](https://github.com/StanislavXmov/test_sdd/actions/runs/50127236630/job/154564698830) passed all steps in 103 seconds, from 21:32:36 to 21:34:19 MSK. No subsequent change is authorized.
+
+## 2026-12-18 | Change 03 Explore and Propose
+
+The owner resolved nine planning choices (03.1–03.9) and authorized [establish-audit-trail](../openspec/changes/establish-audit-trail/proposal.md) proposal creation only. Preserved the Change 02 handoff edits on codex/propose-audit-trail from a69f1f6. The existing shared database setting led to a proposed credential split. Generated text masking and optional reason codes also await review.
+
+Observed planning checkpoint 18:43:37 MSK through validation at 18:45:46 MSK includes an 11.8 s branch command with permission handling. Exact phase start, separate waiting and active time, and token counts are unavailable. All four artifacts are complete. Strict change and inventory validation passed (one change and three specs). Six requirements contain 17 scenarios. All 11 implementation tasks are pending. No behavioral evidence collected. Next step is Product Owner review. Specification approval and apply authorization remain pending.
+
+## 2026-12-18 | Change 03 specification approval
+
+The Product Owner approved the [audit trail specification](../openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) as presented, covering six requirements and 17 scenarios. Scope includes decisions 03.1–03.9, separate runtime and migration credentials, masking of sensitive generated text and optional safe reason codes. Strict validation passed again. All 11 tasks remain pending. Await explicit authorization to apply. No implementation or behavioral verification has started.
+
+## 2026-12-18 | Change 03 apply authorization
+
+The Product Owner authorized implementation and one separate local commit of the approved planning artifacts and handoff records. The implementation branch change/establish-audit-trail starts from a69f1f6. All 11 tasks remain pending at this checkpoint. No push authorized.
