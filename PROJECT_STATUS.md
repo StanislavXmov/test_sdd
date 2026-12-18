@@ -1,12 +1,12 @@
-# Project status | Change 03 locally verified
+# Project status | Change 03 backend refactor approved
 
-**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) implemented on `change/establish-audit-trail` after planning commit `b273494`.**
+**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) on `change/establish-audit-trail`. Implementation `42c4df4` verified. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan approved.**
 
 Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
 ## Settled scope
 
-The owner approved the [MVP audit and D1–D5](docs/exploration/mvp-audit.md), milestones A–C and the [24-step roadmap](docs/exploration/roadmap.md) with one active change at a time. Preserve the [product](docs/exploration/product.md), [security baseline](docs/exploration/security.md), [boundary scenarios](docs/exploration/edge-cases.md) and [seven ADRs](docs/decisions/README.md). The [experiment log](docs/experiment.md) records successful fresh-session recovery.
+The owner approved the [MVP audit and D1–D5](docs/exploration/mvp-audit.md), milestones A–C and the [24-step roadmap](docs/exploration/roadmap.md) with one active change at a time. Preserve the [product](docs/exploration/product.md), [security baseline](docs/exploration/security.md), [boundary scenarios](docs/exploration/edge-cases.md) and [accepted ADRs](docs/decisions/README.md). The [experiment log](docs/experiment.md) records successful fresh-session recovery.
 
 ## Authorization and inventory
 
@@ -14,7 +14,11 @@ Change 01 is merged. Three durable specs cover eleven requirements and twenty-fi
 
 ## Change 03 approval
 
-The Product Owner approved the [specification](openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) on 2026-12-18, including decisions 03.1–03.9, separate migration credentials, generated text masking and optional reason codes in the [design](openspec/changes/establish-audit-trail/design.md). Strict validation passed. The owner authorized implementation and one local planning commit. All [11 tasks](openspec/changes/establish-audit-trail/tasks.md) are complete. [Local verification](docs/verification/establish-audit-trail.md) passed for 17 scenarios. Review the [database setup change](README.md) before local startup. The owner authorized one local implementation commit. Await separate authorization for push and PR publication. Archive and merge also require explicit approval.
+The Product Owner approved the [specification](openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) on 2026-12-18, including decisions 03.1–03.9, separate migration credentials, generated text masking and optional reason codes in the [design](openspec/changes/establish-audit-trail/design.md). Strict validation passed. The owner authorized implementation and one local planning commit. The first 11 [tasks](openspec/changes/establish-audit-trail/tasks.md) are complete. [Local verification](docs/verification/establish-audit-trail.md) passed for 17 scenarios. Review the [database setup change](README.md) before local startup. The owner authorized one local implementation commit. Await separate authorization for push and PR publication. Archive and merge also require explicit approval.
+
+## Approved structural revision
+
+The owner approved [ADR 0008](docs/decisions/0008-backend-module-architecture.md), the [design](openspec/changes/establish-audit-trail/design.md#backend-module-refactor) and [tasks 5.1–5.7](openspec/changes/establish-audit-trail/tasks.md). The 17 audit scenarios remain unchanged. The owner authorized one local documentation commit and implementation of tasks 5.1–5.7. Start at 5.1. Existing verification covers the baseline only.
 
 ## Resume
 

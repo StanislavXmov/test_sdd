@@ -1,6 +1,6 @@
 # Architecture decision records
 
-These records capture owner choices during Explore on 2026-12-16. Accepted means the direction was selected. Implementation requires a separately approved OpenSpec change.
+These records capture architecture choices and proposals. Accepted means the direction was selected. Implementation requires a separately approved OpenSpec change.
 
 | ID | Decision | Status |
 |---|---|---|
@@ -11,6 +11,7 @@ These records capture owner choices during Explore on 2026-12-16. Accepted means
 | [0005](0005-security.md) | Authorization and privileged actions | Accepted |
 | [0006](0006-concurrency.md) | Concurrent edits and bulk confirmation | Accepted |
 | [0007](0007-recovery.md) | Backup and recovery | Accepted |
+| [0008](0008-backend-module-architecture.md) | Backend module architecture | Accepted |
 
 ## Maintenance
 

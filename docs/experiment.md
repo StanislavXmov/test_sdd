@@ -159,3 +159,17 @@ All 11 tasks completed. An initial [independent attempt record](verification/est
 ## 2026-12-18 | Change 03 implementation commit authorization
 
 The owner authorized one local implementation commit on change/establish-audit-trail after verification. Push, PR publication, archive and merge remain pending.
+
+## 2026-12-18 | Change 03 architecture review
+
+After implementation commit 42c4df4, the Product Owner selected feature-based NestJS modules, hybrid test placement, mixed imports, public entry points enforced by ESLint and separate common and infrastructure directories. The owner authorized an updated proposal and [ADR 0008](decisions/0008-backend-module-architecture.md). Both remain proposed. The original 11 tasks stay complete and seven new tasks await approval. The audit delta matches 42c4df4 exactly.
+
+Observed planning checkpoint 19:15:04 MSK through validation at 19:16:27 MSK. Separate waiting time, active time and token totals are unavailable. Strict change and inventory checks passed. No source changes or new behavioral evidence. Next step is owner review of the revised scope before applying it.
+
+## 2026-12-18 | Change 03 architecture approval
+
+The Product Owner approved [ADR 0008](decisions/0008-backend-module-architecture.md) and the [updated Change 03 plan](../openspec/changes/establish-audit-trail/proposal.md). The five backend conventions now apply. Tasks 5.1–5.7 remain open pending explicit authorization to start the refactor. The 17 audit scenarios and verified implementation at 42c4df4 are unchanged.
+
+## 2026-12-18 | Change 03 refactoring authorization
+
+The owner authorized a local architecture documentation commit followed by implementation of tasks 5.1–5.7. The refactoring code commit and publication remain separate decisions.
