@@ -6,7 +6,7 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "dev": "tsx --env-file-if-exists=../../.env src/main.ts",
-    "migrate": "tsx --env-file-if-exists=../../.env src/migrate.ts"
+    "migrate": "tsx --env-file-if-exists=../../.env.migration src/migrate.ts"
   },
   "dependencies": {
     "@rooms/contracts": "workspace:*",

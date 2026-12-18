@@ -1,6 +1,6 @@
-# Project status | Change 03 specification approved
+# Project status | Change 03 locally verified
 
-**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) specification approved on `codex/propose-audit-trail` from `origin/master` at `a69f1f6`.**
+**2026-12-18 · [Change 03](openspec/changes/establish-audit-trail/proposal.md) implemented on `change/establish-audit-trail` after planning commit `b273494`.**
 
 Start with `git status -sb` and `git log -1 --oneline`. Squash commit `30de41c` incorporates [PR #1](https://github.com/StanislavXmov/test_sdd/pull/1).
 
@@ -14,7 +14,7 @@ Change 01 is merged. Three durable specs cover eleven requirements and twenty-fi
 
 ## Change 03 approval
 
-The Product Owner approved the [specification](openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) on 2026-12-18, including decisions 03.1–03.9, separate migration credentials, generated text masking and optional reason codes in the [design](openspec/changes/establish-audit-trail/design.md). Strict validation passed. All [11 tasks](openspec/changes/establish-audit-trail/tasks.md) and behavioral verification remain pending. The owner authorized implementation on 2026-12-18 and one local planning commit on `change/establish-audit-trail`. Resume with task 1.1 using openspec-apply-change. Git publication and archive remain separate decisions.
+The Product Owner approved the [specification](openspec/changes/establish-audit-trail/specs/audit-trail/spec.md) on 2026-12-18, including decisions 03.1–03.9, separate migration credentials, generated text masking and optional reason codes in the [design](openspec/changes/establish-audit-trail/design.md). Strict validation passed. The owner authorized implementation and one local planning commit. All [11 tasks](openspec/changes/establish-audit-trail/tasks.md) are complete. [Local verification](docs/verification/establish-audit-trail.md) passed for 17 scenarios. Review the [database setup change](README.md) before local startup. The owner authorized one local implementation commit. Await separate authorization for push and PR publication. Archive and merge also require explicit approval.
 
 ## Resume
 

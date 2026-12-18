@@ -8,6 +8,13 @@
       "when": 1797523200000,
       "tag": "0000_rooms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797638400000,
+      "tag": "0001_audit",
+      "breakpoints": true
     }
   ]
 }

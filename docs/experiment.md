@@ -149,3 +149,13 @@ The Product Owner approved the [audit trail specification](../openspec/changes/e
 ## 2026-12-18 | Change 03 apply authorization
 
 The Product Owner authorized implementation and one separate local commit of the approved planning artifacts and handoff records. The implementation branch change/establish-audit-trail starts from a69f1f6. All 11 tasks remain pending at this checkpoint. No push authorized.
+
+## 2026-12-18 | Change 03 Apply and local verification
+
+The owner resumed implementation after planning commit b273494. First observed apply checkpoint 18:50:40 MSK, interrupted before code edits. Resumed checkpoint 18:53:46 MSK through scenario mapping check at 19:03:22 MSK. These timestamps include command and permission waits. Separate active time, complete waiting time and tokens are unavailable.
+
+All 11 tasks completed. An initial [independent attempt record](verification/establish-audit-trail.md) test caught a DENIED classification mismatch across module instances. The shared writer export corrected it. API checks passed on rerun. Windows pnpm verify passed 80 catalog cases and 27 Vitest tests (19:02:10 MSK, 26.16 s). Strict validation passed. All 17 scenario names matched the evidence table. See the [report](verification/establish-audit-trail.md) for limitations and skipped checks. No implementation commit, publication, archive or merge authorized. Next step is owner review.
+
+## 2026-12-18 | Change 03 implementation commit authorization
+
+The owner authorized one local implementation commit on change/establish-audit-trail after verification. Push, PR publication, archive and merge remain pending.

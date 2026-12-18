@@ -8,11 +8,22 @@ Use Node 22.24.0, pnpm 11.1.1 and Docker with Linux containers and Compose v2. T
 
 Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest checkpoint, branch and next review. This public learning repository uses synthetic data. Never include real credentials, employee data or recovery links.
 
-Install with `pnpm install --frozen-lockfile`. Copy `.env.example` to an ignored `.env` and supply the same random local alphanumeric password in both places. Use fresh synthetic credentials only.
+Install with `pnpm install --frozen-lockfile`. Use two distinct random alphanumeric passwords and the URL formats shown in the templates, without query parameters. Keep both local files ignored.
 
-Run `pnpm infra:up`, `pnpm db:migrate` and `pnpm dev` in order. Open http://127.0.0.1:5173. Stop both apps with Ctrl+C and run `pnpm infra:down` to retain the volume. The explicit migration creates the rooms schema once. API startup never applies migrations.
+1. Copy `.env.migration.example` to `.env.migration`. Set POSTGRES_PASSWORD and the password in MIGRATION_DATABASE_URL to the same synthetic owner password. For an existing volume move the existing owner credentials here. Changing the file cannot reset the volume password.
+2. Keep only the restricted DATABASE_URL from `.env.example` in `.env`. Replace the placeholder with a different synthetic password. Remove any old exported connection settings from your shell.
+3. Run `pnpm infra:up`. Once per fresh or upgraded cluster, open `docker compose --env-file .env.migration exec db psql -U rooms -d rooms`. Run `CREATE ROLE rooms_runtime LOGIN;`, then `\password rooms_runtime` and enter the runtime password at the prompts. Exit with `\q`. Use a dedicated login without ownership, memberships or privileged attributes.
+4. Run `pnpm db:migrate`, then `pnpm dev`. Open http://127.0.0.1:5173. API startup never runs migrations. For later starts skip role creation. Stop both apps with Ctrl+C and run `pnpm infra:down` to retain the volume.
 
 Public GET probes at `/api/health/live` and `/api/health/ready` indicate process liveness and database connectivity. Readiness returns 503 on failure or a two-second acquisition and query timeout. It does not check the schema. Use loopback HTTP only for this anonymous shell.
+
+## Internal audit writer
+
+Use the restricted pool and a trusted, server-defined action map with `AuditWriter` in [audit.ts](apps/api/src/audit.ts). Each action defines its object type, a Zod object of permitted scalar fields, optional reason codes and its administrative or generated text policy. Never derive a policy from request fields. Omit credentials, request identifiers, meeting content and personal data from these schemas. See the [synthetic policies](apps/api/test/audit-fixtures.mjs).
+
+Call `run(actor, primary, related, work)` with verified actor metadata, preallocated UUIDs and complete approved snapshots. Use explicit nulls for cleared fields. Only pass trusted generated text through generatedText. Keep the internal comment out of notifications. The value checks catch recognizable patterns only. Validate business input and extend the checks as link formats evolve.
+
+The writer stages events first. Within work use only the supplied query handle for transactional writes, check versions and affected rows, and throw Denied from the same module for refusals. Never issue transaction control in work. Send notifications only after confirmed commit. Map errors to safe responses without logging original exceptions. A failed independent attempt emits a fixed diagnostic and increments auditLossCount for this process. A lost commit response requires reconciliation before retry. The writer provides no automatic retry, public endpoint or protection against privileged database operators. Feature integrations follow in later changes.
 
 ## GRID catalog
 

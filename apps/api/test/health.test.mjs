@@ -17,7 +17,10 @@ test('strict health responses and OpenAPI snapshot', () => {
   }
 })
 
-test.each(['', 'synthetic-marker', 'https://synthetic-marker.invalid'])('reject invalid settings %s', value => {
+test.each(['', 'synthetic-marker', 'https://synthetic-marker.invalid',
+  'postgres://rooms:synthetic-marker@localhost/rooms',
+  'postgres://rooms_runtime:synthetic-marker@localhost/rooms?user=rooms'
+])('reject invalid settings %s', value => {
   const env = { ...process.env }
   if (value) env.DATABASE_URL = value
   else delete env.DATABASE_URL
@@ -27,8 +30,10 @@ test.each(['', 'synthetic-marker', 'https://synthetic-marker.invalid'])('reject 
   expect(result.stdout + result.stderr).not.toContain('synthetic-marker')
 }, 15000)
 
-test('unreachable migration target is redacted', () => {
-  const env = { ...process.env, DATABASE_URL: 'postgres://rooms:synthetic-marker@127.0.0.1:1/rooms' }
+test.each(['', 'synthetic-marker', 'postgres://rooms_runtime:synthetic-marker@localhost/rooms',
+  'postgres://rooms:synthetic-marker@127.0.0.1:1/rooms'
+])('invalid or unreachable migration target is redacted %s', value => {
+  const env = { ...process.env, MIGRATION_DATABASE_URL: value }
   const result = spawnSync(process.execPath, ['apps/api/dist/migrate.js'], { env, encoding: 'utf8' })
   expect(result.status).toBe(1)
   expect(result.stderr).toContain('Migration failed')

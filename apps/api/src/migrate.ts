@@ -5,7 +5,7 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { databaseUrl } from './config'
 
 async function run() {
-  const pool = new Pool({ connectionString: databaseUrl(), connectionTimeoutMillis: 3000 })
+  const pool = new Pool({ connectionString: databaseUrl('MIGRATION_DATABASE_URL'), connectionTimeoutMillis: 3000 })
   try {
     await migrate(drizzle(pool), { migrationsFolder: join(__dirname, '../drizzle') })
   } finally {
@@ -14,6 +14,6 @@ async function run() {
 }
 
 run().catch(() => {
-  console.error('Migration failed. Check DATABASE_URL and database availability.')
+  console.error('Migration failed. Check MIGRATION_DATABASE_URL, roles and database availability.')
   process.exitCode = 1
 })
