@@ -15,6 +15,14 @@ Read README.md for shell setup and commands, docs/experiment.md for handoff, and
 - openspec/specs/ holds current requirements. openspec/changes/ holds proposed deltas, tasks and design decisions. Preserve history in changes/archive/. Do not duplicate requirements here.
 - Update README with tested run, build, lint, analysis and test commands as they become available.
 
+## Backend architecture
+
+[ADR 0008](docs/decisions/0008-backend-module-architecture.md) was accepted for Change 03. Follow these conventions for backend work.
+
+- Group NestJS code by feature in `apps/api/src/modules`. Keep shared helpers in `common`, technical integrations in `infrastructure` and business rules in their feature.
+- Use relative imports inside each feature and aliases to its public `index.ts` across features. Enforce boundaries with ESLint. Preserve workspace package names.
+- Colocate unit specs. Separate integration tests, E2E tests and fixtures under `apps/api/test`. Exclude tests from production builds.
+
 ## Workflow
 
 1. Use openspec-explore to establish users, outcomes, constraints, risks, alternatives and exclusions. The Product Owner decides scope and critical architecture.

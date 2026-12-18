@@ -1,6 +1,6 @@
 # Security decisions | Explore checkpoint 3
 
-Owner selections from steps 44–52 for the public learning project. These are planning inputs. No controls have been implemented or verified. See [account transitions](edge-cases.md) and [approved cross-policy decisions](mvp-audit.md).
+Owner selections from steps 44–52 for the public learning project. See the [audit trail specification](../../openspec/specs/audit-trail/spec.md) and [verified controls](../verification/establish-audit-trail.md) for Change 03. Other planning inputs include [account transitions](edge-cases.md) and [approved cross-policy decisions](mvp-audit.md).
 
 ## 44. Passwords
 

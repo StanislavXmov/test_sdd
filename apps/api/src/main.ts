@@ -1,12 +1,14 @@
-import { Pool } from 'pg'
-import { databaseUrl } from './config'
-import { createApi } from './health'
+import { createApi } from './app.module'
 
 async function start() {
-  const pool = new Pool({ connectionString: databaseUrl(), connectionTimeoutMillis: 2000 })
-  pool.on('error', () => console.error('Database connection lost'))
-  const app = await createApi(pool)
-  await app.listen(3000, '127.0.0.1')
+  const app = await createApi()
+  app.enableShutdownHooks()
+  try {
+    await app.listen(3000, '127.0.0.1')
+  } catch (error) {
+    await app.close()
+    throw error
+  }
 }
 
 start().catch(() => {

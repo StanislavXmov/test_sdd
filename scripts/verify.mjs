@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 
 const marker = 'synthetic-server-value-49'
-const env = { ...process.env, DATABASE_URL: marker, POSTGRES_PASSWORD: marker, TURBO_FORCE: 'true' }
+const env = { ...process.env, DATABASE_URL: marker, MIGRATION_DATABASE_URL: marker, POSTGRES_PASSWORD: marker, TURBO_FORCE: 'true' }
 for (const gate of ['lint', 'typecheck', 'build', 'storybook:build', 'storybook:test', 'test']) {
   console.log('Checking', gate)
   const result = spawnSync(process.execPath, [process.env.npm_execpath, gate], { env, stdio: 'inherit' })
