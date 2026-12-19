@@ -197,3 +197,195 @@ Windows pnpm verify passed after archival with 80 GRID cases and 40 Vitest tests
 ## 2026-12-18 | Change 03 archive publication authorization
 
 The owner authorized a separate archive commit, push to draft PR #3 and another CI check. Merge remains pending.
+
+## 2026-12-18 | Change 03 hosted archive verification
+
+Archive commit b4f0767 reached [draft PR #3](https://github.com/StanislavXmov/test_sdd/pull/3). The [Linux verify job](https://github.com/StanislavXmov/test_sdd/actions/runs/50340000856/job/155289708689) passed all steps from 19:37:23 to 19:39:16 MSK (113 seconds), including strict OpenSpec validation, Gitleaks, the high-severity dependency audit and pnpm verify. GitHub reported CLEAN for the same head. The PR remains open in draft against master. Merge awaits approval.
+
+## 2026-12-18 | Change 03 merged
+
+The owner authorized taking [PR #3](https://github.com/StanislavXmov/test_sdd/pull/3) out of draft, squash merge and verification on master. GitHub merged the checked head b4f0767 as 677ef27 at 19:40:53 MSK. The Git trees matched. The [master push job](https://github.com/StanislavXmov/test_sdd/actions/runs/50340719654/job/155292243052) passed every step from 19:41:20 to 19:43:23 MSK (123 seconds), including strict OpenSpec validation, Gitleaks, the high-severity dependency audit and pnpm verify. Change 03 is complete. Step 04 awaits authorization.
+
+## 2026-12-19 | Change 04 Explore
+
+The owner authorized context recovery and Explore only for bootstrap-admin-account. At the 09:49:35 MSK checkpoint, local master, origin/master and GitHub master matched at 677ef27. The sandbox DNS lookup failed first and an authorized remote check succeeded. The initial tree was clean on change/establish-audit-trail at 70cad9a. Only the two handoff documents differed from master.
+
+OpenSpec 2.4.1 reported no active changes. All four specs passed strict validation (17 requirements, 42 scenarios). No behavioral checks were run. Reviewed the CLI and activation boundaries, ADR 0008 and AuditWriter. First pending decision is how an operator requests reissue before activation. No decisions resolved yet. Exact phase start, separate waiting time and token totals are unavailable. Explore remains open.
+
+### 04.1 | Separate CLI commands
+
+The owner selected option A. `pnpm admin:create` refuses duplicate creation without replacing the activation link. `pnpm admin:reissue` explicitly replaces the link only before first activation. One clarification resolved in Explore. Proposal and implementation remain unauthorized.
+
+### 04.2 | Interactive account creation
+
+The owner selected option A. `pnpm admin:create` prompts for first name, last name and email, validates the input and asks for confirmation before creation. Account details are not passed as command-line arguments. Two clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.3 | Reissue target confirmation
+
+The owner selected option A. The operator enters the administrator email in `pnpm admin:reissue`. For a matching pending bootstrap administrator, the CLI warns that reissue invalidates the previous link and requests explicit confirmation. Three clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.4 | Correct the bootstrap email before activation
+
+The owner selected option A, extending the Explore scope with `pnpm admin:correct-email` for the first administrator only before initial activation. Prompt for the current and replacement email and request confirmation. Preserve the account UUID and history, invalidate the old link, issue a replacement subject to the issuance limit and audit the correction. Four clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.5 | Activation racing with correction or reissue
+
+The owner selected option A. When activation races with email correction or link reissue, the first successful commit wins. Lock the account row in PostgreSQL and recheck eligibility within the transaction. Activation prevents subsequent bootstrap changes. Correction or reissue invalidates the original link. Commit the successful operation with its audit events and record the losing rule refusal independently as DENIED. Five clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.6 | Email correction during the issuance limit
+
+The owner selected option B, clarifying 04.4. Correct the email and revoke the old link immediately in one audited transaction. Issue a replacement immediately if at least one minute has elapsed since the last issuance. Otherwise leave the account pending without a live link, display the remaining wait and direct the operator to run `pnpm admin:reissue` with the corrected email after that interval. No automatic retry. Six clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.7 | One-time terminal display
+
+The owner selected option A. All three bootstrap commands require an interactive terminal and reject redirected output before any mutation. Warn the operator to use a trusted terminal without session recording. Display each issued link once after confirmed commit, exclude it from logs and audit, and use explicit reissue if lost. The example URL was illustrative. Seven clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.8 | Activation URL fragment
+
+The owner selected option A. Use `/activate#token=<token>`. Extract the token into memory only and immediately clear the fragment with `history.replaceState`. Reloading then requires reopening the original link. Submit the token and password in the HTTPS activation POST body. Apply `Referrer-Policy: no-referrer` and `Cache-Control: no-store`. Exclude both secrets from logs and test audit redaction against the chosen format. Eight clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.9 | Preliminary activation check
+
+The owner selected option A. Before showing the password form, submit the token to `POST /api/accounts/activation/validate`. The check returns no personal data, leaves the account unchanged and neither consumes the token nor extends its lifetime. Show one generic message for unknown, expired, used or revoked tokens. Recheck validity inside the final activation transaction. Nine clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.10 | Manual retry of preliminary validation
+
+The owner selected option A. On a network error, timeout or temporary service outage during preliminary validation, retain the token in memory only and offer manual retry without reloading. Do not retry automatically. Clear the token on confirmed invalidity. This decision excludes a lost response during final activation. Ten clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.11 | Lost response during final activation
+
+The owner selected option A. If the activation outcome is unknown, clear the password, retain the token in memory only and offer a manual check through the preliminary validation endpoint. Never resend the password automatically. A valid token restores an empty password form. A temporary outage allows another manual check. An invalid token clears the token and leaves the outcome uncertain because use, expiry and revocation are indistinguishable. Report success only after server confirmation. Eleven clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.12 | Confirmed activation screen
+
+The owner selected option A. After server-confirmed activation, clear the token and password from application state and replace the form on `/activate` with a GRID confirmation that the password was set and the page can be closed. Show no personal data, start no session and do not restore success on reload without a token. The sign-in action belongs to Change 05. Twelve clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.13 | Accounts feature boundary
+
+The owner selected option A. One `AccountsModule` owns first administrator provisioning and activation under ADR 0008. Separate services coordinate bootstrap and activation, a repository handles SQL and a controller handles HTTP. Use the public audit interface for transactional writes. The file layout remains illustrative. Authentication and sessions stay outside Change 04. Thirteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.14 | Dedicated CLI context
+
+The owner selected option A. A single `cli.ts` entry point runs all three commands via `createApplicationContext` and a dedicated `CliModule` without an HTTP listener. Reuse accounts, audit and database module definitions, explicitly wire audit into accounts and close the context after execution. Keep terminal interaction in the CLI and business rules in accounts. Fourteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.15 | Concurrent first administrator creation
+
+The owner selected option A. Use a protected `admin_bootstrap` table with a primary key constrained to 1, an account foreign key and a creation timestamp. Grant runtime read and insert access only. Check that no administrator exists and commit the account, bootstrap record, activation token and successful audit events in one AuditWriter transaction. A competing bootstrap insert cannot commit a second account. The record identifies the original administrator independently of later role changes. Fifteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.16 | Per-issuance token storage
+
+The owner selected option A. Store one `account_tokens` row per issuance with a UUID, account reference, purpose, SHA-256 digest and issuance, expiry, use and revocation timestamps. Only ACTIVATION is in scope. A partial unique index on account ID allows at most one unused, unrevoked row. Close any outstanding row, including an expired one, before inserting its replacement in the same transaction. Check expiry independently of cleanup and retain issuance time for rate limiting after revocation. Sixteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.17 | Retention after token revocation
+
+The owner selected option A. Token cleanup is due 24 hours after the earliest of use, revocation or expiry. Closing an already expired row during reissue does not restart the retention period. Audit retention remains independent. Seventeen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.18 | API-only token cleanup
+
+The owner selected option A. Use `@nestjs/schedule` for idempotent cleanup at API startup and every 15 minutes. Exclude both startup and recurring execution from the CLI context. Under normal operation, cleanup may lag the retention threshold by up to 15 minutes. A failure emits a safe technical diagnostic without blocking the API. Retry on the next scheduled run. Token validity remains independent of cleanup. Eighteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.19 | Related audit events
+
+The owner selected option A. Record distinct business changes under one operation UUID. Creation includes issuance. Reissue and email correction include revocation and issuance only when performed. Activation includes token consumption. Commit all success events with the business changes. Record a refusal or technical failure independently against the primary action under the existing audit specification. Exclude email values, passwords, tokens, hashes and links. Event names remain provisional. Nineteen clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.20 | Preliminary validation audit scope
+
+The owner selected option A. Successful preliminary checks emit no business audit event. Record refusals as DENIED and technical errors as FAILURE for ANONYMOUS under ACTIVATION_TOKEN_VALIDATION. Include the token row ID only when reliably known. Never include the token or digest. Twenty clarifications resolved in Explore.
+
+Inspection of AuditWriter.run confirmed that it stages SUCCESS before invoking business work. The interface for independent attempt recording remains open, as do public activation request limits. Propose and Apply remain pending.
+
+### 04.21 | Independent attempt recording
+
+The owner selected option A. Add a public `AuditWriter.recordAttempt()` for DENIED and FAILURE only. The caller decides when to record the attempt. Preserve `run()` behavior and share independent persistence, policy checks, sensitive data exclusions, timeout, safe diagnostics and loss counting. Cover the extension and regressions in Change 04 without editing the Change 03 archive. Twenty-one clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.22 | Separate activation request limits
+
+The owner selected option A. Per IP, allow 60 preliminary checks and 20 activation submissions per minute in separate counters. These initial limits have no load-test evidence yet. Check before expensive work. On excess, return HTTP 429 with Retry-After and show the wait in the UI. Leave account and token state unchanged. Keep raw IP addresses out of audit. Counter storage and audit handling of throttled requests remain open. Twenty-two clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.23 | PostgreSQL rate limit counters
+
+The owner selected option A. Store counters in PostgreSQL by operation scope and HMAC-derived IP key. Update atomically, share state across API instances and preserve it across API restarts. Keep the mechanism in `infrastructure/rate-limit` and the activation limits in accounts. The table layout remains preliminary pending window semantics. No performance measurements are available. Twenty-three clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.24 | Exact sliding window
+
+The owner selected option B. Use PostgreSQL time to atomically count admitted requests per HMAC-derived IP key and operation over the preceding 60 seconds. Keep at most 60 in-window timestamps for preliminary checks and 20 for activation submissions. A timestamp leaves the window at age 60 seconds. Rate-limited requests add no timestamp and do not extend the wait. Derive Retry-After from the oldest in-window timestamp. Twenty-four clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.25 | HTTP 429 audit reason
+
+The owner selected option A. Record each throttled request through `recordAttempt()` under its original action with ANONYMOUS, DENIED and RATE_LIMIT_EXCEEDED. Skip token lookup and omit the object ID, IP address, IP HMAC, token and digest. Preserve HTTP 429 if audit persistence fails. Audit volume under load remains unmeasured. Twenty-five clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.26 | Email normalization
+
+The owner selected option A. Trim surrounding whitespace and lowercase the entire email for creation, lookup and correction. Store only the normalized value and enforce uniqueness in PostgreSQL. Preserve dots, plus tags and other valid address elements without provider-specific transformations. Twenty-six clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.27 | Explicit account states
+
+The owner selected option A. Use PostgreSQL CHECK constraints for PENDING_ACTIVATION and ACTIVE and enforce consistency with activated_at and password_hash. Both fields start null and are set together on activation. Preserve the first activation timestamp. Link expiry, revocation, reissue and email correction leave account status unchanged. Use version for concurrency control. Later changes introduce additional states through migrations. Twenty-seven clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.28 | Activation origin and local HTTPS
+
+The owner selected option A. Configure Vite with a locally trusted mkcert certificate and retain the loopback HTTP proxy to NestJS. Require a trusted HTTPS APP_ORIGIN for link issuance and validate it before mutation. Reject credentials, non-root paths, queries and fragments. Accept no interactive origin override. Keep certificates and private keys out of Git, cover HTTPS in browser tests and document setup in README. Production proxy selection remains in Change 23. Twenty-eight clarifications resolved in Explore. Propose and Apply remain pending.
+
+### 04.29 | Bootstrap operator authorization
+
+The owner selected option A. Restrict CLI access through host or SSH permissions and protected configuration. Require interactive confirmation and use the same restricted runtime database role as the API, without migration credentials or an additional operator secret. Expose no HTTP bootstrap commands. Audit operations as CLI and deny all three commands after activation. Document operator access in README. This model provides neither database-role isolation from the API nor personal operator attribution in application audit.
+
+## 2026-12-19 | Change 04 Explore handoff
+
+At the 10:22:23 MSK checkpoint, the owner had resolved 29 Explore decisions. The exact start, active duration, total waiting time and token count are unavailable. No proposal, implementation or behavioral verification occurred. The two local handoff files remain uncommitted on change/establish-audit-trail. Preserve them and the earlier handoff in 70cad9a when moving to the merged base. Await explicit authorization for Propose, followed by joint review. No specification approval or Apply authorization has been granted.
+
+## 2026-12-19 | Change 04 Propose handoff
+
+The owner authorized Propose only. Observed checkpoints ran from 10:28:03 MSK to the inventory check at 10:32:43 MSK. Active time, separate wait time and token usage are unavailable. [Planning](../openspec/changes/bootstrap-admin-account/proposal.md) produced four complete artifact groups and 29 unchecked tasks. The design references all 29 Explore decisions. Delta counts by capability (requirements/scenarios) are admin-bootstrap 4/17, account-activation 7/27, audit-trail 3/11 and application-workspace 1/4. Total 15/59. Strict change validation passed and strict inventory validation passed 5/5. No behavioral checks or implementation evidence yet.
+
+Design inspection found that the current audit writer stages success events before locking business rows. A proposed compatible planner derives conditional events under lock to handle expiry and cooldown boundaries. Review this together with pre-session CSRF and HTTP failure mappings. No decision on these design details is implied by Explore. The current planning files and handoff remain uncommitted on change/establish-audit-trail. Carry them from the verified master base after review, including the 70cad9a handoff. Await joint review and separate authorization for specification approval, planning commit and Apply.
+
+## 2026-12-19 | Change 04 joint review started
+
+The owner requested review starting with proposal.md. First observed review checkpoint at 10:36:55 MSK. The scope matches roadmap step 04 and Explore. Suggested clarification for review: state who delivers the link, its lifetime and the local reachability constraint. Strict change validation passed. No planning artifact edits, behavioral checks, approval or Apply authorization. Await owner feedback before reviewing design.md.
+
+## 2026-12-19 | Proposal review revision
+
+The owner selected option A. One revision of proposal.md clarified one-time trusted delivery, 24-hour validity, absence of default passwords and loopback reachability. No scope change. Strict change and inventory validation passed (5/5 items). The next review topic is how to determine conditional audit events under lock. No specification approval or Apply authorization.
+
+## 2026-12-19 | Design review D1
+
+The owner selected option A. Determine conditional related events after locking the account and token, preserving fixed-list callers and audit staging before business writes. Task 2.2 already covers this extension. D2 remains open because static HTML alone cannot issue a browser-specific CSRF value. No specification approval or Apply authorization.
+
+## 2026-12-19 | Design review D2
+
+The owner selected option A for pre-session CSRF. Updated proposal, design, account-activation delta and tasks for GET /api/security/csrf and both protected POST routes. One additional requirement, four additional scenarios and one additional task bring the inventory to 16 requirements, 63 scenarios and 30 pending tasks. Strict change and inventory validation passed (5/5 items). Review proof expiry and HTTP responses in D3. No implementation or specification approval.
+
+## 2026-12-19 | Design review D3 and first delta review
+
+The owner selected option A for HTTP statuses, shared machine-readable codes, client localization and 15-minute CSRF validity. Updated design, account-activation and tasks. Added one requirement and seven scenarios, bringing the totals to 17 requirements, 70 scenarios and 30 pending tasks. Strict change and inventory validation passed (5/5 items). No behavior tested. Review finding S1 concerns missing explicit coverage in admin-bootstrap for correction to the same normalized email. No S1 decision, specification approval or Apply authorization yet.
+
+## 2026-12-19 | Specification review S1
+
+The owner selected option A. Added Unchanged normalized email to admin-bootstrap and its verification to task 3.3. The delta inventory now has 17 requirements, 71 scenarios and 30 pending tasks. Strict change and inventory validation passed (5/5 items). S2 concerns response precedence when a well-formed submission includes both an invalid link and a policy-rejected password. No S2 decision or behavioral verification yet.
+
+## 2026-12-19 | Specification review S2
+
+The owner selected option A. Added Invalid link takes precedence over password policy, clarified the valid-link precondition for password feedback and updated task 4.3. The inventory now has 17 requirements, 72 scenarios and 30 pending tasks. Strict change and inventory validation passed (5/5 items). No behavior tested. S3 asks whether HTTP 403 audit refusals should distinguish Origin and CSRF failures by reason code.
+
+## 2026-12-19 | Specification review S3
+
+The owner selected option A. Added separate ORIGIN_REJECTED and CSRF_INVALID refusal scenarios and expanded task 5.3 to check pre-lookup audit identity, privacy and preservation of HTTP 403 on audit loss. Strict change and inventory validation passed (5/5 items). The inventory now has 17 requirements, 74 scenarios and 30 pending tasks. No behavior tested. Task 6.1 calls for an origin mismatch test but the local startup outcome is unspecified. S4 remains open.
+
+## 2026-12-19 | Specification review S4 and task review
+
+The owner selected option A. Added Development origin mismatch, aligned design and task 6.1 with fail-fast local startup and documented how isolated tests can select a matching origin before startup. The inventory now has 17 requirements, 75 scenarios and 30 pending tasks. Strict change and inventory validation passed (5/5 items). No behavior tested. Task review T1 concerns overlapping contract work in 1.3 and 5.2 and implicit POST wiring and HTTP contract verification in 5.3–5.4. No task revision selected yet.
+
+## 2026-12-19 | Task review T1 and approval checkpoint
+
+The owner selected option A. Task 1.3 owns Zod and OpenAPI definitions and isolated tests. Task 5.2 consumes the CSRF contract, 5.3 wires and tests both activation POST routes and 5.4 verifies actual HTTP responses against all three contracts after throttling is connected. No additional task or scope change.
+
+At 10:52:43 MSK all four planning artifact groups were complete. Strict change validation passed, inventory validation passed 5/5 and local document reference paths resolved. Design references all 29 Explore decisions. Compared with the initial proposal, requirements increased from 15 to 17, scenarios from 59 to 75 and tasks from 29 to 30. All tasks remain unchecked. No code or behavior was verified. Active review time, total waiting time and token usage are unavailable. Await separate specification approval, planning commit authorization and Apply authorization.
+
+## 2026-12-19 | Change 04 specification approval
+
+The Product Owner explicitly approved the reviewed [bootstrap-admin-account proposal](../openspec/changes/bootstrap-admin-account/proposal.md), design, four specification deltas and tasks, including Explore decisions 04.1–04.29 and review resolutions D1–D3, S1–S4 and T1. The approval covers 17 requirements, 75 scenarios and 30 tasks. All tasks remain unchecked. Strict inventory validation passed 5/5. No implementation or behavioral verification occurred. The separate local planning commit and Apply each await explicit authorization.
+
+## 2026-12-19 | Change 04 planning commit authorization
+
+The owner authorized creation of change/bootstrap-admin-account and one local commit of the approved planning artifacts and handoff records. The branch starts at 677ef27, verified against GitHub master. Both handoff files matched their pre-switch Git blob hashes before this checkpoint update. All 30 tasks remain pending. No Apply or push authorization.
