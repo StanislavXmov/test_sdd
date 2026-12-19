@@ -12,6 +12,7 @@ These records capture architecture choices and proposals. Accepted means the dir
 | [0006](0006-concurrency.md) | Concurrent edits and bulk confirmation | Accepted |
 | [0007](0007-recovery.md) | Backup and recovery | Accepted |
 | [0008](0008-backend-module-architecture.md) | Backend module architecture | Accepted |
+| [0009](0009-frontend-module-architecture.md) | Frontend module architecture | Accepted |
 
 ## Maintenance
 

@@ -2,7 +2,7 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 import { fireEvent, render } from '@testing-library/react'
-import { Field } from './field'
+import { Field } from '@shared/ui/field'
 
 test('validation transition preserves input and restores only its own hint', () => {
   const fields = (error?: string) => <>

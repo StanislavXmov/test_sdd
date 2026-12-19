@@ -29,4 +29,6 @@ A fresh installation has no administrator and no safe way to establish one. The 
 
 Affects NestJS composition, the CLI, explicit PostgreSQL migrations and grants, shared contracts, Vite, React, browser tests, CI and setup instructions. Introduces local certificate tooling, scheduling, Argon2id support, local password data and a server-only rate key. Review dependencies and synthetic test isolation before rollout. Configure a separate server-only CSRF signing key.
 
-[Decisions and design](design.md) trace [Explore 04.1–04.29](../../../docs/experiment.md#2026-12-19--change-04-explore). The Product Owner [approved the specification](../../../docs/experiment.md#2026-12-19--change-04-specification-approval) on 2026-12-19. Apply remains pending.
+The web client adopts feature modules, TanStack Router with Vite route generation, TanStack Query and TanStack Form under [ADR 0009](../../../docs/decisions/0009-frontend-module-architecture.md). Align browser tooling and enforce module boundaries with ESLint. Limit routing to the existing root and activation journeys.
+
+[Decisions and design](design.md) trace [Explore 04.1–04.29](../../../docs/experiment.md#2026-12-19--change-04-explore). The Product Owner [approved the specification](../../../docs/experiment.md#2026-12-19--change-04-specification-approval) and [the frontend revision](../../../docs/experiment.md#change-04-frontend-architecture-approval) on 2026-12-19. Apply is in progress.

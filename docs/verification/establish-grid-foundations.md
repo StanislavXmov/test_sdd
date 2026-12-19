@@ -22,7 +22,7 @@ Every row uses `pnpm verify` on the revision above. [Catalog checks](../../apps/
 | Primary button interaction | Keyboard activation | interact passed visible Tab focus and counts 1 and 2 after Enter and Space |
 | Primary button interaction | Blocked activation | interact passed disabled and busy pointer and keyboard attempts, zero calls and status text |
 | Labeled text field | Focus and entry | interact passed Tab, label click, focus and Cyrillic entry |
-| Labeled text field | Validation transition | [validation transition preserves input and restores only its own hint](../../apps/web/src/components/ui/controls.test.tsx) passed with two fields |
+| Labeled text field | Validation transition | [validation transition preserves input and restores only its own hint](../../apps/web/src/shared/ui/controls.test.tsx) passed with two fields |
 | Labeled text field | Disabled field | interact passed focus exclusion and unchanged value |
 | Readable Russian samples | Long localized copy | review passed bounds, overlap and focus checks after increasing display line height to 1.3 |
 | Readable Russian samples | Font failure | foundations passed font loading and missing glyph comparisons, review passed layout checks |

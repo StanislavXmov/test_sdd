@@ -25,4 +25,12 @@ jobs:
       - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git /repo --redact
       - run: pnpm audit --audit-level high
       - run: pnpm exec playwright install --with-deps chromium --only-shell
+      - name: Trust ephemeral loopback certificate
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mkcert libnss3-tools
+          mkdir -p "$HOME/.pki/nssdb" .certs
+          if [ ! -f "$HOME/.pki/nssdb/cert9.db" ]; then certutil -N --empty-password -d "sql:$HOME/.pki/nssdb"; fi
+          TRUST_STORES=nss mkcert -install
+          mkcert -cert-file .certs/localhost.pem -key-file .certs/localhost-key.pem 127.0.0.1 localhost
       - run: pnpm verify

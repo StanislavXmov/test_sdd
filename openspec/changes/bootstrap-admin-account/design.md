@@ -2,7 +2,7 @@
 
 ## Context
 
-See [proposal](proposal.md) and [Explore](../../../docs/experiment.md#2026-12-19--change-04-explore). At master 677ef27 the API composes global database access, health and a non-global audit module with empty default policies. AuditWriter stages success events before work. Vite proxies /api to loopback and smoke.mjs selects a dynamic port. There are no account tables, credential routes or session services. The following is proposed for review.
+See [proposal](proposal.md) and [Explore](../../../docs/experiment.md#2026-12-19--change-04-explore). At master 677ef27 the API composes global database access, health and a non-global audit module with empty default policies. AuditWriter stages success events before work. Vite proxies /api to loopback and smoke.mjs selects a dynamic port. There are no account tables, credential routes or session services.
 
 ## Goals / Non-Goals
 
@@ -10,7 +10,7 @@ Keep one writer for each transaction, an explicit host trust boundary and a sing
 
 ## Decisions
 
-Numbers below map each Explore decision to a [specification](specs/) and task group. Details beyond the selections are design proposals.
+Numbers below map each Explore decision to a [specification](specs/) and task group. F1–F8 trace the [approved frontend revision](../../../docs/experiment.md#change-04-frontend-architecture-approval).
 
 ### Host operations and identity
 
@@ -64,6 +64,16 @@ Validate server-only APP_ORIGIN as an HTTPS origin with no userinfo, query, frag
 For local application serving, compare the configured origin with the effective HTTPS scheme, host and port before serving traffic. Fail safely on mismatch without rewriting APP_ORIGIN. Keep the port strict. For isolated tests, select an available port before startup and pass matching settings to Vite and the API instead of discovering a random port after listening. A bind conflict fails the run without silently changing ports. This local check does not apply to Storybook or a production proxy's internal address.
 
 Read the fragment once before rendering, remove it with history.replaceState and pass the activation token in memory only. Use no-store and no-referrer, strict shared Zod JSON contracts and OpenAPI checks.
+
+### Frontend module architecture
+
+[ADR 0009](../../../docs/decisions/0009-frontend-module-architecture.md) · F1–F8 · [tasks 6A.1–6A.7 and 6.1–6.4](tasks.md). Preserve the [activation](specs/account-activation/spec.md) and [workspace](specs/application-workspace/spec.md) scenarios.
+
+1. **Startup and routing (F1–F2).** Extract and clear the activation fragment before creating router history, initializing the router or making API requests. Keep the token out of route parameters, loader data and navigation state. Compose one QueryClient and the router under apps/web/src/app. Generate file routes for / and /activate. Keep the activation feature lazy and independent of readiness.
+2. **Boundaries (F7).** Move GRID controls to shared/ui and update catalog imports together. Preserve the approved baselines. Align @app, @features and @shared across tools. Enforce the dependency direction and public exports from ADR 0009. Keep generated route wiring separate from feature code.
+3. **Transport and readiness (F3–F4).** Introduce shared/api for typed same-origin Fetch, cancellation and safe errors. Feature APIs select shared Zod schemas by status and handle empty 204 responses explicitly. Move readiness from main.tsx into features/health using Query. Keep CSRF, validation and redemption outside Query. Automatic retries or reconnects could replay credentials or consume rate allowances.
+4. **Activation (F5–F6).** Split activation.tsx into features/activation/api, model and ui. A hook coordinates a single initial check, manual recovery and cancellation. A pure reducer tracks workflow transitions, including uncertainty across failed status checks. Keep token and proof in volatile memory and the password in TanStack Form. Clear secrets on exit and ignore late completions. Preserve server policy precedence and the recovery rules in D3. A lost final response clears the password and proof before a manual check obtains fresh proof.
+5. **Migration evidence (F8).** Exercise the reducer and form separately, then test route composition and transport with isolated clients. Retain the real HTTPS browser journeys in apps/api/test/e2e. Verify clean route generation, independent Storybook startup and production isolation. See [testing](../../../docs/exploration/testing.md).
 
 ### D2 · Pre-session request protection
 

@@ -1,6 +1,12 @@
-# Project status | Change 04 specification approved
+# Project status | Change 04 Apply, owner-run checks
 
-**2026-12-19 · The Product Owner approved Change 04** including the [proposal](openspec/changes/bootstrap-admin-account/proposal.md), [design](openspec/changes/bootstrap-admin-account/design.md), [four deltas](openspec/changes/bootstrap-admin-account/specs/) and [30 tasks](openspec/changes/bootstrap-admin-account/tasks.md). See the [approval record](docs/experiment.md#2026-12-19--change-04-specification-approval). All 17 requirements and 75 scenarios await implementation and verification. The owner authorized one local planning commit on `change/bootstrap-admin-account` from master `677ef27`. Await separate explicit authorization for Apply.
+**Tasks 1.1–5.6 and 6A.1–6A.6 complete (29/37).** The owner [confirmed the activation rerun and authorized one local checkpoint](docs/experiment.md#change-04-implementation-checkpoint). Resume at 6A.7, web integration and module verification. Keep the original browser diagnostic log private.
+
+On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The local implementation checkpoint follows planning commit `fbbe6d5`. Strict validation awaits the owner.
+
+The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Full cross-feature verification remains open. Any further commit or push requires separate authorization.
+
+**2026-12-19 · Original Change 04 approval.** The [approved baseline](docs/experiment.md#2026-12-19--change-04-specification-approval) had 30 tasks. The [four deltas](openspec/changes/bootstrap-admin-account/specs/) still cover 17 requirements and 75 scenarios. Full verification remains pending. The owner authorized one local planning commit on `change/bootstrap-admin-account` from master `677ef27`. Planning commit `fbbe6d5` is complete. The owner authorized Apply. Publication remains pending.
 
 [Change 03](openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) merged into `origin/master` as `677ef27`. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan were approved. This branch carries forward the handoff from `70cad9a`.
 

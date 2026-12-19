@@ -389,3 +389,93 @@ The Product Owner explicitly approved the reviewed [bootstrap-admin-account prop
 ## 2026-12-19 | Change 04 planning commit authorization
 
 The owner authorized creation of change/bootstrap-admin-account and one local commit of the approved planning artifacts and handoff records. The branch starts at 677ef27, verified against GitHub master. Both handoff files matched their pre-switch Git blob hashes before this checkpoint update. All 30 tasks remain pending. No Apply or push authorization.
+
+## 2026-12-19 | Change 04 Apply authorization
+
+The owner authorized implementation on change/bootstrap-admin-account after planning commit fbbe6d5. First observed Apply checkpoint at 10:58:23 MSK. OpenSpec reported ready with 0/30 completed. Implementation commit and publication remain unauthorized.
+
+## 2026-12-19 | Change 04 Apply checkpoint
+
+Tasks 1.1–5.6 are checked off (23/30). Earlier targeted runs included 19 API tests before redemption, four subsequent redemption tests and 32 HTTP and unit tests after API changes. Counts overlap and are not a full verification total. Corrected CommonJS test imports, provider identity, CLI result narrowing and scheduler module resolution. A burst of 21 synthetic requests produced 21 audit writes in 127 ms in one run. The limited sample establishes no production capacity. With owner permission mkcert was installed and local trust configured. A Chromium HTTPS readiness smoke test passed before the new activation journey was added.
+
+The owner reported lingering processes and requested manual verification. The last combined lint, typecheck and build output was incomplete. No subsequent checks were launched. Updated cleanup on startup and assertion failure, addressed three lint warnings and added browser journeys for confirmed activation and uncertain outcomes. These edits are unverified. No cause of the reported processes has been established. Await owner-run checks, then finish the remaining tasks and trace evidence. No implementation commit or publication authorized.
+
+## Change 04 browser architecture review
+
+The owner raised the combined activation component and direct HTTP calls during Apply. [ADR 0003](decisions/0003-browser.md) already selects TanStack Router, Query and Form with Zod. The web manifest currently includes none of the three TanStack packages. Proposed for review: separate application composition, routes, feature modules and shared GRID controls. Isolate HTTP transport and contract parsing from Query operations, local flow transitions and form state. Keep credentials out of query keys, mutation variables and cached responses. Prevent background replay. Capture the agreed boundaries in design and an ADR after review. No new architecture decision approved yet. Inventory only, 23/30 tasks complete, no verification run.
+
+The owner selected A for F1 (feature-based architecture), F2 (TanStack Router file-based routing) and F3 (a typed Fetch wrapper with Zod response validation). F4 remains open for how TanStack Query handles sensitive activation operations. These selections do not approve a revised plan. No implementation or verification in this review.
+
+The owner selected F4 option B. Use TanStack Query for ordinary server state. Keep CSRF proof, activation link validation and password submission outside Query through the typed HTTP client and feature API with local state. Never automatically replay credentials. F5 (forms and validation) is next.
+
+The owner selected F5 option A. TanStack Form manages fields and errors. Use shared Zod schemas for structural checks. Block empty and duplicate submissions. Keep strength feedback advisory and preserve the exact password. The server checks link eligibility before password policy. F6 (local UI state) is next.
+
+The owner selected F6 option A. Use React state for simple UI, useReducer for complex transitions, custom hooks for coordination and scoped Context for shared values. Keep passwords in the form and secrets out of reducer state and actions. F7 (imports and module boundaries) is next.
+
+The owner selected F7 option A. Align @app, @features and @shared aliases across TypeScript, Vite, Vitest and Storybook. Preserve @rooms/contracts. Use relative imports inside features, explicit index.ts exports for external consumers and direct shared imports. Compose features in routes or app. Enforce layer direction and feature isolation with ESLint, including relative imports and re-exports. F8 (test organization) is next.
+
+The owner selected F8 option A. Colocate unit and component tests, separate web integration tests and retain full browser journeys under apps/api/test/e2e. [ADR 0009](decisions/0009-frontend-module-architecture.md) is proposed for review. The OpenSpec revision awaits confirmation. The approved plan remains at 23/30. No code changes or verification during this review.
+
+## Change 04 frontend architecture approval
+
+On 2026-12-19 the Product Owner explicitly approved [ADR 0009](decisions/0009-frontend-module-architecture.md) and revisions to the [proposal](../openspec/changes/bootstrap-admin-account/proposal.md), [design](../openspec/changes/bootstrap-admin-account/design.md#frontend-module-architecture) and [tasks](../openspec/changes/bootstrap-admin-account/tasks.md). F1–F8 add seven tasks (6A.1–6A.7) before group 6. All four deltas, 17 requirements and 75 scenarios are unchanged. OpenSpec list and Apply instructions reported 23/37 complete, 14 remaining and ready. Resume at 6A.1 under the existing Apply authorization. No implementation changes, strict validation, build or tests in this revision. The owner retains verification. No commit or publication authorized.
+
+## Change 04 routing handoff
+
+The owner requested the next Apply step. Installed pinned TanStack dependencies and updated the lockfile. Added application providers, file routes, pre-router fragment cleanup, a browser ordering assertion and Storybook plugin isolation. The command `pnpm --filter @rooms/web exec tsr generate` produced / and lazy /activate. Form integration belongs to 6A.6 and readiness still awaits 6A.5.
+
+Task 6A.1 stays open (23/37). The owner runs clean-checkout typechecking, independent Storybook startup and the HTTPS browser journeys. No build, test, lint, typecheck, server or strict validation was launched. No commit or publication.
+
+## Change 04 web module handoff
+
+The owner requested the next task. Completed the structural work in 6A.2. The routes consume public activation and health exports. GRID controls and their test moved to shared/ui. Updated catalog imports, the evidence link and TypeScript paths. Vite and Vitest share web aliases and Storybook inherits Vite resolution. Workspace contracts and approved PNGs are unchanged. Direct HTTP calls moved with their pages pending 6A.4–6A.6.
+
+OpenSpec Apply reports 24/37 complete. Runtime alias resolution and GRID regressions await owner-run checks. No application checks, strict validation, commit or publication. 6A.1 remains open and 6A.3 is next.
+
+## Change 04 browser failure follow-up
+
+The owner supplied Vitest 4.1.12 output for apps/api/test/e2e/browser.test.mjs. Confirmed activation and reload passed. The lost-response journey timed out waiting for the second manual check. Playwright route.fetch failed with UNABLE_TO_VERIFY_LEAF_SIGNATURE and exposed synthetic CSRF headers in diagnostics. Do not publish the raw log.
+
+Kept Chromium TLS verification and the first pre-server abort. The second request now uses browser Fetch, with the test hiding a confirmed 204 from the application. Added explicit phase assertions and counted browser requests. Added the .ts suffix to the Vite alias import and enabled TypeScript extension imports for the no-emit client. Await owner rerun. No new passing evidence or task completion.
+
+## Change 04 browser rerun
+
+The owner reported that `pnpm.cmd typecheck` and `pnpm.cmd exec vitest run apps/api/test/e2e/browser.test.mjs` passed after the correction on the working tree based on fbbe6d5. Both browser journeys cover confirmed activation, reload and recovery from lost responses before and after commit. No rerun log or timing was supplied. Clean-checkout typechecking and independent Storybook startup remain unconfirmed for 6A.1. Task 6.3 still needs evidence for throttling, Russian error mappings, distinct 403 outcomes and ambiguous 5xx responses. Progress remains 24/37. Next implementation task is 6A.3.
+
+## Change 04 routing verification
+
+The owner confirmed all 6A.1 checks passed, including clean-checkout typechecking, fragment removal before router initialization and independent Storybook startup. Marked 6A.1 complete on owner evidence. OpenSpec Apply reports 25/37 complete and 12 remaining. Next task is 6A.3.
+
+## Change 04 frontend boundary enforcement
+
+Implemented [web/boundaries](../scripts/web-boundaries.mjs) in the workspace ESLint configuration for web source and tests. Added [12 allowed and 20 rejected cases](../scripts/web-boundaries.test.mjs) using ESLint.lintText with the project configuration. Static paths include aliases, relative traversal, re-exports, import types and literal dynamic imports. Computed module paths remain outside static resolution. No backend rule changes. Owner-run lint and Vitest evidence is pending, so 6A.3 remains open (25/37). No commit or publication.
+
+The owner reported two unsafe-regex warnings and 31/32 passing web cases. Windows lowercased the imported routeTree.gen path while the matcher retained mixed case. Replaced both patterns with explicit name and extension matching, normalizing both sides and preserving the .gen suffix. Added three regression cases. Await owner rerun of lint and the 35 web cases.
+
+The owner confirmed that `pnpm.cmd lint` and `pnpm.cmd exec vitest run scripts/web-boundaries.test.mjs` passed after the correction (35/35 web boundary cases). Marked 6A.3 complete. OpenSpec Apply reports 26/37 complete and 11 remaining. Next task is 6A.4.
+
+## Change 04 HTTP client handoff
+
+Implemented the 6A.4 typed Fetch wrapper, CSRF bootstrap and activation API. The page uses status-specific contract parsing, aborts pending requests on exit and discards proof after uncertain submission. Vite prebundles the linked CommonJS contracts for the app. Storybook excludes this optimization. Added [transport tests](../apps/web/src/shared/api/http-client.test.ts) and [activation API tests](../apps/web/src/features/activation/api/activation.api.test.ts). No new dependencies. Owner-run lint, typecheck, unit, build and browser evidence is pending. No agent-run verification, commit or publication. 6A.4 stays open at 26/37.
+
+The owner reported only the browser suite failed. The lost-response journey passed. Confirmed activation timed out waiting for the success heading after correcting a short password. The log did not show the final status. Replaced the null-body assumption with byte-length validation for 204, added empty and nonempty stream cases and asserted the final POST status before checking the heading. The failure cause remains unconfirmed pending rerun.
+
+The owner confirmed both reruns passed after the 204 handling change: `pnpm.cmd exec vitest run apps/web/src/shared/api apps/web/src/features/activation/api` and `pnpm.cmd exec vitest run apps/api/test/e2e/browser.test.mjs`. No detailed rerun output was supplied. Marked 6A.4 complete. OpenSpec Apply reports 27/37 complete and 10 remaining. Next task is 6A.5.
+
+## Change 04 readiness query
+
+Implemented 6A.5 in the health feature using TanStack Query, the shared Fetch client and status-specific Ready and Unavailable schemas. A fresh probe runs on entry with no retries or background refresh. Added [isolated component cases](../apps/web/src/features/health/ui/health-page.test.tsx) for readiness, unavailability, malformed responses, recovery, transport failure and cancellation. Both [browser journeys](../apps/api/test/e2e/browser.test.mjs) now count readiness requests throughout activation and reload. Owner-run checks are pending. No agent-run verification, commit or publication. 6A.5 remains open (27/37).
+
+The owner reported the requested lint, typecheck, build, health and browser checks passed. Marked 6A.5 complete. OpenSpec Apply confirmed 28/37 complete and nine remaining.
+
+## Change 04 activation form handoff
+
+Implemented 6A.6 with a page, TanStack Form, localized feedback, strength helper, activation hook and pure reducer. The installed TanStack Form 1.33.6 broadcasts form state to a development event client that can queue snapshots. The form therefore reads the exact password from the GRID input during validation and submission and stores only advisory strength as field data. The shared Field accepts a React 19 input ref. Token and proof remain in hook refs. No credentials enter reducer actions or Query operations.
+
+Added [reducer cases](../apps/web/src/features/activation/model/activation.reducer.test.ts) and [component cases](../apps/web/src/features/activation/ui/activation-page.test.tsx) covering manual recovery, field cleanup, stale responses, single submission, Strict Mode and both Query caches. No agent-run checks, commit or publication. Task 6A.6 remains open pending owner evidence.
+
+The owner reported three lint warnings for comparisons of the optional password with undefined and an E2E timeout before the first password field appeared. Replaced the optional argument with explicit check and submit operations. Included lazy activation dependencies in Vite optimization to prevent a late dependency reload from losing the link. The timeout cause is unconfirmed. Both journeys now report only document and error counts and relevant API status codes on initial form failure. Await owner rerun.
+
+## Change 04 implementation checkpoint
+
+The owner confirmed that lint, typecheck, activation tests and the browser suite passed on rerun. No detailed output was supplied. Marked 6A.6 complete. OpenSpec Apply reports 29/37 complete, with 6A.7 and groups 6 and 7 remaining. The owner authorized one local intermediate commit on change/bootstrap-admin-account for the accumulated Change 04 work since fbbe6d5, including the approved frontend architecture revision. Full verification, publication and archive remain pending.

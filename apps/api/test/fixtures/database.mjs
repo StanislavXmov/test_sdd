@@ -20,7 +20,10 @@ export async function withDatabase(check) {
     await pool.query("CREATE ROLE rooms_runtime LOGIN PASSWORD '" + runtimePassword + "'")
     await check({ db, pool, runtime, url })
   } finally {
-    await Promise.all([runtime.end(), pool.end()])
-    await db.stop()
+    try {
+      await Promise.all([runtime.end(), pool.end()])
+    } finally {
+      await db.stop()
+    }
   }
 }

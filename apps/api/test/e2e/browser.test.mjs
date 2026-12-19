@@ -1,14 +1,173 @@
-import { test } from 'vitest'
+import { expect,test,vi } from 'vitest'
+import { randomBytes,randomUUID } from 'node:crypto'
+import {drizzle} from 'drizzle-orm/node-postgres'
+import {migrate} from 'drizzle-orm/node-postgres/migrator'
 import { createApi } from '../../dist/app.module.js'
 import { smoke } from '../../../web/smoke.mjs'
 import { withDatabase } from '../fixtures/database.mjs'
+import { createCli } from '../../dist/cli.module.js'
+import { BootstrapAdminService } from '../../dist/modules/accounts/index.js'
+import { administer } from '../../dist/terminal.js'
 
-test('browser loads the API through the development proxy', () => withDatabase(async ({ runtime }) => {
+async function provision(runtime) {
+  const context = await createCli(runtime)
+  try {
+    const answers=['Alex','Test','alex@example.test','yes']
+    const links=[]
+    const result=await administer('create',{
+      interactive:true,
+      ask:async()=>answers.shift(),
+      write:line=>{if(line.startsWith('https://')) links.push(line)},
+    },context.get(BootstrapAdminService))
+    expect(result).toBe(0)
+    expect(links).toHaveLength(1)
+    return links[0]
+  } finally {await context.close()}
+}
+
+async function openActivation(page, link) {
+  // Only collect counts and status codes. Playwright errors can include the link.
+  const trace = { documents: 0, pageErrors: 0, moduleErrors: 0, csrf: [], validation: [] }
+  function onError() { trace.pageErrors++ }
+  function onResponse(response) {
+    const type = response.request().resourceType()
+    if (type === 'document') trace.documents++
+    if (type === 'script' && response.status() >= 400) trace.moduleErrors++
+    const path = new URL(response.url()).pathname
+    if (path === '/api/security/csrf') trace.csrf.push(response.status())
+    if (path === '/api/accounts/activation/validate') trace.validation.push(response.status())
+  }
+  page.on('pageerror', onError)
+  page.on('response', onResponse)
+  try {
+    await page.goto(link)
+    const input = page.getByLabel('Новый пароль')
+    await input.waitFor()
+    return input
+  } catch {
+    throw new Error('Activation form did not open: ' + JSON.stringify(trace))
+  } finally {
+    page.off('pageerror', onError)
+    page.off('response', onResponse)
+  }
+}
+
+async function exerciseActivation(page,link) {
+  await page.addInitScript(() => {
+    // Record only ordering, never the fragment or the history payload.
+    const replace = history.replaceState.bind(history)
+    history.replaceState = (state, title, url) => {
+      window.firstHistoryWriteClearedLink ??=
+        location.hash.startsWith('#token=') && state === null && url === '/activate'
+      return replace(state, title, url)
+    }
+    const request = window.fetch.bind(window)
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : input, location.origin)
+      if (url.pathname.startsWith('/api/') && location.hash) window.requestBeforeCleanup = true
+      const response = await request(input, init)
+      // Keep TLS in Chromium. Hide the committed response from the application only.
+      if (url.pathname === '/api/accounts/activate' && response.status === 204) {
+        window.lostCommittedResponse = true
+        throw new TypeError('Failed to fetch')
+      }
+      return response
+    }
+  })
+  const password=randomUUID()
+  const submit=page.getByRole('button',{name:'Установить пароль'})
+  const retry=page.getByRole('button',{name:'Проверить состояние ссылки'})
+  const paths=[]
+  let leaked=false
+  const attempts = () => paths.filter(path => path === '/api/accounts/activate').length
+  page.on('request',req=>{
+    const url=new URL(req.url())
+    if(url.pathname.startsWith('/api/')) paths.push(url.pathname)
+    if(req.url().includes(link.split('#token=')[1]) || req.url().includes(password)) leaked=true
+  })
+  // Only the first submission fails before reaching the server.
+  await page.route('**/api/accounts/activate', route => route.abort(), { times: 1 })
+  const input = await openActivation(page, link)
+  expect(await page.evaluate(() =>
+    window.firstHistoryWriteClearedLink && !window.requestBeforeCleanup
+  )).toBe(true)
+  expect(new URL(page.url()).hash.length).toBe(0)
+  expect(paths).toEqual(['/api/security/csrf','/api/accounts/activation/validate'])
+  expect(await input.getAttribute('autocomplete')).toBe('new-password')
+  for(const width of [360,768,1024,1440]) {
+    await page.setViewportSize({width,height:800})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  }
+  await input.fill(password)
+  await input.press('Tab')
+  expect(await submit.evaluate(el=>document.activeElement===el)).toBe(true)
+  await submit.press('Enter')
+  await retry.click()
+  await input.waitFor()
+  expect((await input.inputValue()).length).toBe(0)
+  expect(attempts()).toBe(1)
+  expect(await page.evaluate(() => Boolean(window.lostCommittedResponse))).toBe(false)
+  await input.fill(password)
+  await submit.click()
+  await retry.waitFor()
+  expect(await page.evaluate(() => window.lostCommittedResponse)).toBe(true)
+  await retry.click()
+  await page.getByText(/Активация могла завершиться/).waitFor()
+  expect(attempts()).toBe(2)
+  expect(leaked).toBe(false)
+  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0)
+  await page.reload()
+  await page.getByText('Откройте исходную ссылку активации.').waitFor()
+}
+
+async function browserJourney(check) {
+  return withDatabase(async ({ pool,runtime }) => {
+  await migrate(drizzle(pool), {migrationsFolder:'apps/api/drizzle'})
+  vi.stubEnv('APP_ORIGIN','https://127.0.0.1:5183')
+  for (const name of ['CSRF_SIGNING_KEY','RATE_LIMIT_KEY']) vi.stubEnv(name,randomBytes(32).toString('hex'))
   const api = await createApi(runtime)
   try {
     await api.listen(3000, '127.0.0.1')
-    await smoke()
+    const link=await provision(runtime)
+    await smoke(async page => {
+      // Start counting after the root page has completed its own probe.
+      let readinessRequests = 0
+      page.on('request', request => {
+        if (new URL(request.url()).pathname === '/api/health/ready') readinessRequests++
+      })
+      await check(page, link)
+      expect(readinessRequests).toBe(0)
+    })
+    expect((await pool.query("SELECT status FROM rooms.accounts")).rows).toEqual([{status:'ACTIVE'}])
+    expect((await pool.query("SELECT 1 FROM rooms.audit_events WHERE action='ACCOUNT_ACTIVATED' AND outcome='SUCCESS'")).rowCount).toBe(1)
   } finally {
     await api.close()
+    vi.unstubAllEnvs()
   }
-}), 120000)
+  })
+}
+
+test('browser loads the API through the development proxy', () => browserJourney(exerciseActivation), 120000)
+
+test('confirmed activation clears the form and does not restore success on reload', () =>
+  browserJourney(async (page,link)=>{
+    await page.route('**/*.woff2',route=>route.abort())
+    await page.setViewportSize({width:360,height:800})
+    const input = await openActivation(page, link)
+    await input.fill('short')
+    await input.press('Enter')
+    await page.getByText('Используйте не менее 15 символов.').waitFor()
+    await input.fill(randomUUID())
+    const [activation] = await Promise.all([
+      page.waitForResponse(response =>
+        response.request().method() === 'POST' &&
+        new URL(response.url()).pathname === '/api/accounts/activate'),
+      input.press('Enter'),
+    ])
+    expect(activation.status()).toBe(204)
+    await page.getByRole('heading',{name:'Учётная запись активирована'}).waitFor()
+    expect(await input.count()).toBe(0)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await page.reload()
+    await page.getByText('Откройте исходную ссылку активации.').waitFor()
+  }),120000)

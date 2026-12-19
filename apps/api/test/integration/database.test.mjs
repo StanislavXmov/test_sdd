@@ -17,12 +17,13 @@ async function baseline(pool) {
   const dir = mkdtempSync(join(tmpdir(), 'rooms-baseline-'))
   try {
     const journal = JSON.parse(readFileSync('apps/api/drizzle/meta/_journal.json', 'utf8'))
-    journal.entries = journal.entries.slice(0, 1)
+    journal.entries = journal.entries.slice(0, 2)
     /* eslint-disable security/detect-non-literal-fs-filename -- fixed names inside the unique test directory */
     mkdirSync(join(dir, 'meta'))
     writeFileSync(join(dir, 'meta/_journal.json'), JSON.stringify(journal))
     /* eslint-enable security/detect-non-literal-fs-filename */
     copyFileSync('apps/api/drizzle/0000_rooms.sql', join(dir, '0000_rooms.sql'))
+    copyFileSync('apps/api/drizzle/0001_audit.sql', join(dir, '0001_audit.sql'))
     await applyBaseline(drizzle(pool), { migrationsFolder: dir })
   } finally {
     rmSync(dir, { recursive: true })
@@ -42,7 +43,8 @@ async function privileges(runtime, migrate) {
     'TRUNCATE rooms.audit_events', 'ALTER TABLE rooms.audit_events ADD extra text',
     'DROP TABLE rooms.audit_events', 'SET ROLE postgres', 'CREATE TABLE rooms.extra(id int)'
   ]) await expect(runtime.query(sql)).rejects.toMatchObject({code: '42501'})
-  expect((await runtime.query('TABLE rooms.audit_events')).rows).toEqual([row])
+  expect((await runtime.query('SELECT * FROM rooms.audit_events WHERE event_id=$1',[row.event_id])).rows).toEqual([row])
+  expect((await runtime.query("SELECT action FROM rooms.audit_events WHERE action='prior'")).rowCount).toBe(1)
 }
 
 test('isolated migrations, outage, recovery and audit', () => withDatabase(async ({ db, pool, runtime, url }) => {
@@ -57,11 +59,13 @@ test('isolated migrations, outage, recovery and audit', () => withDatabase(async
     migrate(url.replace(/postgres$/, 'fresh'))
     await baseline(pool)
     await pool.query('CREATE TABLE rooms.sentinel AS SELECT 42 AS value')
+    await runtime.query("INSERT INTO rooms.audit_events(operation_id,actor_kind,action,object_type,outcome) VALUES(gen_random_uuid(),'SYSTEM','prior','test','SUCCESS')")
     migrate()
+    expect((await runtime.query('SELECT action FROM rooms.audit_events')).rows).toEqual([{ action: 'prior' }])
     await privileges(runtime, migrate)
     expect((await pool.query('TABLE rooms.sentinel')).rows).toEqual([{value:42}])
     expect((await pool.query('SELECT created_at FROM drizzle.__drizzle_migrations ORDER BY created_at')).rows)
-      .toEqual([{created_at: '1797523200000'}, {created_at: '1797638400000'}])
+      .toEqual(['1797523200000','1797638400000','1797724800000','1797724801000'].map(created_at => ({created_at})))
 
     await auditScenarios(pool, runtime)
     const check = async (path, code, schema) => {
