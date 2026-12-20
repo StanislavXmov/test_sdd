@@ -12,6 +12,18 @@ function fixture() {
   return {writer, query, rows}
 }
 
+test.each([true,false])('rollback keeps only existing target identities, insert %s', async createsObject => {
+  const {writer, rows} = fixture()
+  await expect(writer.run(actor,{...change,createsObject},[],async () => {
+    throw new Error('Write failed')
+  })).rejects.toThrow('Write failed')
+  const [success, failure] = rows()
+  expect(success[6]).toBe(change.objectId)
+  expect(failure[0]).toBe(success[0])
+  expect(failure[6]).toBe(createsObject ? undefined : change.objectId)
+  expect(failure[7]).toBe('FAILURE')
+})
+
 test('standalone attempts only expose approved identity and denial reasons', async () => {
   const {writer, rows} = fixture()
   await writer.recordAttempt(actor,change,'DENIED','ACCESS_DENIED')
@@ -60,4 +72,14 @@ test('denial during planning rolls back and never invokes business work', async 
   expect(work).not.toHaveBeenCalled()
   expect(query.mock.calls[1][0]).toBe('ROLLBACK')
   expect(rows().map(r=>r[7])).toEqual(['DENIED'])
+})
+
+test('invalid primary fails validation before work or audit writes', async () => {
+  const {writer,query} = fixture()
+  const work = vi.fn()
+  for (const primary of [undefined, null, {...change, createsObject:true, objectId:'invalid'}]) {
+    await expect(writer.run(actor,primary as never,[],work)).rejects.toThrow('Invalid audit data')
+  }
+  expect(query).not.toHaveBeenCalled()
+  expect(work).not.toHaveBeenCalled()
 })

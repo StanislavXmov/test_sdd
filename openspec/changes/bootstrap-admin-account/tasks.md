@@ -61,7 +61,7 @@ Apply is in progress. Follow [design](design.md), [ADR 0008](../../../docs/decis
 
 - [x] 7.1 Run the complete synthetic terminal-to-HTTPS journey against isolated PostgreSQL. Inspect persisted state, audits, browser storage, headers, diagnostics and test artifacts for privacy and consistency.
 - [x] 7.2 Run frozen installation, pnpm verify, lint, type checks, builds, relevant test suites, boundary analysis, Gitleaks, dependency audit and strict OpenSpec validation. Record actual commands, revisions, results, skips and failures.
-- [ ] 7.3 Deliver the [scenario evidence matrix](../../../docs/exploration/testing.md) with one row per delta scenario and affected regressions, test paths and names, commands, revisions and evidence links. Review security, concurrency, compatibility and maintenance risks with the owner before publication.
+- [x] 7.3 Deliver the [scenario evidence matrix](../../../docs/exploration/testing.md) with one row per delta scenario and affected regressions, test paths and names, commands, revisions and evidence links. Review security, concurrency, compatibility and maintenance risks with the owner before publication.
 
 ## Workflow follow-up
 

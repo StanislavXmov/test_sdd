@@ -154,6 +154,8 @@ Each run writes a new ignored `test-results/verification-<timestamp>.json` with 
 
 ## Project map
 
+- [Change 04 scenario evidence and review](docs/verification/bootstrap-admin-account.md)
+
 - Current specifications for [application workspace](openspec/specs/application-workspace/spec.md), [GRID foundations](openspec/specs/grid-foundations/spec.md), [service health](openspec/specs/service-health/spec.md) and [audit trail](openspec/specs/audit-trail/spec.md)
 
 - [Approved MVP audit](docs/exploration/mvp-audit.md) and [24-step roadmap](docs/exploration/roadmap.md)

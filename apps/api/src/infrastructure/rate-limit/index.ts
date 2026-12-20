@@ -14,9 +14,16 @@ export class RateLimit {
     let discard = false
     try {
       await client.query('BEGIN')
-      await client.query(`INSERT INTO rooms.rate_limit_counters(scope,key_digest)
-        VALUES($1,$2) ON CONFLICT DO NOTHING`,[scope,key])
-      await client.query('SELECT scope FROM rooms.rate_limit_counters WHERE scope=$1 AND key_digest=$2 FOR UPDATE',[scope,key])
+      // Cleanup can delete a stale conflicting row before SELECT acquires its lock.
+      // An inserted row is already protected by this transaction.
+      for (;;) {
+        const inserted = await client.query(`INSERT INTO rooms.rate_limit_counters(scope,key_digest)
+          VALUES($1,$2) ON CONFLICT DO NOTHING`,[scope,key])
+        if (inserted.rowCount) break
+        const locked = await client.query(`SELECT scope FROM rooms.rate_limit_counters
+          WHERE scope=$1 AND key_digest=$2 FOR UPDATE`,[scope,key])
+        if (locked.rowCount) break
+      }
       const result = await client.query<{wait:number}>(`
         WITH instant AS MATERIALIZED (SELECT clock_timestamp() AS t),
         recent AS MATERIALIZED (

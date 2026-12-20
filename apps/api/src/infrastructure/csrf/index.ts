@@ -2,7 +2,7 @@ import { Injectable, Controller, Get, Header, Headers, Inject, Res } from '@nest
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import type { ServerResponse } from 'node:http'
 import { securityKey } from '@infrastructure/config/security'
-import { CsrfProof } from '@rooms/contracts'
+import { CsrfProof, Internal } from '@rooms/contracts'
 
 const cookieName = '__Host-rooms-csrf'
 const lifetime = 15 * 60 * 1000
@@ -43,7 +43,13 @@ export class CsrfController {
   @Get('csrf')
   @Header('Cache-Control','no-store')
   get(@Headers('cookie') cookie:string|undefined,@Res({passthrough:true}) res:ServerResponse) {
-    const result = this.csrf.issue(cookie)
+    let result
+    try {
+      result = this.csrf.issue(cookie)
+    } catch {
+      res.statusCode = 500
+      return Internal.parse({code:'INTERNAL_ERROR'})
+    }
     res.setHeader('Set-Cookie', result.cookie)
     return result.proof
   }

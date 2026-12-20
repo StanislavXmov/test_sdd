@@ -4,7 +4,7 @@ import { NestFactory } from '@nestjs/core'
 import type { Pool } from 'pg'
 import { DatabaseModule } from '@infrastructure/database'
 import { HealthModule } from '@modules/health'
-import type { Policies } from '@modules/audit'
+import { AuditWriter, type Policies } from '@modules/audit'
 import { AccountsModule } from '@modules/accounts'
 import { RequestErrors } from './activation-errors'
 
@@ -20,6 +20,6 @@ export class AppModule {
 
 export async function createApi(pool?: Pool) {
   const app = await NestFactory.create(AppModule.register(pool), { logger: false, abortOnError: false })
-  app.useGlobalFilters(new RequestErrors())
+  app.useGlobalFilters(new RequestErrors(app.get(AuditWriter)))
   return app
 }

@@ -542,3 +542,33 @@ The owner reran `pnpm.cmd run verify:full` on Windows with Node 22.24.0 on 2026-
 - Linux `pnpm storybook:test` passed on Playwright 1.66.0 Noble with the host-built catalog, including all 20 exact PNG comparisons.
 
 Marked 7.2 complete (36/37). The next task is the 7.3 evidence matrix and review. No hosted CI result, commit or publication is claimed.
+
+## Change 04 scenario review
+
+Reviewed checkpoint `850de11` against the approved deltas, durable specifications and the recorded 7.2 run. The [matrix](verification/bootstrap-admin-account.md) maps all 17 delta requirements and 75 scenarios, plus 42 durable scenarios. The review classifies 42 delta scenarios as direct and 33 as partial. For regressions, 41 are direct and one is partial. Partial rows identify unverified conditions. The eight successful gates do not establish every assertion.
+
+The [review](verification/bootstrap-admin-account.md#review-findings) flags attempt IDs for rolled-back inserts, error translation for CSRF issuance, shared single-connection race fixtures and an ambiguous startup regression. These findings come from source inspection. No new test failure was observed or inferred. The owner has not yet reviewed the findings. Task 7.3 remains open at 36/37. No automated checks, commit, publication or archive during this review.
+
+## Change 04 review remediation
+
+The owner requested R1 and R2 fixes, stronger R3 and R5 tests and follow-up on all remaining partial rows. Work continues under the approved Change 04 scenarios. The [follow-up inventory](verification/bootstrap-admin-account.md#working-tree-follow-up) identifies the new assertions. The working tree also records malformed activation POST refusals before controller dispatch and retries counter acquisition if cleanup deleted the conflicting row. The original risks came from source review. No failing execution or successful rerun is claimed.
+
+The owner retains control of verification. Next run `pnpm.cmd run verify:full`, record the new source digest and gate outcomes, inspect any missing or skipped cases, then reassess coverage and review R4. Task 7.3 remains open at 36/37. No commit, publication or archive authorized.
+
+## Change 04 remediation rerun
+
+On 2026-12-20 the owner ran `pnpm.cmd run verify:full` at `850de11` with working-tree edits. Local summary `verification-1797774761237.json` records unchanged digest `6780d8bd4963be8dd39109b72df01016e2789e23ee4591f60677537d007ee3d5`. Six gates passed, workspace verification failed at Vitest (225 passed, 2 failed) and the Linux comparison was skipped.
+
+AuditWriter read createsObject before validating an undefined primary. The fix validates the complete identity first and removes candidate IDs only from the rollback projection. Added unit coverage. The missing DATABASE_URL case returned null status without error or signal details. The cause remains unknown. The test now preserves selected OS variables, allows 30 seconds for the child process and compares error code, signal and exit status without exposing the environment. The expected exit remains 1. These edits await owner rerun. Task 7.3 stays open.
+
+## Change 04 local verification after fixes
+
+The owner reported success. Local summary `test-results/verification-1797775082205.json` confirms all eight gates passed with no gate skips on Windows, Node 22.24.0, 2026-12-20 13:58:02–14:00:44 UTC. HEAD was `850de110d64e2d1569b09d034b0ac0d0632022cf` plus working-tree edits. Source digest `40465afb5ba040a1746404727435b87f8641782359f833372f1eb62d8468a407` remained stable. Frozen installation, both strict validations, both Gitleaks scans, dependency audit, workspace verification and Linux visual comparison passed. The summary contains no individual test counts or skipped-case totals.
+
+After the run the [matrix](verification/bootstrap-admin-account.md) was reassessed against the test assertions. Of 75 delta scenarios, 73 have direct evidence and two retain schema limitations. All 42 regressions have direct evidence. B11 requires a future role transition and A03 a different token purpose to exercise their remaining branches. Review these limits and R4 with the owner before closing 7.3. No hosted CI, commit, push or archive approval is inferred.
+
+## Change 04 final review approval
+
+The Product Owner explicitly accepted the [final review](verification/bootstrap-admin-account.md#owner-review) and approved closing task 7.3. All 37 Apply tasks are complete. B11 and A03 retain partial evidence for states the current schema excludes. The owner accepted those limits and the R4 operational limitations for the MVP. The approved requirements remain unchanged.
+
+The owner subsequently authorized one local implementation commit on `change/bootstrap-admin-account` for the reviewed fixes, tests and evidence. Push and draft PR require separate authorization. Hosted CI and archive remain pending.

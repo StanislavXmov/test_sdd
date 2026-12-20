@@ -1,8 +1,8 @@
-# Project status | Change 04 Apply, owner-run checks
+# Project status | Change 04 Apply complete, publication pending
 
-**Tasks 1.1–5.6, 6A.1–6A.7, 6.1–6.4 and 7.1–7.2 complete (36/37).** The [full local review](docs/experiment.md#change-04-full-verification-handoff) passed all eight gates, including the Linux PNG comparison. Next is 7.3, the evidence matrix for 75 delta scenarios and affected regressions, followed by owner review. Keep the original browser diagnostic log private.
+**Change 04 Apply · 37/37 complete.** The [latest owner run](docs/experiment.md#change-04-local-verification-after-fixes) passed all eight local gates. The [7.3 matrix](docs/verification/bootstrap-admin-account.md#owner-review) has direct evidence for 73 of 75 delta scenarios and all 42 regressions. The owner [accepted the final review](docs/experiment.md#change-04-final-review-approval), including B11, A03 and R4. The owner authorized one local implementation commit. Next obtain separate authorization for push and draft PR. Keep the original browser diagnostic log private.
 
-On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The verified working tree includes uncommitted changes on top of `d3e75cb`. Both local strict validations passed. Hosted CI and publication remain pending.
+On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The successful run covered working-tree changes on `850de11` before the handoff documentation update. Hosted CI and publication remain pending.
 
 The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Any further commit or push requires separate authorization.
 

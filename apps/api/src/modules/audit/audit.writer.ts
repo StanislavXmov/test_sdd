@@ -53,9 +53,11 @@ export class AuditWriter {
     return independent(this.pool, client => append(client, op, target, outcome, code))
   }
 
-  async run<T>(actor: Actor, primary: Change, related: readonly Change[] | Work<readonly Change[]>, work: Work<T>): Promise<T> {
+  async run<T>(actor: Actor, primary: Change & { createsObject?: boolean }, related: readonly Change[] | Work<readonly Change[]>, work: Work<T>): Promise<T> {
     const op = operation(actor)
     const target = identity(this.policies, primary)
+    // Only the validated attempt projection loses the uncommitted ID.
+    if (primary.createsObject === true) delete target.objectId
     let committing = false
     try {
       const first = success(this.policies, primary)

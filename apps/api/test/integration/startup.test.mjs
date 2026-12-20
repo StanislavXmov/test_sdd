@@ -18,14 +18,23 @@ test.each(['', 'synthetic-marker', 'https://synthetic-marker.invalid',
   'postgres://rooms:synthetic-marker@localhost/rooms',
   'postgres://rooms_runtime:synthetic-marker@localhost/rooms?user=rooms'
 ])('reject invalid settings %s', value => {
-  const env = { ...process.env }
+  const system = Object.entries(process.env).filter(([key]) =>
+    ['SYSTEMROOT','WINDIR','PATH','TEMP','TMP','USERPROFILE','HOME'].includes(key.toUpperCase()))
+  const env = {
+    ...Object.fromEntries(system),
+    APP_ORIGIN: 'https://127.0.0.1:5173',
+    CSRF_SIGNING_KEY: 'a1'.repeat(32),
+    RATE_LIMIT_KEY: 'b2'.repeat(32),
+  }
   if (value) env.DATABASE_URL = value
-  else delete env.DATABASE_URL
-  const result = spawnSync(process.execPath, ['apps/api/dist/main.js'], { env, encoding: 'utf8', timeout: 10000 })
-  expect(result.status).toBe(1)
+  const result = spawnSync(process.execPath, ['apps/api/dist/main.js'], {
+    env, encoding: 'utf8', timeout: 30000, windowsHide: true,
+  })
+  expect({ error: result.error?.code, signal: result.signal, status: result.status })
+    .toEqual({ error: undefined, signal: null, status: 1 })
   expect(result.stderr).toContain('DATABASE_URL')
   expect(result.stdout + result.stderr).not.toContain('synthetic-marker')
-}, 15000)
+}, 35000)
 
 test.each(['', 'synthetic-marker', 'postgres://rooms_runtime:synthetic-marker@localhost/rooms',
   'postgres://rooms:synthetic-marker@127.0.0.1:1/rooms'

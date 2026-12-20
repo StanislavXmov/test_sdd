@@ -6,7 +6,7 @@ import { AccountsRepository, type Target } from './accounts.repository'
 import { email, issue, origin } from './activation-token'
 
 const cli = {kind:'CLI'} as const
-const issued = (objectId:string) => ({action:'ACTIVATION_TOKEN_ISSUED',objectId})
+const issued = (objectId:string) => ({action:'ACTIVATION_TOKEN_ISSUED',objectId,createsObject:true})
 
 @Injectable()
 export class BootstrapAdminService {
@@ -16,7 +16,7 @@ export class BootstrapAdminService {
   async create(first:string,last:string,address:string) {
     const link = issue()
     const id = randomUUID()
-    const primary = {action:'ADMIN_BOOTSTRAP_CREATED',objectId:id,after:{status:'PENDING_ACTIVATION',role:'ADMIN'}}
+    const primary = {action:'ADMIN_BOOTSTRAP_CREATED',objectId:id,createsObject:true,after:{status:'PENDING_ACTIVATION',role:'ADMIN'}}
     return this.audit.run(cli,primary,[issued(link.id)],async tx=>{
       if (!first.trim() || !last.trim()) throw new Denied('INVALID_NAME')
       await this.repo.create(tx,id,first.trim(),last.trim(),email(address))
