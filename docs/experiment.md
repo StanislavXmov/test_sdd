@@ -509,3 +509,13 @@ Task 6.3 previously displayed Retry-After while allowing an immediate retry. The
 Expanded [route coverage](../apps/web/test/integration/routes.test.tsx) for 400, 403, 429, 500 and 503. The [browser suite](../apps/api/test/e2e/browser.test.mjs) adds a synthetic 429 on double submission and interrupts a manual check between the existing pre-commit and post-commit failures. It checks empty entry, request counts, reload and browser storage including the anonymous session cookie. The synthetic throttle exercises client behavior only.
 
 The owner reported that lint, typecheck, build, activation and frontend integration tests and the browser suite passed. Marked 6.3 complete (33/37). Next is 6.4. No agent-run verification, commit or publication.
+
+## Change 04 GRID handoff
+
+Resumed task 6.4 at `e2c1f7f`. Documented the [recipient journey](../README.md#recipient-journey). The form returns focus to the password field after validation errors. The [HTTPS suite](../apps/api/test/e2e/browser.test.mjs) now uses [shared GRID checks](../apps/web/test/browser/grid.mjs) for four widths in two font modes, including the root, form, correction, confirmation and reload. Keyboard checks cover forward and reverse focus, Space and Enter. Activation pages are excluded from screenshot capture.
+
+The catalog still compares the existing 20 approved PNGs on Linux. No reference images were changed. Owner-run frontend, browser and catalog checks are pending. Record the Linux comparison separately from Windows results. No agent-run verification, commit or publication.
+
+The owner reported four passing browser journeys and one failure at 360 px with blocked fonts. The activation form heading exceeded its box. The original diagnostic did not distinguish horizontal and vertical overflow. Matched the activation heading line height to the GRID display ratio of 1.3 and added scroll and client dimensions to diagnostics without changing tolerances.
+
+The owner reported that the local 6.4 checks passed after the heading fix. The Base UI module directive warning remained non-blocking. The approved baseline directory has the same Git tree at `e2c1f7f` and `677ef27`. No separate Linux rendering comparison was reported. Track that evidence under 7.2. Marked 6.4 complete (34/37). Next is 7.1.

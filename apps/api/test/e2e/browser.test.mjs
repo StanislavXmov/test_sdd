@@ -4,6 +4,7 @@ import {drizzle} from 'drizzle-orm/node-postgres'
 import {migrate} from 'drizzle-orm/node-postgres/migrator'
 import { createApi } from '../../dist/app.module.js'
 import { smoke } from '../../../web/smoke.mjs'
+import { checkApplicationGrid, checkFocus } from '../../../web/test/browser/grid.mjs'
 import { withDatabase } from '../fixtures/database.mjs'
 import { createCli } from '../../dist/cli.module.js'
 import { BootstrapAdminService } from '../../dist/modules/accounts/index.js'
@@ -109,10 +110,6 @@ async function exerciseActivation(page,link) {
   expect(new URL(page.url()).hash.length).toBe(0)
   expect(paths).toEqual(['/api/security/csrf','/api/accounts/activation/validate'])
   expect(await input.getAttribute('autocomplete')).toBe('new-password')
-  for(const width of [360,768,1024,1440]) {
-    await page.setViewportSize({width,height:800})
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
-  }
   await input.fill(password)
   await input.press('Tab')
   expect(await submit.evaluate(el=>document.activeElement===el)).toBe(true)
@@ -157,7 +154,7 @@ async function exerciseActivation(page,link) {
   expect(await input.count()).toBe(0)
 }
 
-async function browserJourney(check) {
+async function browserJourney(check, options) {
   return withDatabase(async ({ pool,runtime }) => {
   await migrate(drizzle(pool), {migrationsFolder:'apps/api/drizzle'})
   vi.stubEnv('APP_ORIGIN', browserOrigin)
@@ -175,7 +172,7 @@ async function browserJourney(check) {
       })
       await check(page, link)
       expect(readinessRequests).toBe(0)
-    })
+    }, options)
     expect((await pool.query("SELECT status FROM rooms.accounts")).rows).toEqual([{status:'ACTIVE'}])
     expect((await pool.query("SELECT 1 FROM rooms.audit_events WHERE action='ACCOUNT_ACTIVATED' AND outcome='SUCCESS'")).rowCount).toBe(1)
   } finally {
@@ -262,26 +259,34 @@ test('a throttled double submit waits for a manual check and fresh entry', () =>
     expect(paths).toEqual([activate, validate, activate])
   }), 120000)
 
-test('confirmed activation clears the form and does not restore success on reload', () =>
+test.each([false, true])('GRID keyboard journey clears the form and success on reload (blocked fonts %s)', blocked =>
   browserJourney(async (page,link)=>{
-    await page.route('**/*.woff2',route=>route.abort())
-    await page.setViewportSize({width:360,height:800})
+    await checkApplicationGrid(page, blocked)
     const input = await openActivation(page, link)
-    await input.fill('short')
-    await input.press('Enter')
+    await checkApplicationGrid(page, blocked, input)
+    await page.keyboard.insertText('Ёлки и клёны')
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Space')
     await page.getByText('Используйте не менее 15 символов.').waitFor()
-    await input.fill(randomUUID())
+    expect(await input.getAttribute('aria-invalid')).toBe('true')
+    await page.locator('input[aria-invalid="true"]:focus-visible').waitFor()
+    await checkFocus(input)
+    await checkApplicationGrid(page, blocked)
+    await page.keyboard.press('Control+a')
+    await page.keyboard.insertText(randomUUID())
+    await page.getByText('От 15 до 128 символов. Можно использовать пробелы.').waitFor()
     const [activation] = await Promise.all([
       page.waitForResponse(response =>
         response.request().method() === 'POST' &&
         new URL(response.url()).pathname === '/api/accounts/activate'),
-      input.press('Enter'),
+      page.keyboard.press('Enter'),
     ])
     expect(activation.status()).toBe(204)
     await page.getByRole('heading',{name:'Учётная запись активирована'}).waitFor()
     expect(await input.count()).toBe(0)
     await checkActivationStorage(page)
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await checkApplicationGrid(page, blocked)
     await page.reload()
     await page.getByText('Откройте исходную ссылку активации.').waitFor()
-  }),120000)
+    await checkApplicationGrid(page, blocked)
+  }, { blockFonts: blocked }), 120000)

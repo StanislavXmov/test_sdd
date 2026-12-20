@@ -42,7 +42,21 @@ Run `pnpm admin:create` once. Enter synthetic names and email and explicitly con
 
 ## Activation policy
 
-Open the original link in the trusted browser. The page removes the fragment before contacting the API. Reloading requires the original link. Use the labeled password field with paste or a password manager. The strength indicator is advisory. Follow the displayed wait for throttling or manually renew expired CSRF proof. A successful confirmation replaces the form without signing you in. Close the page when finished.
+### Recipient journey
+
+1. Open the original link in a trusted browser on the development host. The page removes the fragment before contacting the API. Reloading the cleaned address requires reopening the original link. Never copy a link or password into a bug report.
+2. After validation, press Tab to reach “Новый пароль”. Type, paste or use a password manager. The strength estimate is local and advisory. Tab moves to “Установить пароль” and Shift+Tab returns to the field. Press Enter in the field or Space on the button to submit once.
+3. If the password is rejected, focus returns to the field. Read the associated guidance and edit the existing value. A confirmed activation replaces the form with “Учётная запись активирована”. Close the page. Activation does not sign you in.
+
+| What the page reports | What to do |
+| --- | --- |
+| Too many attempts | Wait for the retry button to become available. Start the check manually. |
+| Expired browser protection | Choose “Обновить защиту”. Enter a password again only after the link passes validation. |
+| Untrusted application address | Stop and contact the administrator. Renewing browser protection cannot fix an origin mismatch. |
+| Invalid link before submission | Request a replacement from the administrator. |
+| Unconfirmed submission | Choose “Проверить состояние ссылки”. If the check fails, retry it manually. If the link no longer works, ask the administrator to check access before requesting a replacement. |
+
+### Server policy
 
 The server checks link eligibility before password policy. Accept 15–128 Unicode code points including spaces with no trimming. The offline common and compromised password list comes from @zxcvbn-ts/language-common 4.2.0 (MIT package, passwords-common derived from Mark Burnett's public-domain release per package NOTICE.md). This limited dictionary cannot identify every compromise. No password is sent to a third party. Argon2id uses 19 MiB, two iterations, parallelism one and fresh 16-byte salts. Ten sequential hashes of synthetic random UUIDs took 107 ms total on the development host on 2026-12-19. This is a local observation only.
 
@@ -79,6 +93,8 @@ When related events depend on current state, pass an async planner as the third 
 With the same Node and pnpm versions, run `pnpm install --frozen-lockfile` and `pnpm storybook`. Open http://127.0.0.1:6006. Run `pnpm storybook:build` to generate apps/web/storybook-static. Neither command needs Docker, an environment file or the API.
 
 Run `pnpm storybook:test` after the static build and Chromium installation. The same browser checks run in `pnpm verify` and GitHub Actions. Linux also requires exact PNG matches against [20 approved views](apps/web/baselines) at 360 and 1440 px with packaged fonts. A mismatch saves the actual image in `test-results/grid` and fails the gate. Windows runs the interaction, layout and accessibility checks only for the catalog.
+
+The [shared browser checks](apps/web/test/browser/grid.mjs) cover clipping, overlap, Cyrillic glyphs and axe-core violations. The [HTTPS journeys](apps/api/test/e2e/browser.test.mjs) exercise the root, form, password error, confirmation and cleaned reload at 360, 768, 1024 and 1440 CSS pixels with packaged and blocked fonts. They check keyboard focus and submission without saving activation screenshots. Only the public catalog uses PNG comparisons.
 
 For a new visual review, run `node apps/web/catalog.mjs --capture` on Linux with the matching Playwright Chromium version. This separate command writes candidates to `test-results/grid` without comparing or replacing approved images. Review differences with the Product Owner before updating references. See [Change 02 evidence](docs/verification/establish-grid-foundations.md).
 

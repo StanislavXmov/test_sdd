@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { useForm } from '@tanstack/react-form'
+import { useForm, useSelector } from '@tanstack/react-form'
 import { SetPassword } from '@rooms/contracts'
 import { Button } from '@shared/ui/button'
 import { Field } from '@shared/ui/field'
@@ -33,6 +33,13 @@ export function PasswordForm({ submit }: Props) {
       }
     },
   })
+
+  // Pending controls cannot receive focus until the submission settles.
+  const needsCorrection = useSelector(form.store, state =>
+    !state.isSubmitting && Boolean(state.fieldMeta.password?.errorMap.onSubmit))
+  useLayoutEffect(() => {
+    if (needsCorrection) input.current?.focus()
+  }, [needsCorrection])
 
   useLayoutEffect(() => {
     const element = input.current

@@ -55,7 +55,7 @@ Apply is in progress. Follow [design](design.md), [ADR 0008](../../../docs/decis
 - [x] 6.1 Configure [workspace HTTPS](specs/application-workspace/spec.md) for Vite and isolated browser runs. Document mkcert setup, ignored key paths and APP_ORIGIN. Test trusted proxy readiness, invalid certificates, origin mismatch and independent catalog startup. Verify a mismatched local scheme, host or port stops startup before serving traffic without overriding APP_ORIGIN. Set a matching isolated test origin before launching Vite and the API.
 - [x] 6.2 Apply vercel-react-best-practices to the Vite client and GRID form. Test fragment removal before requests, one initial check, CSRF integration, accessible Russian feedback, paste, password manager support and local strength indication. Check GET precedes validation, both POSTs carry the proof and manual renewal never replays credentials.
 - [x] 6.3 Implement manual retry, throttle wait, unknown outcome and confirmed success states. Browser-test lost responses before and after commit, reload, empty retries, no duplicate posts and no persistent secrets. Verify Russian code mappings, distinct 403 handling and uncertain 5xx outcomes.
-- [ ] 6.4 Check keyboard navigation, responsive text and fallback fonts at GRID widths. Document the activation journey and verify the existing root, catalog and approved visual baselines remain intact.
+- [x] 6.4 Check keyboard navigation, responsive text and fallback fonts at GRID widths. Document the activation journey and verify the existing root, catalog and approved visual baselines remain intact.
 
 ## 7. Cross-feature verification
 

@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-export async function smoke(checkActivation) {
+export async function smoke(checkActivation, { blockFonts = false } = {}) {
   const expected = new URL(process.env.APP_ORIGIN)
   assert.equal(expected.protocol, 'https:')
   const web = await createServer({ root: resolve('apps/web'), server: { port: Number(expected.port) } })
@@ -16,6 +16,7 @@ export async function smoke(checkActivation) {
     try {
       const page = await browser.newPage()
       page.setDefaultTimeout(8000)
+      if (blockFonts) await page.route(/\.woff2?(?:\?|$)/, route => route.abort())
       const ready = page.waitForResponse(origin + 'api/health/ready')
       const document = await page.goto(origin)
       assert.equal(document.status(), 200)
