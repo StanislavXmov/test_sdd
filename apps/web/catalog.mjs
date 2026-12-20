@@ -2,8 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
-import axe from 'axe-core'
-import { checkTypography } from './smoke.mjs'
+import { checkGlyphs, checkLayout, checkTypography, gridWidths } from './test/browser/grid.mjs'
 
 const ids = [
   'grid--foundations',
@@ -49,24 +48,7 @@ async function foundations(page, blocked) {
   const samples = page.locator('section p')
   assert.equal(await samples.count(), 4)
   for (const sample of await samples.allTextContents()) assert.match(sample, /Ё.*ё.*12.*09:00/)
-  // Compare each glyph with Chromium's missing-character rendering at the same size.
-  const missing = await samples.evaluateAll(nodes => {
-    const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = 64
-    const ctx = canvas.getContext('2d')
-    function glyph(char) {
-      ctx.clearRect(0, 0, 64, 64)
-      ctx.fillText(char, 4, 44)
-      return canvas.toDataURL()
-    }
-    return nodes.flatMap(node => {
-      const style = getComputedStyle(node)
-      ctx.font = style.fontWeight + ' 32px ' + style.fontFamily
-      const tofu = glyph('\uFFFF')
-      return [...new Set(node.textContent)].filter(char => char.trim() && glyph(char) === tofu)
-    })
-  })
-  assert.deepEqual(missing, [])
+  await checkGlyphs(samples)
 }
 
 async function interact(page, id) {
@@ -139,22 +121,7 @@ async function review(browser, origin, id, width, blocked) {
   if (id.endsWith('focus') || id.endsWith('focused')) {
     await main.locator(':focus-visible').waitFor()
   }
-  await page.evaluate(() => document.fonts.ready)
-  const layout = await main.evaluate(root => {
-    const nodes = [...root.querySelectorAll('h1,p,label,input,button,[role=status]')]
-    return document.documentElement.scrollWidth <= innerWidth && nodes.every((node, i) => {
-      const rect = node.getBoundingClientRect()
-      return rect.width > 0 && node.scrollWidth <= node.clientWidth + 1 &&
-        node.scrollHeight <= node.clientHeight + 1 && nodes.slice(i + 1).every(other => {
-          const b = other.getBoundingClientRect()
-          return b.left >= rect.right || b.right <= rect.left || b.top >= rect.bottom || b.bottom <= rect.top
-        })
-    })
-  })
-  assert.ok(layout, 'Clipped or overlapping copy')
-  await page.addScriptTag({ content: axe.source })
-  const violations = await page.evaluate(async () => (await window.axe.run('main')).violations.map(v => [v.id, v.nodes.map(n => n.failureSummary)]))
-  assert.deepEqual(violations, [])
+  await checkLayout(page, main)
   if (process.platform === 'linux' && !blocked && [360,1440].includes(width)) {
     const name = `${id}-${width}.png`
     const actual = await page.screenshot({ fullPage: true, animations: 'disabled' })
@@ -165,7 +132,7 @@ async function review(browser, origin, id, width, blocked) {
       // eslint-disable-next-line security/detect-non-literal-fs-filename -- same fixed filename, separate output directory
       writeFileSync('test-results/grid/' + name, actual)
       if (!capture) assert.fail('GRID visual mismatch: test-results/grid/' + name)
-    }
+    } else compared.add(name)
   }
   if (id === 'grid--foundations') await foundations(page, blocked)
   else await interact(page, id)
@@ -174,6 +141,7 @@ async function review(browser, origin, id, width, blocked) {
 }
 
 if (process.argv.includes('--capture')) assert.equal(process.platform, 'linux')
+const compared = new Set()
 const server = await preview({ configFile: false, build: { outDir: 'apps/web/storybook-static' },
   preview: { host: '127.0.0.1', port: 0 } })
 try {
@@ -182,7 +150,7 @@ try {
   assert.deepEqual(Object.keys(index.entries).sort(), ids.toSorted())
   const browser = await chromium.launch()
   try {
-    for (const width of [360,768,1024,1440]) {
+    for (const width of gridWidths) {
       for (const blocked of [false,true]) {
         for (const id of ids) {
           try { await review(browser, origin, id, width, blocked) }
@@ -190,6 +158,10 @@ try {
         }
         console.log('GRID passed', { width, blocked, examples: ids.length })
       }
+    }
+    if (process.platform === 'linux' && !process.argv.includes('--capture')) {
+      assert.equal(compared.size, 20)
+      console.log('GRID approved PNG matches:', compared.size)
     }
   } finally { await browser.close() }
 } finally { await server.close() }

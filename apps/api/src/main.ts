@@ -1,6 +1,11 @@
 import { createApi } from './app.module'
+import { securityKey } from '@infrastructure/config/security'
+import { origin } from '@modules/accounts'
 
 async function start() {
+  origin()
+  securityKey('CSRF_SIGNING_KEY')
+  securityKey('RATE_LIMIT_KEY')
   const app = await createApi()
   app.enableShutdownHooks()
   try {
@@ -12,6 +17,6 @@ async function start() {
 }
 
 start().catch(() => {
-  console.error('API startup failed. Check DATABASE_URL and port 3000.')
+  console.error('API startup failed. Check DATABASE_URL, APP_ORIGIN, server keys and port 3000.')
   process.exitCode = 1
 })

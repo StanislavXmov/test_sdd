@@ -7,6 +7,9 @@
     "node": "22.24.0"
   },
   "scripts": {
+    "admin:create": "pnpm --filter @rooms/api admin create",
+    "admin:reissue": "pnpm --filter @rooms/api admin reissue",
+    "admin:correct-email": "pnpm --filter @rooms/api admin correct-email",
     "storybook": "pnpm --filter @rooms/web exec storybook dev --host 127.0.0.1 --port 6006",
     "storybook:build": "pnpm --filter @rooms/web exec storybook build --quiet",
     "storybook:test": "node apps/web/catalog.mjs",
@@ -18,7 +21,8 @@
     "infra:down": "docker compose --env-file .env.migration down",
     "db:migrate": "pnpm --filter @rooms/api migrate",
     "test": "vitest run",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "verify:full": "node scripts/verify-full.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

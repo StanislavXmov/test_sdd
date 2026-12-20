@@ -20,7 +20,10 @@
       "persistent": true,
       "cache": false,
       "passThroughEnv": [
-        "DATABASE_URL"
+        "DATABASE_URL",
+        "APP_ORIGIN",
+        "CSRF_SIGNING_KEY",
+        "RATE_LIMIT_KEY"
       ]
     }
   }

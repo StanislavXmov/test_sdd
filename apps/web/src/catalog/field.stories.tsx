@@ -1,4 +1,4 @@
-import { Field } from '../components/ui/field'
+import { Field } from '@shared/ui/field'
 
 export default { title: 'GRID/Field' }
 
