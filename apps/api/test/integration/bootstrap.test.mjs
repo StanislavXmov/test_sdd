@@ -7,6 +7,49 @@ import { BootstrapAdminService } from '../../dist/modules/accounts/index.js'
 import { administer } from '../../dist/terminal.js'
 import { randomUUID } from 'node:crypto'
 
+test('invalid activation origins stop issuance before account or token changes', () => withDatabase(async ({ pool, runtime }) => {
+  await migrate(drizzle(pool), { migrationsFolder: 'apps/api/drizzle' })
+  const cli = await createCli(runtime)
+  const service = cli.get(BootstrapAdminService)
+  const address = 'operator@example.test'
+  const invalidOrigins = [
+    undefined, 'invalid', 'http://example.test', 'https://user@example.test',
+    'https://example.test/path', 'https://example.test?test', 'https://example.test#test',
+  ]
+  try {
+    for (const invalid of invalidOrigins) {
+      vi.stubEnv('APP_ORIGIN', invalid)
+      const answers = ['Alex', 'Test', address, 'yes']
+      const output = []
+      const status = await administer('create', {
+        interactive: true, ask: async () => answers.shift(), write: line => output.push(line),
+      }, service)
+      expect(status).toBe(1)
+      expect(output.some(line => line.includes('example.test'))).toBe(false)
+    }
+    expect((await pool.query('TABLE rooms.accounts')).rowCount).toBe(0)
+    expect((await pool.query('TABLE rooms.admin_bootstrap')).rowCount).toBe(0)
+    expect((await pool.query('TABLE rooms.account_tokens')).rowCount).toBe(0)
+
+    vi.stubEnv('APP_ORIGIN', 'https://example.test:7443/')
+    const created = await service.create('Alex', 'Test', address)
+    expect(created.url.startsWith('https://example.test:7443/activate#token=')).toBe(true)
+    await pool.query(`UPDATE rooms.account_tokens SET issued_at=issued_at-interval '2 minutes',
+      expires_at=expires_at-interval '2 minutes'`)
+    const target = await service.prepare(address, true)
+    vi.stubEnv('APP_ORIGIN', 'http://example.test')
+    await expect(service.maintain(target)).rejects.toThrow('Invalid APP_ORIGIN')
+    await expect(service.maintain(target, 'changed@example.test')).rejects.toThrow('Invalid APP_ORIGIN')
+    expect((await pool.query('SELECT email, version FROM rooms.accounts')).rows)
+      .toEqual([{ email: address, version: target.version }])
+    expect((await pool.query('SELECT revoked_at, used_at FROM rooms.account_tokens')).rows)
+      .toEqual([{ revoked_at: null, used_at: null }])
+  } finally {
+    vi.unstubAllEnvs()
+    await cli.close()
+  }
+}), 120000)
+
 test('operator creates once and corrects or reissues under lock with conditional audit',()=>withDatabase(async({pool,runtime})=>{
   await migrate(drizzle(pool), {migrationsFolder:'apps/api/drizzle'})
   vi.stubEnv('APP_ORIGIN','https://127.0.0.1:5173')

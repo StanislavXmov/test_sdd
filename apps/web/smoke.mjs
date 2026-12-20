@@ -4,17 +4,27 @@ import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
 export async function smoke(checkActivation) {
-  const web = await createServer({ root: resolve('apps/web'), server: { port: Number(new URL(process.env.APP_ORIGIN).port) } })
+  const expected = new URL(process.env.APP_ORIGIN)
+  assert.equal(expected.protocol, 'https:')
+  const web = await createServer({ root: resolve('apps/web'), server: { port: Number(expected.port) } })
   try {
     await web.listen()
+    const origin = web.resolvedUrls.local[0]
+    assert.ok(origin === expected.origin + '/', 'Unexpected HTTPS application origin')
+    assert.equal(web.config.server.strictPort, true)
     const browser = await chromium.launch()
     try {
       const page = await browser.newPage()
       page.setDefaultTimeout(8000)
-      const origin = web.resolvedUrls.local[0]
       const ready = page.waitForResponse(origin + 'api/health/ready')
-      await page.goto(origin)
-      assert.equal((await ready).status(), 200)
+      const document = await page.goto(origin)
+      assert.equal(document.status(), 200)
+      assert.equal(document.headers()['cache-control'], 'no-store')
+      assert.equal(document.headers()['referrer-policy'], 'no-referrer')
+      const probe = await ready
+      assert.equal(probe.status(), 200)
+      assert.equal(probe.headers()['cache-control'], 'no-store')
+      assert.equal(await page.evaluate(() => window.isSecureContext), true)
       await page.getByRole('heading', { name: 'Переговорные' }).waitFor()
       await page.getByRole('status').filter({ hasText: 'Сервис доступен' }).waitFor()
       await checkTypography(page)

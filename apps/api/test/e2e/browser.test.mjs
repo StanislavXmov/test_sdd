@@ -1,4 +1,4 @@
-import { expect,test,vi } from 'vitest'
+import { afterEach,expect,test,vi } from 'vitest'
 import { randomBytes,randomUUID } from 'node:crypto'
 import {drizzle} from 'drizzle-orm/node-postgres'
 import {migrate} from 'drizzle-orm/node-postgres/migrator'
@@ -8,6 +8,9 @@ import { withDatabase } from '../fixtures/database.mjs'
 import { createCli } from '../../dist/cli.module.js'
 import { BootstrapAdminService } from '../../dist/modules/accounts/index.js'
 import { administer } from '../../dist/terminal.js'
+
+const browserOrigin = 'https://127.0.0.1:5183'
+afterEach(() => { vi.unstubAllEnvs() })
 
 async function provision(runtime) {
   const context = await createCli(runtime)
@@ -123,12 +126,13 @@ async function exerciseActivation(page,link) {
 async function browserJourney(check) {
   return withDatabase(async ({ pool,runtime }) => {
   await migrate(drizzle(pool), {migrationsFolder:'apps/api/drizzle'})
-  vi.stubEnv('APP_ORIGIN','https://127.0.0.1:5183')
+  vi.stubEnv('APP_ORIGIN', browserOrigin)
   for (const name of ['CSRF_SIGNING_KEY','RATE_LIMIT_KEY']) vi.stubEnv(name,randomBytes(32).toString('hex'))
   const api = await createApi(runtime)
   try {
     await api.listen(3000, '127.0.0.1')
     const link=await provision(runtime)
+    expect(link?.startsWith(browserOrigin + '/activate#token=')).toBe(true)
     await smoke(async page => {
       // Start counting after the root page has completed its own probe.
       let readinessRequests = 0
@@ -142,7 +146,6 @@ async function browserJourney(check) {
     expect((await pool.query("SELECT 1 FROM rooms.audit_events WHERE action='ACCOUNT_ACTIVATED' AND outcome='SUCCESS'")).rowCount).toBe(1)
   } finally {
     await api.close()
-    vi.unstubAllEnvs()
   }
   })
 }

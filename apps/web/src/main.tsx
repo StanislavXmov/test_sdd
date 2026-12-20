@@ -17,6 +17,6 @@ function readActivationLink() {
 // Router history must never observe the original fragment.
 const takeToken = readActivationLink()
 window.addEventListener('pagehide', takeToken, { once: true })
-void import('@app/providers').then(({ Providers }) => {
-  createRoot(document.getElementById('root')!).render(<Providers takeToken={takeToken} />)
+void import('@app/providers').then(({ createApp }) => {
+  createRoot(document.getElementById('root')!).render(createApp(takeToken).element)
 })

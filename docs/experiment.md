@@ -479,3 +479,17 @@ The owner reported three lint warnings for comparisons of the optional password 
 ## Change 04 implementation checkpoint
 
 The owner confirmed that lint, typecheck, activation tests and the browser suite passed on rerun. No detailed output was supplied. Marked 6A.6 complete. OpenSpec Apply reports 29/37 complete, with 6A.7 and groups 6 and 7 remaining. The owner authorized one local intermediate commit on change/bootstrap-admin-account for the accumulated Change 04 work since fbbe6d5, including the approved frontend architecture revision. Full verification, publication and archive remain pending.
+
+## Change 04 frontend integration handoff
+
+Resumed at local checkpoint cb616da. For 6A.7, added [route integration](../apps/web/test/integration/routes.test.tsx) using isolated application instances and [architecture cases](../apps/web/test/integration/architecture.test.ts). Extended the Vite production guard to test modules and included web integration tests in TypeScript. Documented [test locations and commands](../README.md#frontend-test-layout). Existing browser journeys, colocated cases, ESLint boundary fixtures and GRID baselines remain in place.
+
+Owner-run lint, typecheck, build, frontend and boundary cases, Storybook and E2E evidence is pending. No agent-run verification, new commit or publication. 6A.7 remains open at 29/37.
+
+The owner reported that all requested 6A.7 checks passed, including lint, typecheck, builds, Storybook, frontend and boundary cases and the browser suite. Marked 6A.7 complete. OpenSpec Apply reports 30/37 complete and seven remaining. No separate Linux baseline result was supplied.
+
+## Change 04 HTTPS handoff
+
+Task 6.1 builds on the working HTTPS proxy and isolated browser origin. Extracted the Vite startup guard, checked loopback certificate identity and validity, and added [configuration cases](../apps/web/test/integration/local-https.test.ts) for origin, bind settings, unusable material, Storybook and build isolation. Extended [provisioning checks](../apps/api/test/integration/bootstrap.test.mjs) for invalid origins and explicit ports. The browser suite now checks the actual origin, issued link, strict port, secure context and headers. See [local setup](../README.md#local-https-and-origin-checks).
+
+The first owner-run typecheck reported four TS2345 errors because TypeScript inferred void for the throwing TLS fixture. Added an explicit never return type. The owner then confirmed that all requested 6.1 checks passed, including lint, typecheck, build, targeted Vitest suites and independent Storybook startup. Marked 6.1 complete (31/37). Next is 6.2. No agent-run verification, commit or publication.

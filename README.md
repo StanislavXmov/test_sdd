@@ -18,6 +18,14 @@ Install with `pnpm install --frozen-lockfile`. Use two distinct random alphanume
 
 Public GET probes at `/api/health/live` and `/api/health/ready` indicate process liveness and database connectivity. Readiness returns 503 on failure or a two-second acquisition and query timeout. It does not check the schema. Only the internal loopback hop from Vite to the API uses HTTP.
 
+### Local HTTPS and origin checks
+
+The [development plugin](apps/web/local-https.ts) requires the exact HTTPS loopback origin, with an optional trailing slash. Check for an exported APP_ORIGIN if editing the root .env file has no effect. Switching to localhost, HTTP or a different port without a matching server configuration stops startup. Vite keeps the selected port and fails on a bind conflict.
+
+If TLS setup fails, check that the ignored certificate and key exist, match, cover 127.0.0.1 and are within the certificate validity period. Reissue the pair with the mkcert command above when necessary. Chromium must trust the issuing authority. Never disable certificate checks or publish the key. Storybook and production builds do not need the development certificate.
+
+The [configuration tests](apps/web/test/integration/local-https.test.ts) inject missing or unusable material without changing local files. The [browser suite](apps/api/test/e2e/browser.test.mjs) sets its own APP_ORIGIN before API startup, provisioning and Vite startup. Keep ports 3000 and 5183 free. The suite uses a disposable database and the trusted local certificate.
+
 ## Account storage
 
 Use the owner-only `pnpm db:migrate` command above for both new installations and upgrades from the audit schema. Repeat it to check idempotence. Migrations 0002 and 0003 add accounts, the permanent bootstrap marker, activation token history and rate counters. Runtime startup never applies migrations. The runtime login can read and insert the marker but cannot change or remove it. Only email, activation state, initial password hash, activation time and version are updatable on accounts. Token lifecycle updates and cleanup are separate from audit retention.
@@ -89,6 +97,20 @@ The [health query](apps/web/src/features/health/api/health.queries.ts) checks re
 The [Fetch wrapper](apps/web/src/shared/api/http-client.ts) makes one same-origin request with a ten-second deadline, cancellation and no redirects. [Activation API functions](apps/web/src/features/activation/api/activation.api.ts) select Zod schemas by endpoint and status. Only a confirmed empty 204 completes activation. After an uncertain submission, a manual status check obtains fresh CSRF proof and validates the link without sending the password. Keep these operations outside the Query cache.
 
 The [activation hook](apps/web/src/features/activation/model/use-activation.ts) owns the link and proof in memory. The [reducer](apps/web/src/features/activation/model/activation.reducer.ts) tracks the outcome across manual checks. The [GRID password form](apps/web/src/features/activation/ui/password-form.tsx) keeps the password in the input and clears it on exit. TanStack Form manages submission, validation, field errors and the advisory rating. Keeping the exact input out of form state prevents it from entering development snapshots.
+
+## Frontend test layout
+
+| Scope | Location | Coverage |
+| --- | --- | --- |
+| Units and components | [apps/web/src](apps/web/src) | Colocated *.test.ts and *.test.tsx cover API parsing, reducers, forms and GRID controls. |
+| Route integration | [routes.test.tsx](apps/web/test/integration/routes.test.tsx) | Each case uses the generated route tree, a fresh memory history and QueryClient, real feature code and synthetic Fetch responses. |
+| Architecture | [architecture.test.ts](apps/web/test/integration/architecture.test.ts) and [web-boundaries.test.mjs](scripts/web-boundaries.test.mjs) | Compare TypeScript and runtime aliases, exercise production exclusions and lint sample imports through the project ESLint config. |
+| Browser journeys | [browser.test.mjs](apps/api/test/e2e/browser.test.mjs) | Chromium exercises the trusted HTTPS origin, API and isolated PostgreSQL together. |
+| Catalog | [apps/web/src/catalog](apps/web/src/catalog) | Storybook, accessibility checks and approved GRID baselines run separately from the application. |
+
+From the workspace root, run `pnpm lint`, `pnpm typecheck` and `pnpm build` first. They enforce imports, generate the route tree, typecheck web tests and build contracts and applications. Vite checks every emitted JavaScript chunk, including lazy routes, with the [production module guard](apps/web/production-isolation.ts). The build fails if test or catalog modules reach those chunks.
+
+Run `pnpm exec vitest run apps/web/src apps/web/test scripts/web-boundaries.test.mjs` for frontend and boundary cases without Docker. Run `pnpm exec vitest run apps/api/test/e2e/browser.test.mjs` with the browser and database prerequisites for the full journeys. Use the Storybook commands above for the separate catalog.
 
 ## Verification
 
