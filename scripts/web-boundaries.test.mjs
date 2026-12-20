@@ -1,11 +1,17 @@
 import { ESLint } from 'eslint'
-import { expect, test } from 'vitest'
+import { beforeAll, expect, test } from 'vitest'
 
 // Exercise the workspace config so a missing file glob or plugin fails the suite.
 const eslint = new ESLint()
 const route = 'src/routes/activate.lazy.tsx'
 const page = 'src/features/activation/ui/activation-page.tsx'
 const field = 'src/shared/ui/field.tsx'
+
+// Load the workspace config and TypeScript plugin outside the first import case.
+beforeAll(async () => {
+  const config = await eslint.calculateConfigForFile('apps/web/' + page)
+  expect(config?.rules?.['web/boundaries']?.[0]).toBe(2)
+}, 30_000)
 
 async function lint(file, source) {
   const [result] = await eslint.lintText(source, { filePath: 'apps/web/' + file })

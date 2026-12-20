@@ -1,12 +1,12 @@
 # Project status | Change 04 Apply, owner-run checks
 
-**Tasks 1.1–5.6, 6A.1–6A.7, 6.1–6.4 and 7.1 complete (35/37).** The owner confirmed the [isolated CLI and HTTPS checks](docs/experiment.md#change-04-isolated-handoff). Next is 7.2 covering full technical and security verification, including the outstanding Linux PNG comparison. Keep the original browser diagnostic log private.
+**Tasks 1.1–5.6, 6A.1–6A.7, 6.1–6.4 and 7.1–7.2 complete (36/37).** The [full local review](docs/experiment.md#change-04-full-verification-handoff) passed all eight gates, including the Linux PNG comparison. Next is 7.3, the evidence matrix for 75 delta scenarios and affected regressions, followed by owner review. Keep the original browser diagnostic log private.
 
-On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). HTTPS checkpoint `2dadcbe` follows [implementation checkpoint](docs/experiment.md#change-04-implementation-checkpoint) `cb616da` and planning commit `fbbe6d5`. Strict validation awaits the owner.
+On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The verified working tree includes uncommitted changes on top of `d3e75cb`. Both local strict validations passed. Hosted CI and publication remain pending.
 
-The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Full cross-feature verification remains open. Any further commit or push requires separate authorization.
+The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Any further commit or push requires separate authorization.
 
-**2026-12-19 · Original Change 04 approval.** The [approved baseline](docs/experiment.md#2026-12-19--change-04-specification-approval) had 30 tasks. The [four deltas](openspec/changes/bootstrap-admin-account/specs/) still cover 17 requirements and 75 scenarios. Full verification remains pending. The owner authorized one local planning commit on `change/bootstrap-admin-account` from master `677ef27`. Planning commit `fbbe6d5` is complete. The owner authorized Apply. Publication remains pending.
+**2026-12-19 · Original Change 04 approval.** The [approved baseline](docs/experiment.md#2026-12-19--change-04-specification-approval) had 30 tasks. The [four deltas](openspec/changes/bootstrap-admin-account/specs/) still cover 17 requirements and 75 scenarios. The owner authorized one local planning commit on `change/bootstrap-admin-account` from master `677ef27`. Planning commit `fbbe6d5` is complete. The owner authorized Apply. Publication remains pending.
 
 [Change 03](openspec/changes/archive/2026-12-18-establish-audit-trail/proposal.md) merged into `origin/master` as `677ef27`. [ADR 0008](docs/decisions/0008-backend-module-architecture.md) and the revised plan were approved. This branch carries forward the handoff from `70cad9a`.
 

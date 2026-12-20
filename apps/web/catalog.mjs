@@ -133,7 +133,7 @@ async function review(browser, origin, id, width, blocked) {
       // eslint-disable-next-line security/detect-non-literal-fs-filename -- same fixed filename, separate output directory
       writeFileSync('test-results/grid/' + name, actual)
       if (!capture) assert.fail('GRID visual mismatch: test-results/grid/' + name)
-    }
+    } else compared.add(name)
   }
   if (id === 'grid--foundations') await foundations(page, blocked)
   else await interact(page, id)
@@ -142,6 +142,7 @@ async function review(browser, origin, id, width, blocked) {
 }
 
 if (process.argv.includes('--capture')) assert.equal(process.platform, 'linux')
+const compared = new Set()
 const server = await preview({ configFile: false, build: { outDir: 'apps/web/storybook-static' },
   preview: { host: '127.0.0.1', port: 0 } })
 try {
@@ -158,6 +159,10 @@ try {
         }
         console.log('GRID passed', { width, blocked, examples: ids.length })
       }
+    }
+    if (process.platform === 'linux' && !process.argv.includes('--capture')) {
+      assert.equal(compared.size, 20)
+      console.log('GRID approved PNG matches:', compared.size)
     }
   } finally { await browser.close() }
 } finally { await server.close() }

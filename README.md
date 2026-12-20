@@ -138,9 +138,19 @@ The [evidence fixture](apps/api/test/fixtures/activation-evidence.mjs) checks th
 
 ## Verification
 
-Install Chromium with `pnpm exec playwright install chromium --only-shell`. Run `pnpm verify` for fresh lint, type checking, builds, Vitest, contract comparison, isolated PostgreSQL and Chromium tests. Stop development servers first to free ports 3000 and 5173. Tests use Docker and the pnpm store populated during installation. Run `pnpm lint`, `pnpm typecheck`, `pnpm build` and then `pnpm test` for individual checks. Tests use compiled API and contracts.
+Install Chromium with `pnpm exec playwright install chromium --only-shell`. Run `pnpm verify` for fresh lint, type checking, builds, Vitest, contract comparison, isolated PostgreSQL and Chromium tests. Stop development servers first to free ports 3000 and 5183. Tests use Docker and the pnpm store populated during installation. Run `pnpm lint`, `pnpm typecheck`, `pnpm build` and then `pnpm test` for individual checks. Tests use compiled API and contracts.
 
 GitHub Actions runs frozen installation, verification, strict OpenSpec validation, Gitleaks and `pnpm audit --audit-level high` on pull requests and master pushes. Secret findings, high or critical vulnerabilities and scanner errors fail CI. Review lower severities separately.
+
+### Full local review on Windows
+
+Use the [Windows tool setup](#windows-x64-setup), trusted local certificate, Chromium and Docker Desktop with Linux containers. From the repository root run `pnpm.cmd run verify:full`. Allow registry access for the audit, dependencies and container images. Avoid edits and parallel verification runs until the summary appears.
+
+The [local runner](scripts/verify-full.mjs) performs a frozen installation, validates the active bootstrap change and the complete OpenSpec inventory in strict mode, runs Gitleaks v8.24.2 on Git history and a temporary copy of tracked and non-ignored untracked files, runs the high-severity dependency audit and invokes `pnpm verify`. The latter runs ESLint against both application boundaries and Vitest against their positive and negative import cases. The temporary source copy is removed after scanning. Both Gitleaks containers use redaction and disabled networking.
+
+After host verification, a disposable Playwright 1.66.0 Noble container uses Linux dependencies from the frozen lockfile to test the host-built catalog. The catalog and approved PNGs are read-only. Expect 80 catalog cases and `GRID approved PNG matches: 20`. Only mismatches write images under `test-results/grid`. On Linux the normal catalog gate already performs this comparison.
+
+Each run writes a new ignored `test-results/verification-<timestamp>.json` with the revision, source digest, times, commands and exit statuses. The runner fails on a failed or skipped gate or changed source. Keep raw test and scanner output private. Record lower-severity findings and any failed substep of `pnpm verify` separately. A local pass does not establish hosted CI status.
 
 ## Project map
 

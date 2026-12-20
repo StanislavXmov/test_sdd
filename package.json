@@ -21,7 +21,8 @@
     "infra:down": "docker compose --env-file .env.migration down",
     "db:migrate": "pnpm --filter @rooms/api migrate",
     "test": "vitest run",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "verify:full": "node scripts/verify-full.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

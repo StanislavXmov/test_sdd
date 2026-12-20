@@ -525,3 +525,20 @@ The owner reported that the local 6.4 checks passed after the heading fix. The B
 Resumed 7.1 from `f697b02`. Extended the [browser suite](../apps/api/test/e2e/browser.test.mjs) with a redirected CLI process check and a synthetic command-handler journey through trusted HTTPS to activation and replay. The positive case supplies answers in memory without recording an interactive OS terminal. The [fixture](../apps/api/test/fixtures/activation-evidence.mjs) checks normalized account identity, token digest and lifetime, exact Argon2id verification, atomic timestamps, event grouping and the independent replay denial. The suite also checks headers, storage, console and URL markers and changes in local report metadata. See [scope and commands](../README.md#isolated-administrator-handoff).
 
 The owner reported a lint warning on the optional password check and a failed Origin assertion in the synthetic browser journey. Changed the fixture to use a type check and read the complete Playwright request headers with `request.allHeaders()`. The exact origin comparison and server protections remain unchanged. The owner confirmed the checks passed after the fixes. Marked 7.1 complete (35/37). Next is 7.2. No agent-run verification, commit or publication.
+
+## Change 04 full verification handoff
+
+Prepared 7.2 on top of `d3e75cb`. The [local runner](../scripts/verify-full.mjs) adds strict validation, two redacted Gitleaks scans, the dependency audit and a Linux catalog comparison to the existing workspace checks. The [catalog](../apps/web/catalog.mjs) counts exact reference matches. The [owner command](../README.md#full-local-review-on-windows) is `pnpm.cmd run verify:full`. The runner and documentation are working-tree edits. The run summary records HEAD and a digest of the actual source tree.
+
+The owner's first `pnpm.cmd run verify:full` on Windows at `d3e75cb` with working-tree edits (summary `verification-1797757647416.json`) passed frozen installation, both strict OpenSpec validations, both Gitleaks scans and the high-severity dependency audit. The workspace gate exited 1 at Vitest. Linux PNG comparison was skipped. The cache flagged only scripts/api-boundaries.test.mjs (5294 ms for the file). The owner reported a passing isolated rerun (560 ms). File durations do not prove an individual timeout.
+
+Moved ESLint configuration loading into beforeAll in both boundary suites and asserted that each rule is enabled at error severity. The 30-second allowance applies only to setup. Individual import cases retain their standard timeout.
+
+The owner reran `pnpm.cmd run verify:full` on Windows with Node 22.24.0 on 2026-12-20 from 09:12:54 to 09:15:33 UTC. Local summary `test-results/verification-1797757974905.json` records HEAD `d3e75cbda2deaf2296c8dc003b7806a0b2c10604` plus working-tree edits, source digest `f14a2e7cccfad5aa71f2a544440533ba61b575d36debc9d0a51930882935d7c5`, unchanged during the run. All eight gates exited 0 with no skips.
+
+- `pnpm install --frozen-lockfile`, `openspec validate bootstrap-admin-account --strict` and `openspec validate --all --strict` passed.
+- Gitleaks v8.24.2 passed `git /repo --redact` and `dir /source --redact`. The `pnpm audit --audit-level high` gate passed. The summary does not report lower-severity counts.
+- `pnpm verify` passed lint, type checking, builds, Storybook, Vitest including both boundary suites and the browser bundle marker check.
+- Linux `pnpm storybook:test` passed on Playwright 1.66.0 Noble with the host-built catalog, including all 20 exact PNG comparisons.
+
+Marked 7.2 complete (36/37). The next task is the 7.3 evidence matrix and review. No hosted CI result, commit or publication is claimed.
