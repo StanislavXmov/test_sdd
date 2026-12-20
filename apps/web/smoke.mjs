@@ -6,7 +6,11 @@ import assert from 'node:assert/strict'
 export async function smoke(checkActivation, { blockFonts = false } = {}) {
   const expected = new URL(process.env.APP_ORIGIN)
   assert.equal(expected.protocol, 'https:')
-  const web = await createServer({ root: resolve('apps/web'), server: { port: Number(expected.port) } })
+  const web = await createServer({
+    root: resolve('apps/web'),
+    // File changes during parallel tests must not reload the document mid-navigation.
+    server: { port: Number(expected.port), hmr: false, ws: false },
+  })
   try {
     await web.listen()
     const origin = web.resolvedUrls.local[0]
@@ -17,12 +21,16 @@ export async function smoke(checkActivation, { blockFonts = false } = {}) {
       const page = await browser.newPage()
       page.setDefaultTimeout(8000)
       if (blockFonts) await page.route(/\.woff2?(?:\?|$)/, route => route.abort())
-      const ready = page.waitForResponse(origin + 'api/health/ready')
-      const document = await page.goto(origin)
+      // Cold Vite transforms precede the first probe. Observe both promises from
+      // the start so a navigation failure cannot leave an unhandled timeout.
+      const startup = { timeout: 30000 }
+      const [probe, document] = await Promise.all([
+        page.waitForResponse(origin + 'api/health/ready', startup),
+        page.goto(origin, startup),
+      ])
       assert.equal(document.status(), 200)
       assert.equal(document.headers()['cache-control'], 'no-store')
       assert.equal(document.headers()['referrer-policy'], 'no-referrer')
-      const probe = await ready
       assert.equal(probe.status(), 200)
       assert.equal(probe.headers()['cache-control'], 'no-store')
       assert.equal(await page.evaluate(() => window.isSecureContext), true)

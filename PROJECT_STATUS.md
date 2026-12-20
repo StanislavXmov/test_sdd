@@ -1,8 +1,8 @@
-# Project status | Change 04 Apply complete, publication pending
+# Project status | Change 04 Apply complete, browser fix CI pending
 
-**Change 04 Apply · 37/37 complete.** The [latest owner run](docs/experiment.md#change-04-local-verification-after-fixes) passed all eight local gates. The [7.3 matrix](docs/verification/bootstrap-admin-account.md#owner-review) has direct evidence for 73 of 75 delta scenarios and all 42 regressions. The owner [accepted the final review](docs/experiment.md#change-04-final-review-approval), including B11, A03 and R4. The owner authorized one local implementation commit. Next obtain separate authorization for push and draft PR. Keep the original browser diagnostic log private.
+**Change 04 Apply · 37/37 complete.** The [latest owner run](docs/experiment.md#change-04-browser-fix-local-verification) passed all eight local gates. The [7.3 matrix](docs/verification/bootstrap-admin-account.md#owner-review) has direct evidence for 73 of 75 delta scenarios and all 42 regressions. The owner [accepted the final review](docs/experiment.md#change-04-final-review-approval), including B11, A03 and R4. The owner authorized push and [draft PR #4](https://github.com/StanislavXmov/test_sdd/pull/4). [Hosted verification](docs/experiment.md#change-04-draft-pr-verification) failed on `cd08907`. The [browser test changes](docs/experiment.md#change-04-browser-ci-follow-up) passed locally. The owner authorized the browser fix commit and push. Verify CI on the new revision before archive. Keep the original browser diagnostic log private.
 
-On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The successful run covered working-tree changes on `850de11` before the handoff documentation update. Hosted CI and publication remain pending.
+On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). The successful run covered working-tree changes on `cd08907` before the handoff documentation update. Archive and merge remain pending.
 
 The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Any further commit or push requires separate authorization.
 

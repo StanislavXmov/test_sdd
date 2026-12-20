@@ -41,8 +41,8 @@ async function provision(runtime, pool) {
 }
 
 async function openActivation(page, link) {
-  // Only collect counts and status codes. Playwright errors can include the link.
-  const trace = { documents: 0, pageErrors: 0, moduleErrors: 0, csrf: [], validation: [] }
+  // Keep only fixed labels, counts and status codes. Errors can include the link.
+  const trace = { phase: 'navigation', documents: 0, pageErrors: 0, moduleErrors: 0, csrf: [], validation: [] }
   function onError() { trace.pageErrors++ }
   function onResponse(response) {
     const type = response.request().resourceType()
@@ -55,12 +55,21 @@ async function openActivation(page, link) {
   page.on('pageerror', onError)
   page.on('response', onResponse)
   try {
-    await page.goto(link)
+    const document = await page.goto(link)
+    trace.status = document?.status()
+    trace.phase = 'password field'
     const input = page.getByLabel('Новый пароль')
     await input.waitFor()
     return input
-  } catch {
-    throw new Error('Activation form did not open: ' + JSON.stringify(trace))
+  } catch (error) {
+    // Never pass a Playwright message, URL or call log through to CI.
+    const reason = error.name === 'TimeoutError' ? 'timeout'
+      : error.message.includes('net::ERR_ABORTED') ? 'aborted'
+      : error.message.includes('interrupted by another navigation') ? 'interrupted'
+      : error.message.includes('net::ERR_CERT_') ? 'certificate'
+      : error.message.includes('net::ERR_') ? 'network'
+      : page.isClosed() ? 'closed' : 'unknown'
+    throw new Error('Activation form did not open: ' + JSON.stringify({ ...trace, reason }))
   } finally {
     page.off('pageerror', onError)
     page.off('response', onResponse)

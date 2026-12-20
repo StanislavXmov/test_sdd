@@ -572,3 +572,23 @@ After the run the [matrix](verification/bootstrap-admin-account.md) was reassess
 The Product Owner explicitly accepted the [final review](verification/bootstrap-admin-account.md#owner-review) and approved closing task 7.3. All 37 Apply tasks are complete. B11 and A03 retain partial evidence for states the current schema excludes. The owner accepted those limits and the R4 operational limitations for the MVP. The approved requirements remain unchanged.
 
 The owner subsequently authorized one local implementation commit on `change/bootstrap-admin-account` for the reviewed fixes, tests and evidence. Push and draft PR require separate authorization. Hosted CI and archive remain pending.
+
+## Change 04 draft PR verification
+
+The owner authorized push and draft PR creation. Published `change/bootstrap-admin-account` at `cd08907cad3374a3dc7b1d6d625f3d5df0cf7847` as [draft PR #4](https://github.com/StanislavXmov/test_sdd/pull/4) targeting master. [GitHub Actions](https://github.com/StanislavXmov/test_sdd/actions/runs/50635769939/job/156244540474) failed at the test step of `pnpm verify` on 2026-12-20.
+
+Two [browser cases](../apps/api/test/e2e/browser.test.mjs) failed before the target assertions. The CLI-to-HTTPS journey exceeded the eight-second [readiness response wait](https://github.com/StanislavXmov/test_sdd/blob/cd08907/apps/web/smoke.mjs#L20). The throttled double-submit journey recorded zero document responses and no CSRF or validation responses when opening the form. The cause remains unknown. Preserve private diagnostics and investigate before archive. The local verification record remains separate. No further commit, push, archive or merge was authorized.
+
+## Change 04 browser CI follow-up
+
+The owner requested diagnosis and remediation of the PR #4 failures. The CLI journey timed out while waiting for the first browser readiness response, including Vite module loading. The throttling case failed in 3.272 seconds, before the eight-second limit and before installing its synthetic 429 handler. The original sanitized trace cannot identify the navigation error. Cold startup and development reloads are plausible contributors, not confirmed causes.
+
+The [test server](../apps/web/smoke.mjs) disables HMR and its WebSocket only for browser tests. Initial navigation and readiness now share a 30-second startup budget and both promises have rejection handlers from the start. The normal eight-second action timeout, API readiness deadline, TLS verification and request assertions remain unchanged. The [activation helper](../apps/api/test/e2e/browser.test.mjs#L43) reports only the phase, fixed error category, counters and HTTP statuses. No retries or skips were introduced.
+
+Await owner-run browser and full verification. A separate commit and push require owner authorization. Confirm hosted verification on the new revision before archive.
+
+## Change 04 browser fix local verification
+
+The owner reported success. Local summary `test-results/verification-1797777966997.json` confirms all eight gates passed with zero gate skips on Windows with Node 22.24.0 on 2026-12-20 from 14:46:06 to 14:48:56 UTC. The run covered the browser harness edits on HEAD `cd08907cad3374a3dc7b1d6d625f3d5df0cf7847`. Source digest `e5b06669e192fff72fa4108efe25b4860f9369bf0c07ca45d4d298b1ad7a9a37` remained stable. The Linux gate compared 20 catalog PNGs. The browser journeys ran in the host workspace gate. No standalone browser run or individual test counts are inferred.
+
+The local pass does not establish the cause of the earlier CI failures. The owner authorized one commit and push of the browser CI fixes to PR #4. Verify the updated revision in GitHub Actions before requesting archive approval.
