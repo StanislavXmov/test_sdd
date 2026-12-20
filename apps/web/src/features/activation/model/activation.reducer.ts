@@ -15,11 +15,18 @@ export type ActivationEvent =
   | { type: 'clear' | 'check' | 'valid' | 'activated' }
   | { type: 'failure'; code: Outage | Refusal | 'CSRF_INVALID' }
   | { type: 'throttled'; seconds: number }
+  | { type: 'waitElapsed'; seconds: number }
 
 export const initialState: ActivationState = { status: 'checking', uncertain: false }
 
 export function activationReducer(state: ActivationState, event: ActivationEvent): ActivationState {
   if (event.type === 'clear') return { status: 'missing' }
+  if (event.type === 'waitElapsed') {
+    return state.status === 'throttled'
+      ? { ...state, seconds: Math.max(0, state.seconds - event.seconds) }
+      : state
+  }
+  if (state.status === 'throttled' && state.seconds > 0) return state
   if (state.status === 'retry' || state.status === 'throttled') {
     return event.type === 'check' ? { status: 'checking', uncertain: state.uncertain } : state
   }

@@ -498,4 +498,14 @@ The first owner-run typecheck reported four TS2345 errors because TypeScript inf
 
 Resumed 6.2 from `2dadcbe`. The GRID field announces description changes. The submit button now depends on pending state alone so that password managers can fill the DOM without a change event. TanStack Form validates the actual input before any activation request. The [component tests](../apps/web/src/features/activation/ui/activation-page.test.tsx) simulate paste and silent autofill, check local Unicode strength feedback, all three policy messages and renewed proof on both POSTs. These simulations do not exercise a specific password manager or system clipboard.
 
-Added [route tests](../apps/web/test/integration/routes.test.tsx) for manual recovery during initial CSRF acquisition and validation. The new [HTTPS journey](../apps/api/test/e2e/browser.test.mjs) changes one outgoing proof to trigger a real API refusal, then checks the request sequence, empty form and explicit resubmission. Existing fragment cleanup and Strict Mode checks remain in place. Owner-run verification is pending. No agent-run checks, commit or publication.
+Added [route tests](../apps/web/test/integration/routes.test.tsx) for manual recovery during initial CSRF acquisition and validation. The new [HTTPS journey](../apps/api/test/e2e/browser.test.mjs) changes one outgoing proof to trigger a real API refusal, then checks the request sequence, empty form and explicit resubmission. Existing fragment cleanup and Strict Mode checks remain in place.
+
+The owner reported that the requested 6.2 checks passed, including lint, typecheck, build, frontend and browser suites, Storybook build and catalog tests. Marked 6.2 complete (32/37). HEAD at handoff was `c1cbec6`. No separate Linux visual baseline result was reported. Next is 6.3.
+
+## Change 04 recovery handoff
+
+Task 6.3 previously displayed Retry-After while allowing an immediate retry. The [activation hook](../apps/web/src/features/activation/model/use-activation.ts) now releases the retry button after the server wait without starting a request. The reducer guards the wait and retains uncertainty during further checks. Russian feedback covers an unconfirmed outcome even when the server returned a 5xx response.
+
+Expanded [route coverage](../apps/web/test/integration/routes.test.tsx) for 400, 403, 429, 500 and 503. The [browser suite](../apps/api/test/e2e/browser.test.mjs) adds a synthetic 429 on double submission and interrupts a manual check between the existing pre-commit and post-commit failures. It checks empty entry, request counts, reload and browser storage including the anonymous session cookie. The synthetic throttle exercises client behavior only.
+
+The owner reported that lint, typecheck, build, activation and frontend integration tests and the browser suite passed. Marked 6.3 complete (33/37). Next is 6.4. No agent-run verification, commit or publication.

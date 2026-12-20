@@ -19,7 +19,7 @@ export const messages: Record<ActivationCode, string> = {
   INTERNAL_ERROR: "Не удалось выполнить запрос.",
 };
 
-const uncertain = 'Ответ не получен. Учётная запись могла быть активирована.'
+const uncertain = 'Не удалось подтвердить результат. Учётная запись могла быть активирована.'
 
 export function feedback(state: ActivationState) {
   switch (state.status) {
@@ -31,9 +31,14 @@ export function feedback(state: ActivationState) {
         ? 'Ссылка больше не действует. Активация могла завершиться. Проверьте доступ у администратора.'
         : Reflect.get(messages, state.code)
     case 'retry':
-      return state.uncertain && state.code !== 'CSRF_INVALID' ? uncertain : Reflect.get(messages, state.code)
-    case 'throttled':
-      return `${messages.RATE_LIMIT_EXCEEDED} Повторите через ${state.seconds} сек.`
+      if (!state.uncertain) return Reflect.get(messages, state.code)
+      return state.code === 'CSRF_INVALID' ? uncertain + ' Обновите защиту для проверки ссылки.' : uncertain
+    case 'throttled': {
+      const guidance = state.seconds > 0
+        ? `${messages.RATE_LIMIT_EXCEEDED} Повторите через ${state.seconds} сек.`
+        : 'Теперь можно повторить проверку ссылки.'
+      return state.uncertain ? uncertain + ' ' + guidance : guidance
+    }
     case 'form': return ''
   }
 }

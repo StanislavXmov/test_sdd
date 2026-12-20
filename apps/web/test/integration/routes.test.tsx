@@ -106,14 +106,59 @@ test('confirmation stays outside Query and route re-entry cannot reuse the link'
 test('a throttled validation shows the server wait and retries only on request', async () => {
   const app = open('/activate', [
     bootstrap(),
-    Response.json({ code: 'RATE_LIMIT_EXCEEDED' }, { status: 429, headers: { 'Retry-After': '12' } }),
+    Response.json({ code: 'RATE_LIMIT_EXCEEDED' }, { status: 429, headers: { 'Retry-After': '1' } }),
     valid(),
   ], 'synthetic-link')
-  await screen.findByText(/Повторите через 12 сек/)
+  await screen.findByText(/Повторите через 1 сек/)
+  const retry = screen.getByRole<HTMLButtonElement>('button', { name: 'Повторить попытку' })
+  expect(retry.disabled).toBe(true)
+  fireEvent.click(retry)
+  await screen.findByText('Теперь можно повторить проверку ссылки.', {}, { timeout: 3000 })
+  expect(retry.disabled).toBe(false)
   expect(app.paths).toEqual([csrf, validate])
-  fireEvent.click(screen.getByRole('button', { name: 'Повторить попытку' }))
+  fireEvent.click(retry)
   await screen.findByLabelText(label)
   expect(app.paths).toEqual([csrf, validate, validate])
+})
+
+test.each<[number, string, string]>([
+  [400, 'INVALID_REQUEST', 'Не удалось обработать запрос. Откройте исходную ссылку ещё раз.'],
+  [400, 'INVALID_ACTIVATION_TOKEN', 'Ссылка недействительна или срок её действия истёк. Запросите новую ссылку у администратора.'],
+  [403, 'ORIGIN_REJECTED', 'Адрес приложения не подтверждён. Обратитесь к администратору.'],
+])('terminal %i %s offers neither retry nor proof renewal', async (status, code, message) => {
+  const app = open('/activate', [bootstrap(), valid(), Response.json({ code }, { status })], 'synthetic-link')
+  await submit()
+  await screen.findByText(message)
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(screen.queryByLabelText(label)).toBeNull()
+  expect(app.paths).toEqual([csrf, validate, activate])
+})
+
+test.each<[number, string, string]>([
+  [500, 'INTERNAL_ERROR', 'Не удалось выполнить запрос.'],
+  [503, 'SERVICE_UNAVAILABLE', 'Сервис временно недоступен.'],
+])('%i during validation is retryable, but after submission leaves the outcome unknown', async (status, code, message) => {
+  const error = () => Response.json({ code }, { status })
+  const app = open('/activate', [
+    bootstrap(), error(), valid(), error(), bootstrap(), error(), valid(),
+  ], 'synthetic-link')
+  await screen.findByText(message)
+  expect(app.paths).toEqual([csrf, validate])
+  fireEvent.click(screen.getByRole('button', { name: 'Повторить попытку' }))
+  await submit()
+  const name = 'Проверить состояние ссылки'
+  const retry = await screen.findByRole('button', { name })
+  expect(screen.getByText(/могла быть активирована/)).toBeTruthy()
+  expect(screen.queryByLabelText(label)).toBeNull()
+  expect(app.paths).toEqual([csrf, validate, validate, activate])
+  fireEvent.click(retry)
+  const again = await screen.findByRole('button', { name })
+  expect(screen.getByText(/могла быть активирована/)).toBeTruthy()
+  expect(app.paths).toEqual([csrf, validate, validate, activate, csrf, validate])
+  fireEvent.click(again)
+  const input = await screen.findByLabelText<HTMLInputElement>(label)
+  expect(input.value.length).toBe(0)
+  expect(app.paths).toEqual([csrf, validate, validate, activate, csrf, validate, validate])
 })
 
 test('ambiguous redemption and invalid manual check never assert success or replay a password', async () => {

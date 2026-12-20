@@ -14,7 +14,9 @@ export function ActivationPage({ takeToken }: { takeToken: () => string }) {
         {state.status === 'success' ? 'Учётная запись активирована' : 'Активация учётной записи'}
       </h1>
       {message && <p role="status">{message}</p>}
-      {action && <Button onClick={retry}>{action}</Button>}
+      {action && <Button onClick={retry} disabled={state.status === 'throttled' && state.seconds > 0}>
+        {action}
+      </Button>}
       {state.status === 'form' && <PasswordForm submit={submit} />}
     </section>
   )

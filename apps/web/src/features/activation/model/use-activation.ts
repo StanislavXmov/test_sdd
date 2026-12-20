@@ -10,6 +10,15 @@ export function useActivation(takeToken: () => string) {
   const credentials = useRef({ token: '', proof: '' })
   const pending = useRef<AbortController | null>(null)
 
+  const wait = state.status === 'throttled' ? state.seconds : 0
+  useEffect(() => {
+    if (!wait) return
+    // Keep even unusually large Retry-After values within the browser timer range.
+    const seconds = Math.min(wait, 2_147_483)
+    const timer = window.setTimeout(() => dispatch({ type: 'waitElapsed', seconds }), seconds * 1000)
+    return () => window.clearTimeout(timer)
+  }, [wait])
+
   function forget() {
     credentials.current.token = ''
     credentials.current.proof = ''
@@ -103,7 +112,11 @@ export function useActivation(takeToken: () => string) {
 
   return {
     state,
-    retry: () => { void run({ type: 'check' }) },
+    retry: () => {
+      if (state.status === 'retry' || (state.status === 'throttled' && !wait)) {
+        void run({ type: 'check' })
+      }
+    },
     submit: (password: string) => run({ type: 'submit', password }),
   }
 }

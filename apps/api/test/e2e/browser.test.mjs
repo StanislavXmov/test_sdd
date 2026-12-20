@@ -55,6 +55,18 @@ async function openActivation(page, link) {
   }
 }
 
+async function checkActivationStorage(page) {
+  // Only return flags and metadata. The anonymous CSRF session cookie is expected.
+  expect(await page.evaluate(async () =>
+    !localStorage.length && !sessionStorage.length && !document.cookie &&
+    !(await indexedDB.databases()).length && !(await caches.keys()).length &&
+    !location.hash && !location.search
+  )).toBe(true)
+  const cookies = await page.context().cookies()
+  expect(cookies.map(cookie => cookie.name)).toEqual(['__Host-rooms-csrf'])
+  expect(cookies.every(cookie => cookie.httpOnly && cookie.secure && cookie.expires === -1)).toBe(true)
+}
+
 async function exerciseActivation(page,link) {
   await page.addInitScript(() => {
     // Record only ordering, never the fragment or the history payload.
@@ -105,9 +117,26 @@ async function exerciseActivation(page,link) {
   await input.press('Tab')
   expect(await submit.evaluate(el=>document.activeElement===el)).toBe(true)
   await submit.press('Enter')
+  await retry.waitFor()
+  expect(await input.count()).toBe(0)
+  await checkActivationStorage(page)
+  // The first manual check also loses its response. Only the user may try again.
+  const validation = '/api/accounts/activation/validate'
+  await page.route('**' + validation, route => route.abort(), { times: 1 })
+  await Promise.all([
+    page.waitForEvent('requestfailed', req => new URL(req.url()).pathname === validation),
+    retry.click(),
+  ])
+  await retry.waitFor()
+  await page.getByText(/могла быть активирована/).waitFor()
+  expect(attempts()).toBe(1)
+  expect(paths.filter(path => path === validation)).toHaveLength(2)
   await retry.click()
   await input.waitFor()
   expect((await input.inputValue()).length).toBe(0)
+  await submit.click()
+  await page.getByText('Введите пароль.').waitFor()
+  expect(paths.filter(path => path === validation)).toHaveLength(3)
   expect(attempts()).toBe(1)
   expect(await page.evaluate(() => Boolean(window.lostCommittedResponse))).toBe(false)
   await input.fill(password)
@@ -116,11 +145,16 @@ async function exerciseActivation(page,link) {
   expect(await page.evaluate(() => window.lostCommittedResponse)).toBe(true)
   await retry.click()
   await page.getByText(/Активация могла завершиться/).waitFor()
+  expect(await page.getByRole('heading', { name: 'Учётная запись активирована' }).count()).toBe(0)
+  expect(await retry.count()).toBe(0)
   expect(attempts()).toBe(2)
   expect(leaked).toBe(false)
-  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0)
+  await checkActivationStorage(page)
+  const requestCount = paths.length
   await page.reload()
   await page.getByText('Откройте исходную ссылку активации.').waitFor()
+  expect(paths).toHaveLength(requestCount)
+  expect(await input.count()).toBe(0)
 }
 
 async function browserJourney(check) {
@@ -194,6 +228,40 @@ test('CSRF renewal checks the link once and waits for a new password', () =>
     expect(traffic).toEqual([...initial, submission, ...initial, submission])
   }), 120000)
 
+test('a throttled double submit waits for a manual check and fresh entry', () =>
+  browserJourney(async (page, link) => {
+    const input = await openActivation(page, link)
+    const paths = []
+    const activate = '/api/accounts/activate'
+    const validate = '/api/accounts/activation/validate'
+    page.on('request', request => {
+      const path = new URL(request.url()).pathname
+      if (path.startsWith('/api/')) paths.push(path)
+    })
+    await page.route('**' + activate, route => route.fulfill({
+      status: 429, headers: { 'Retry-After': '1' }, json: { code: 'RATE_LIMIT_EXCEEDED' },
+    }), { times: 1 })
+    await input.fill(randomUUID())
+    await input.evaluate(element => {
+      element.form.requestSubmit()
+      element.form.requestSubmit()
+    })
+    const retry = page.getByRole('button', { name: 'Повторить попытку' })
+    await page.getByText(/Повторите через 1 сек/).waitFor()
+    expect(await retry.isDisabled()).toBe(true)
+    expect(await input.count()).toBe(0)
+    await page.getByText('Теперь можно повторить проверку ссылки.').waitFor()
+    expect(paths).toEqual([activate])
+    await retry.click()
+    await input.waitFor()
+    expect((await input.inputValue()).length).toBe(0)
+    expect(paths).toEqual([activate, validate])
+    await input.fill(randomUUID())
+    await input.press('Enter')
+    await page.getByRole('heading', { name: 'Учётная запись активирована' }).waitFor()
+    expect(paths).toEqual([activate, validate, activate])
+  }), 120000)
+
 test('confirmed activation clears the form and does not restore success on reload', () =>
   browserJourney(async (page,link)=>{
     await page.route('**/*.woff2',route=>route.abort())
@@ -212,6 +280,7 @@ test('confirmed activation clears the form and does not restore success on reloa
     expect(activation.status()).toBe(204)
     await page.getByRole('heading',{name:'Учётная запись активирована'}).waitFor()
     expect(await input.count()).toBe(0)
+    await checkActivationStorage(page)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     await page.reload()
     await page.getByText('Откройте исходную ссылку активации.').waitFor()
