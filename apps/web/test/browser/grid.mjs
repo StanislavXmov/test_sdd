@@ -91,3 +91,13 @@ export async function checkApplicationGrid(page, blocked, passwordField) {
     if (passwordField) assert.ok(loaded.includes('IBM Plex Mono'), 'Missing GRID field font')
   }
 }
+
+export async function checkTypography(page) {
+  for (const [selector, family, weight] of [['.display', 'Space Grotesk', '700'], ['.label', 'Inter', '500']]) {
+    const style = await page.locator(selector).first().evaluate(node => {
+      const { color, fontFamily, fontWeight } = getComputedStyle(node)
+      return [color, fontFamily.split(',')[0].replaceAll('"', ''), fontWeight]
+    })
+    assert.deepEqual(style, ['rgb(16, 16, 16)', family, weight])
+  }
+}

@@ -2,8 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
-import { checkGlyphs, checkLayout, gridWidths } from './test/browser/grid.mjs'
-import { checkTypography } from './smoke.mjs'
+import { checkGlyphs, checkLayout, checkTypography, gridWidths } from './test/browser/grid.mjs'
 
 const ids = [
   'grid--foundations',

@@ -77,7 +77,7 @@ function linuxGrid(verified) {
   const inputs = [
     'package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml', 'apps/api/package.json',
     'packages/contracts/package.json', 'apps/web/package.json', 'apps/web/catalog.mjs',
-    'apps/web/smoke.mjs', 'apps/web/test/browser/grid.mjs', 'apps/web/baselines', 'apps/web/storybook-static',
+    'apps/web/test/browser/grid.mjs', 'apps/web/baselines', 'apps/web/storybook-static',
   ]
   mkdirSync('test-results/grid', { recursive: true })
   gate('Linux pnpm storybook:test (20 approved PNGs)', 'docker', [

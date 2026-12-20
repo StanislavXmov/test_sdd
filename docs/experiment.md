@@ -592,3 +592,25 @@ Await owner-run browser and full verification. A separate commit and push requir
 The owner reported success. Local summary `test-results/verification-1797777966997.json` confirms all eight gates passed with zero gate skips on Windows with Node 22.24.0 on 2026-12-20 from 14:46:06 to 14:48:56 UTC. The run covered the browser harness edits on HEAD `cd08907cad3374a3dc7b1d6d625f3d5df0cf7847`. Source digest `e5b06669e192fff72fa4108efe25b4860f9369bf0c07ca45d4d298b1ad7a9a37` remained stable. The Linux gate compared 20 catalog PNGs. The browser journeys ran in the host workspace gate. No standalone browser run or individual test counts are inferred.
 
 The local pass does not establish the cause of the earlier CI failures. The owner authorized one commit and push of the browser CI fixes to PR #4. Verify the updated revision in GitHub Actions before requesting archive approval.
+
+## Change 04 browser fix hosted result
+
+Pushed `865df78210f2a00a4f7ed8b6e1c8a4c556d62253` to draft PR #4. [Workspace verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50640094667/job/156258110213) failed after 3m56s. Three of seven browser cases timed out at the shared 30-second readiness response wait before activation (CLI handoff, CSRF renewal and GRID with fonts enabled). The double-submit failure did not recur in this run. Determine whether the root page issues the request and whether the proxy receives a response, using sanitized diagnostics. Archive remains pending.
+
+## Change 04 Vite startup isolation
+
+The owner requested a fix after investigating the alternating readiness failures. Optimizer invalidation remains a hypothesis. Neither previous CI log establishes a script 504. The [browser harness](../apps/web/smoke.mjs) now creates a separate temporary cache for each Vite server, disables dependency discovery, adds five imports to the four configured dependencies and transforms both the entry and the dynamically imported provider module before Chromium starts. The test plugin disables the file watcher after configuration merge and leaves WebSocket support enabled. Development settings and the existing developer cache are unchanged.
+
+[Readiness diagnostics](../apps/web/test/browser/readiness.mjs) start before navigation. The browser has 30 seconds to initiate readiness during startup. The test follows the first request to its response or cancellation under the application Fetch deadline. Failure reports retain fixed phase labels, heading visibility, counts, document and script error statuses, an outdated dependency count and proxy activity. [Synthetic tests](../apps/web/test/browser/readiness.test.mjs) distinguish a stale optimized dependency from other 504s and a cancelled request after forwarding. They also check listener cleanup and exclusion of private markers.
+
+No agent-run checks. Await owner-run full verification and fresh hosted results after separate commit and push authorization. Compare isolated and serial runs if the parallel run still fails. No archive or merge approval.
+
+## Change 04 Linux catalog import
+
+Owner summary `verification-1797781253949.json` on `865df78` plus Vite isolation edits records seven passing gates including `pnpm verify`. The Linux catalog failed before PNG comparison. Importing checkTypography from smoke.mjs pulled in readiness.mjs, which was absent from the container mounts.
+
+Moved the unchanged typography assertion to [grid.mjs](../apps/web/test/browser/grid.mjs), already mounted for the catalog. Both callers use the shared helper and the [runner](../scripts/verify-full.mjs) no longer mounts the application smoke harness. Await owner-run full verification. No agent-run checks or publication.
+
+## Change 04 local catalog rerun
+
+The owner reported success. Local summary `verification-1797781549425.json` confirms all eight gates passed without skips on Windows with Node 22.24.0 on 2026-12-20 from 15:45:49 to 15:48:46 UTC. The working tree based on `865df78210f2a00a4f7ed8b6e1c8a4c556d62253` included the isolated Vite harness and catalog import fix. Digest `b8924139617c8f44c3366032c6e26761f8ee6f6ede938a5d1d5d973c53b25fd9` remained stable. Both `pnpm verify` and the Linux comparison of 20 approved PNGs exited 0. The owner authorized one commit and push of the tested changes to PR #4. Review the new hosted run before archive.

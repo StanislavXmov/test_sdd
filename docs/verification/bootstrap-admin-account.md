@@ -1,8 +1,8 @@
 # Change 04 · Administrator bootstrap verification
 
-**Local verification passed · Owner review accepted.** All eight gates passed with no gate skips. Direct assertions cover 73 delta scenarios and all 42 regressions. B11 and A03 retain schema limitations.
+**Owner review accepted · Local rerun passed.** The accepted baseline passed all eight gates. Direct assertions cover 73 delta scenarios and all 42 regressions. B11 and A03 retain schema limitations.
 
-**Hosted verification failed.** [PR #4 on cd08907](https://github.com/StanislavXmov/test_sdd/actions/runs/50635769939/job/156244540474) failed during initial readiness and activation navigation. The [owner rerun after browser harness changes](../experiment.md#change-04-browser-fix-local-verification) passed all eight local gates. Hosted verification of the edits is pending.
+**Hosted verification failed.** [PR #4 on cd08907](https://github.com/StanislavXmov/test_sdd/actions/runs/50635769939/job/156244540474) failed during initial readiness and activation navigation. The [owner rerun after browser harness changes](../experiment.md#change-04-browser-fix-local-verification) passed all eight local gates. [CI on 865df78](https://github.com/StanislavXmov/test_sdd/actions/runs/50640094667/job/156258110213) then timed out waiting for the initial readiness response in three browser cases. The [Vite isolation changes](../experiment.md#change-04-vite-startup-isolation) passed local workspace verification. The separate Linux gate failed during module loading. The [catalog fix](../experiment.md#change-04-linux-catalog-import) passed the [full local rerun](../experiment.md#change-04-local-catalog-rerun), including all 20 Linux PNG comparisons. Hosted verification of the working-tree changes is pending.
 
 [Review findings](#review-findings) · [Run record](#run-record) · [Delta evidence](#delta-evidence) · [Regression evidence](#regression-evidence) · [Owner review](#owner-review)
 
@@ -276,7 +276,7 @@ All 42 durable scenarios from Changes 01–03 are retained. The same E1 revision
 
 | ID | Scenario | Evidence | Assessment |
 | --- | --- | --- | --- |
-| R03 | Local stack starts | [browser loads the API through the development proxy](../../apps/api/test/e2e/browser.test.mjs#L308)<br>[smoke / checkTypography](../../apps/web/smoke.mjs) | **Direct** — A disposable migrated database and HTTPS proxy serve the Russian root and a successful probe. |
+| R03 | Local stack starts | [browser loads the API through the development proxy](../../apps/api/test/e2e/browser.test.mjs#L308)<br>[smoke](../../apps/web/smoke.mjs) / [checkTypography](../../apps/web/test/browser/grid.mjs#L95) | **Direct** — A disposable migrated database and HTTPS proxy serve the Russian root and a successful probe. |
 | R04 | Invalid settings | [reject invalid settings %s](../../apps/api/test/integration/startup.test.mjs#L17) | **Direct** — The isolated child receives valid unrelated settings and must exit 1 with redacted diagnostics. |
 
 #### Explicit database migrations
@@ -328,7 +328,7 @@ All 42 durable scenarios from Changes 01–03 are retained. The same E1 revision
 | ID | Scenario | Evidence | Assessment |
 | --- | --- | --- | --- |
 | R16 | Inspect the theme | [foundations](../../apps/web/catalog.mjs) | **Direct** — The catalog checks 12 primitives, 13 semantic bindings and 18 metrics against computed values. |
-| R17 | Existing application shell | [GRID keyboard journey clears the form and success on reload (blocked fonts %s)](../../apps/api/test/e2e/browser.test.mjs#L386)<br>[smoke / checkTypography](../../apps/web/smoke.mjs) | **Direct** — Heading, readiness, theme and text geometry are exercised in both font modes. |
+| R17 | Existing application shell | [GRID keyboard journey clears the form and success on reload (blocked fonts %s)](../../apps/api/test/e2e/browser.test.mjs#L386)<br>[smoke](../../apps/web/smoke.mjs) / [checkTypography](../../apps/web/test/browser/grid.mjs#L95) | **Direct** — Heading, readiness, theme and text geometry are exercised in both font modes. |
 
 #### Primary button interaction
 
