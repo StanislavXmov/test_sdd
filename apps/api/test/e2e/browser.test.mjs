@@ -152,6 +152,48 @@ async function browserJourney(check) {
 
 test('browser loads the API through the development proxy', () => browserJourney(exerciseActivation), 120000)
 
+test('CSRF renewal checks the link once and waits for a new password', () =>
+  browserJourney(async (page, link) => {
+    const csrf = '/api/security/csrf'
+    const validate = '/api/accounts/activation/validate'
+    const activate = '/api/accounts/activate'
+    const traffic = []
+    page.on('request', request => {
+      const { pathname, origin, search } = new URL(request.url())
+      if (!pathname.startsWith('/api/')) return
+      // Retain only known route names and flags, never headers or payloads.
+      traffic.push([
+        request.method(), [csrf, validate, activate].includes(pathname) ? pathname : 'unexpected',
+        Boolean(request.headers()['x-csrf-token']),
+        origin === browserOrigin && !search && !request.headers().referer,
+      ])
+    })
+    // Let the real API reject the first POST to activate before any mutation.
+    await page.route('**/api/accounts/activate', route => {
+      const headers = { ...route.request().headers(), 'x-csrf-token': 'invalid' }
+      return route.continue({ headers })
+    }, { times: 1 })
+
+    const input = await openActivation(page, link)
+    const initial = [['GET', csrf, false, true], ['POST', validate, true, true]]
+    const submission = ['POST', activate, true, true]
+    expect(traffic).toEqual(initial)
+    await input.fill(randomUUID())
+    await input.press('Enter')
+    const renew = page.getByRole('button', { name: 'Обновить защиту' })
+    await renew.waitFor()
+    expect(await input.count()).toBe(0)
+    expect(traffic).toEqual([...initial, submission])
+    await renew.click()
+    await input.waitFor()
+    expect((await input.inputValue()).length).toBe(0)
+    expect(traffic).toEqual([...initial, submission, ...initial])
+    await input.fill(randomUUID())
+    await input.press('Enter')
+    await page.getByRole('heading', { name: 'Учётная запись активирована' }).waitFor()
+    expect(traffic).toEqual([...initial, submission, ...initial, submission])
+  }), 120000)
+
 test('confirmed activation clears the form and does not restore success on reload', () =>
   browserJourney(async (page,link)=>{
     await page.route('**/*.woff2',route=>route.abort())

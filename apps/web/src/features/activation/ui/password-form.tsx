@@ -63,7 +63,9 @@ export function PasswordForm({ submit }: Props) {
                     ? 'Оценка надёжности: ' + field.state.value.strength
                     : 'Используйте уникальную парольную фразу.'}
                 </p>
-                <Button type="submit" pending={pending} disabled={!field.state.value.strength}>
+                {/* Password managers can populate the DOM without a change event.
+                    Validate the actual input on submit, independently of the rating. */}
+                <Button type="submit" pending={pending}>
                   Установить пароль
                 </Button>
               </>

@@ -1,8 +1,8 @@
 # Project status | Change 04 Apply, owner-run checks
 
-**Tasks 1.1–5.6, 6A.1–6A.7 and 6.1 complete (31/37).** The owner confirmed the [frontend checks](docs/experiment.md#change-04-frontend-integration-handoff) and [HTTPS checks](docs/experiment.md#change-04-https-handoff). Next is 6.2 covering the GRID activation form, accessibility and CSRF request sequence. Keep the original browser diagnostic log private.
+**Tasks 1.1–5.6, 6A.1–6A.7 and 6.1 complete (31/37).** The owner confirmed the [frontend checks](docs/experiment.md#change-04-frontend-integration-handoff) and [HTTPS checks](docs/experiment.md#change-04-https-handoff). [6.2](docs/experiment.md#change-04-activation-form-handoff) awaits owner verification of the GRID form and CSRF renewal. Next implementation task is 6.3. Keep the original browser diagnostic log private.
 
-On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). Local [implementation checkpoint](docs/experiment.md#change-04-implementation-checkpoint) `cb616da` follows planning commit `fbbe6d5`. Strict validation awaits the owner.
+On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). HTTPS checkpoint `2dadcbe` follows [implementation checkpoint](docs/experiment.md#change-04-implementation-checkpoint) `cb616da` and planning commit `fbbe6d5`. Strict validation awaits the owner.
 
 The owner runs verification commands manually after reporting lingering processes. Do not start checks, servers, builds or test containers on their behalf. Full cross-feature verification remains open. Any further commit or push requires separate authorization.
 

@@ -63,19 +63,55 @@ test('Strict Mode consumes the link once and an empty submit cannot reach the AP
   const { fetch, takeToken } = open()
   const input = await screen.findByLabelText<HTMLInputElement>(label)
   expect(takeToken).toHaveBeenCalledTimes(1)
-  expect(submit().disabled).toBe(true)
-  fireEvent.submit(input.form!)
-  await screen.findByText('Введите пароль.')
+  fireEvent.click(submit())
+  const error = await screen.findByText('Введите пароль.')
+  expect(input.getAttribute('aria-describedby')).toBe(error.id)
+  expect(input.getAttribute('aria-invalid')).toBe('true')
   expect(fetch).toHaveBeenCalledTimes(2)
 })
 
-test('short input reaches server policy and editing clears its accessible error', async () => {
+test('silent password manager fill submits the exact DOM value without a strength event', async () => {
   const { fetch } = open()
-  fetch.mockResolvedValueOnce(Response.json({ code: 'PASSWORD_TOO_SHORT' }, { status: 422 }))
-  const input = await enter('short')
-  expect(screen.getByText('Оценка надёжности: низкая')).toBeTruthy()
+  fetch.mockResolvedValueOnce(new Response(null, { status: 204 }))
+  const input = await screen.findByLabelText<HTMLInputElement>(label)
+  expect(input.type).toBe('password')
+  expect(input.autocomplete).toBe('new-password')
+  input.value = password
   fireEvent.click(submit())
-  await screen.findByText('Используйте не менее 15 символов.')
+  await screen.findByRole('heading', { name: 'Учётная запись активирована' })
+  expect(fetch.mock.calls[2][1]?.body === JSON.stringify({ token, password })).toBe(true)
+})
+
+test('paste is allowed and the live strength estimate stays local', async () => {
+  const { fetch } = open()
+  const input = await screen.findByLabelText<HTMLInputElement>(label)
+  const value = '  синтетическая фраза 🔐  '
+  // jsdom does not implement the default insertion after an uncancelled paste.
+  expect(fireEvent.paste(input, { clipboardData: { getData: () => value } })).toBe(true)
+  fireEvent.input(input, { inputType: 'insertFromPaste', target: { value } })
+  const rating = screen.getByText('Оценка надёжности: высокая')
+  expect(rating.getAttribute('aria-live')).toBe('polite')
+  expect(input.value === value).toBe(true)
+  await enter('abcdefghijklmn🔐')
+  expect(rating.textContent).toBe('Оценка надёжности: средняя')
+  await enter('abcdefghijklm🔐')
+  expect(rating.textContent).toBe('Оценка надёжности: низкая')
+  expect(fetch).toHaveBeenCalledTimes(2)
+})
+
+test.each([
+  ['PASSWORD_TOO_SHORT', 'short', 'Используйте не менее 15 символов.'],
+  ['PASSWORD_TOO_LONG', '🔐'.repeat(129), 'Используйте не более 128 символов.'],
+  ['PASSWORD_BLOCKED', 'synthetic blocked phrase', 'Этот пароль встречается в списке небезопасных паролей. Выберите другой.'],
+])('%s is announced for the field and editing clears the error', async (code, value, message) => {
+  const { fetch } = open()
+  fetch.mockResolvedValueOnce(Response.json({ code }, { status: 422 }))
+  const input = await enter(value)
+  fireEvent.click(submit())
+  const error = await screen.findByText(message)
+  expect(fetch.mock.calls[2][1]?.body === JSON.stringify({ token, password: value })).toBe(true)
+  expect(input.getAttribute('aria-describedby')).toBe(error.id)
+  expect(error.getAttribute('aria-live')).toBe('polite')
   expect(input.getAttribute('aria-invalid')).toBe('true')
   await enter(password)
   await waitFor(() => expect(input.getAttribute('aria-invalid')).toBe('false'))
@@ -125,6 +161,16 @@ test.each(['expired', 'lost'])('manual recovery after %s uses fresh proof and ne
   const validation = fetch.mock.calls[4][1]
   expect(validation?.body === JSON.stringify({ token })).toBe(true)
   expect(new Headers(validation?.headers).get('X-CSRF-Token') === 'replacement').toBe(true)
+  expect(fetch).toHaveBeenCalledTimes(5)
+  fetch.mockResolvedValueOnce(new Response(null, { status: 204 }))
+  const next = 'different synthetic phrase'
+  await enter(next)
+  fireEvent.click(submit())
+  await screen.findByRole('heading', { name: 'Учётная запись активирована' })
+  expect(fetch).toHaveBeenCalledTimes(6)
+  const submission = fetch.mock.calls[5][1]
+  expect(submission?.body === JSON.stringify({ token, password: next })).toBe(true)
+  expect(new Headers(submission?.headers).get('X-CSRF-Token') === 'replacement').toBe(true)
   expect(cacheEvent).not.toHaveBeenCalled()
 })
 

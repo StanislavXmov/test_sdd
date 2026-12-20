@@ -57,6 +57,29 @@ test('root probes once per visit and activation without a link sends no requests
 const bootstrap = () => Response.json({ csrfToken: 'synthetic-proof' })
 const valid = () => Response.json({ valid: true })
 
+test.each([
+  {
+    stage: 'proof acquisition', before: [csrf], action: 'Повторить попытку',
+    failure: () => [Response.json({ code: 'SERVICE_UNAVAILABLE' }, { status: 503 })],
+  },
+  {
+    stage: 'proof rejection', before: [csrf, validate], action: 'Обновить защиту',
+    failure: () => [bootstrap(), Response.json({ code: 'CSRF_INVALID' }, { status: 403 })],
+  },
+])('manual recovery after $stage keeps the form hidden until validation', async ({ before, action, failure }) => {
+  const app = open('/activate', [
+    ...failure(), Response.json({ csrfToken: 'replacement' }), valid(),
+  ], 'synthetic-link')
+  const retry = await screen.findByRole('button', { name: action })
+  expect(screen.queryByLabelText(label)).toBeNull()
+  expect(app.paths).toEqual(before)
+  fireEvent.click(retry)
+  const input = await screen.findByLabelText<HTMLInputElement>(label)
+  expect(input.value.length).toBe(0)
+  expect(app.paths).toEqual([...before, csrf, validate])
+  expect(app.takeToken).toHaveBeenCalledTimes(1)
+})
+
 async function submit() {
   const input = await screen.findByLabelText<HTMLInputElement>(label)
   fireEvent.change(input, { target: { value: 'synthetic password phrase' } })
