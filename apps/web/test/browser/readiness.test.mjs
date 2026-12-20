@@ -48,6 +48,31 @@ test('outdated module before readiness is distinct from other 504 responses', as
   })
 })
 
+test('failed scripts expose only fixed categories and Chromium codes', async () => {
+  const result = await failure(page => {
+    for (const [path, errorText] of [
+      ['assets/providers-' + marker + '.js', 'net::ERR_CONNECTION_RESET'],
+      ['node_modules/' + marker, 'net::ERR_ABORTED'],
+      ['src/main.tsx', 'net::ERR_FAILED ' + marker],
+      [marker, marker],
+    ]) {
+      page.emit('requestfailed', {
+        resourceType: () => 'script',
+        url: () => origin + path + '?v=' + marker + '#token=' + marker,
+        failure: () => ({ errorText }),
+      })
+    }
+    throw new Error(marker)
+  })
+  expect(result.failedScripts).toBe(4)
+  expect(result.scripts).toEqual([
+    { source: 'providers', code: 'net::ERR_CONNECTION_RESET' },
+    { source: 'dependency', code: 'net::ERR_ABORTED' },
+    { source: '/src/main.tsx', code: 'unknown' },
+    { source: 'other', code: 'unknown' },
+  ])
+})
+
 test('a failed readiness request retains proxy evidence without exposing request data', async () => {
   const result = await failure((page, proxy, url) => {
     const request = { url: () => url, resourceType: () => 'fetch', response: async () => null }

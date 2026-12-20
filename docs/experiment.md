@@ -614,3 +614,23 @@ Moved the unchanged typography assertion to [grid.mjs](../apps/web/test/browser/
 ## Change 04 local catalog rerun
 
 The owner reported success. Local summary `verification-1797781549425.json` confirms all eight gates passed without skips on Windows with Node 22.24.0 on 2026-12-20 from 15:45:49 to 15:48:46 UTC. The working tree based on `865df78210f2a00a4f7ed8b6e1c8a4c556d62253` included the isolated Vite harness and catalog import fix. Digest `b8924139617c8f44c3366032c6e26761f8ee6f6ede938a5d1d5d973c53b25fd9` remained stable. Both `pnpm verify` and the Linux comparison of 20 approved PNGs exited 0. The owner authorized one commit and push of the tested changes to PR #4. Review the new hosted run before archive.
+
+## Change 04 hosted script failures
+
+Published `1370e147bd9883565eb073d31258a94925fc4e34` to draft PR #4. [Hosted verification](https://github.com/StanislavXmov/test_sdd/actions/runs/50646602833/job/156278510965) reported 228 passed and 2 failed. The throttled double-submit and blocked-font GRID journeys received HTTP 200 for the document but reported two and three failed script requests respectively. Neither emitted a readiness request or recorded a proxy forward, HTTP script error or outdated dependency response. The failure reason and affected module identities remain unknown. Investigate sanitized browser network failure codes before archive.
+
+## Change 04 browser serving modes
+
+The owner requested a fix for the hosted script failures. Five [browser journeys](../apps/api/test/e2e/browser.test.mjs) now serve the existing web build through Vite preview, reducing the number of JavaScript requests and avoiding runtime dependency optimization for those cases. The development proxy journey still uses the real Vite dev server through activation, lost-response recovery and reload. The [harness](../apps/web/smoke.mjs) checks the selected entry point. Both modes retain the loopback origin, trusted TLS, same-origin API proxy, headers and browser assertions. No retry or timeout changes.
+
+Script request failures at readiness and activation now include a bounded list of module categories and Chromium failure codes. A [synthetic test](../apps/web/test/browser/readiness.test.mjs) covers URL, query and fragment redaction. The previous run did not capture the underlying network error, so the cause is unconfirmed. No agent-run checks. Await owner-run full verification and separate authorization for commit and push to PR #4.
+
+## Change 04 route test synchronization
+
+The owner reported 230 of 231 tests passed. Only the jsdom root-to-activation case failed, with the old root status still visible. The 33 passing files included the browser journeys. Local summary `verification-1797782811143.json` records a failed workspace gate and skipped Linux comparison.
+
+The [navigation helper](../apps/web/test/integration/routes.test.tsx#L36) discarded the navigation promise. It now starts navigation inside React act, waits for the router commit after act can flush the render, then checks the resolved path. The original missing-link text and request count assertions remain unchanged. The log does not establish how long the lazy module took to load. No agent-run checks. Await owner-run full verification.
+
+## Change 04 experiment retrospective
+
+The owner judged the AI-assisted SDD process unsuccessful and requested a [detailed retrospective](sdd-retrospective.md). It distinguishes delivery failures, assistant-induced regressions, missing measurements and unresolved causes. It covers the three published CI failures through `1370e14` and eight retained local summaries. Token totals and active owner effort remain unavailable. Recommendations are proposals only. The report does not authorize implementation, publication, archive or a roadmap change.

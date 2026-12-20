@@ -24,7 +24,7 @@ The [development plugin](apps/web/local-https.ts) requires the exact HTTPS loopb
 
 If TLS setup fails, check that the ignored certificate and key exist, match, cover 127.0.0.1 and are within the certificate validity period. Reissue the pair with the mkcert command above when necessary. Chromium must trust the issuing authority. Never disable certificate checks or publish the key. Storybook and production builds do not need the development certificate.
 
-The [configuration tests](apps/web/test/integration/local-https.test.ts) inject missing or unusable material without changing local files. The [browser suite](apps/api/test/e2e/browser.test.mjs) sets its own APP_ORIGIN before API startup, provisioning and Vite startup. Keep ports 3000 and 5183 free. The suite uses a disposable database and the trusted local certificate.
+The [configuration tests](apps/web/test/integration/local-https.test.ts) inject missing or unusable material without changing local files. The [browser suite](apps/api/test/e2e/browser.test.mjs) sets its own APP_ORIGIN before API startup, provisioning and Vite startup. Keep ports 3000 and 5183 free. The suite uses a disposable database and the trusted local certificate. The development proxy case runs against Vite source modules. The other browser journeys serve `apps/web/dist` through Vite preview on the same trusted origin. Rebuild before standalone browser runs to include current changes.
 
 ## Account storage
 

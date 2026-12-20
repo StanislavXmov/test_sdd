@@ -28,12 +28,29 @@ export function observeReadiness(trace) {
   }
 }
 
+// Never return the raw path, query, fragment, credentials or browser message.
+export function scriptFailure(request) {
+  const path = new URL(request.url()).pathname
+  const code = request.failure()?.errorText
+  let source = 'other'
+  if (path === '/src/main.tsx' || path === '/src/app/providers.tsx' || path === '/@vite/client') source = path
+  else if (path.startsWith('/src/')) source = 'source'
+  else if (path.startsWith('/node_modules/')) source = 'dependency'
+  else if (path.startsWith('/assets/')) {
+    if (path.startsWith('/assets/index-')) source = 'entry'
+    else if (path.startsWith('/assets/providers-')) source = 'providers'
+    else if (path.startsWith('/assets/activate.lazy-')) source = 'activation'
+    else source = 'asset'
+  }
+  return { source, code: /^net::ERR_[A-Z0-9_]{1,64}$/.test(code) ? code : 'unknown' }
+}
+
 export async function openRoot(page, origin, trace) {
   const url = new URL(readyPath, origin).href
   const heading = page.getByRole('heading', { name: 'Переговорные' })
   const stats = {
     documents: [], scriptErrors: [], outdated: 0, failedScripts: 0, pageErrors: 0,
-    requested: 0, failed: 0, status: null, proxy: trace,
+    requested: 0, failed: 0, status: null, proxy: trace, scripts: [],
   }
   const listeners = {
     pageerror() { stats.pageErrors++ },
@@ -42,7 +59,10 @@ export async function openRoot(page, origin, trace) {
     },
     requestfailed(req) {
       if (req.url() === url) stats.failed++
-      if (req.resourceType() === 'script') stats.failedScripts++
+      if (req.resourceType() === 'script') {
+        stats.failedScripts++
+        if (stats.scripts.length < 8) stats.scripts.push(scriptFailure(req))
+      }
     },
     response(res) {
       const type = res.request().resourceType()

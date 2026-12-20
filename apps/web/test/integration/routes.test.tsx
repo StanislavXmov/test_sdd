@@ -34,7 +34,14 @@ function open(path: '/' | '/activate', responses: Response[], link = '') {
   const { element, client, router } = createApp(takeToken, history)
   render(element)
   async function navigate(to: '/' | '/activate') {
-    await act(async () => { void router.navigate({ to }) })
+    // TanStack resolves navigation after React acknowledges the new matches.
+    // Let act flush the render before waiting for that acknowledgement.
+    let committed!: Promise<void>
+    await act(async () => {
+      committed = router.navigate({ to })
+    })
+    await committed
+    expect(router.state.resolvedLocation?.pathname).toBe(to)
   }
   return { paths, client, takeToken, navigate }
 }

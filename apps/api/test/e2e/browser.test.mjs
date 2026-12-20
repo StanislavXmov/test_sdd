@@ -6,6 +6,7 @@ import {drizzle} from 'drizzle-orm/node-postgres'
 import {migrate} from 'drizzle-orm/node-postgres/migrator'
 import { createApi } from '../../dist/app.module.js'
 import { smoke } from '../../../web/smoke.mjs'
+import { scriptFailure } from '../../../web/test/browser/readiness.mjs'
 import { checkApplicationGrid, checkFocus } from '../../../web/test/browser/grid.mjs'
 import { withDatabase } from '../fixtures/database.mjs'
 import { artifactSnapshot, inspectAccount, inspectAudit } from '../fixtures/activation-evidence.mjs'
@@ -42,7 +43,10 @@ async function provision(runtime, pool) {
 
 async function openActivation(page, link) {
   // Keep only fixed labels, counts and status codes. Errors can include the link.
-  const trace = { phase: 'navigation', documents: 0, pageErrors: 0, moduleErrors: 0, csrf: [], validation: [] }
+  const trace = { phase: 'navigation', documents: 0, pageErrors: 0, moduleErrors: 0, csrf: [], validation: [], scripts: [] }
+  function onFailed(req) {
+    if (req.resourceType() === 'script' && trace.scripts.length < 8) trace.scripts.push(scriptFailure(req))
+  }
   function onError() { trace.pageErrors++ }
   function onResponse(response) {
     const type = response.request().resourceType()
@@ -52,6 +56,7 @@ async function openActivation(page, link) {
     if (path === '/api/security/csrf') trace.csrf.push(response.status())
     if (path === '/api/accounts/activation/validate') trace.validation.push(response.status())
   }
+  page.on('requestfailed', onFailed)
   page.on('pageerror', onError)
   page.on('response', onResponse)
   try {
@@ -71,6 +76,7 @@ async function openActivation(page, link) {
       : page.isClosed() ? 'closed' : 'unknown'
     throw new Error('Activation form did not open: ' + JSON.stringify({ ...trace, reason }))
   } finally {
+    page.off('requestfailed', onFailed)
     page.off('pageerror', onError)
     page.off('response', onResponse)
   }
@@ -305,7 +311,7 @@ test('synthetic CLI to HTTPS activation preserves privacy and rejects replay', a
   }
 }, 120000)
 
-test('browser loads the API through the development proxy', () => browserJourney(exerciseActivation), 120000)
+test('browser loads the API through the development proxy', () => browserJourney(exerciseActivation, { development: true }), 120000)
 
 test('CSRF renewal checks the link once and waits for a new password', () =>
   browserJourney(async (page, link) => {
