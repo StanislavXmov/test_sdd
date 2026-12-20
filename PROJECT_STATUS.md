@@ -1,6 +1,6 @@
 # Project status | Change 04 Apply, owner-run checks
 
-**Tasks 1.1–5.6, 6A.1–6A.7 and 6.1–6.4 complete (34/37).** The owner confirmed the [local GRID checks](docs/experiment.md#change-04-grid-handoff). Next is 7.1, the isolated terminal-to-HTTPS activation journey. Record the Linux PNG comparison separately during 7.2. Keep the original browser diagnostic log private.
+**Tasks 1.1–5.6, 6A.1–6A.7, 6.1–6.4 and 7.1 complete (35/37).** The owner confirmed the [isolated CLI and HTTPS checks](docs/experiment.md#change-04-isolated-handoff). Next is 7.2 covering full technical and security verification, including the outstanding Linux PNG comparison. Keep the original browser diagnostic log private.
 
 On `change/bootstrap-admin-account` the owner [approved ADR 0009 and the revised plan](docs/experiment.md#change-04-frontend-architecture-approval). HTTPS checkpoint `2dadcbe` follows [implementation checkpoint](docs/experiment.md#change-04-implementation-checkpoint) `cb616da` and planning commit `fbbe6d5`. Strict validation awaits the owner.
 

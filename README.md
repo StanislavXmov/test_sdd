@@ -128,6 +128,14 @@ From the workspace root, run `pnpm lint`, `pnpm typecheck` and `pnpm build` firs
 
 Run `pnpm exec vitest run apps/web/src apps/web/test scripts/web-boundaries.test.mjs` for frontend and boundary cases without Docker. Run `pnpm exec vitest run apps/api/test/e2e/browser.test.mjs` with the browser and database prerequisites for the full journeys. Use the Storybook commands above for the separate catalog.
 
+### Isolated administrator handoff
+
+After building, start Docker and keep ports 3000 and 5183 free. Use the [trusted local certificate](#local-https-and-origin-checks). Run the browser file once, without recording, tracing or concurrent report writers. To isolate the two CLI cases use `pnpm exec vitest run apps/api/test/e2e/browser.test.mjs -t "redirected CLI|synthetic CLI"`. Do not issue a link against the development database for this test.
+
+The positive case passes synthetic prompt answers to the production command handler and Nest CLI context in memory. It uses Chromium, Vite HTTPS, the real API and a disposable PostgreSQL instance. The negative case starts the compiled CLI with redirected streams. A successful interactive OS terminal session is outside this automated check.
+
+The [evidence fixture](apps/api/test/fixtures/activation-evidence.mjs) checks the pending, active and replayed records and their audit groups. The journey checks response headers, browser storage and diagnostic markers. It compares file metadata in test-results, playwright-report, coverage and debug.log during the test. This cannot cover external recorders or reporter output written after the test exits. Share only the command, revision, outcome and sanitized failure stage. Keep raw logs, URLs and credentials private.
+
 ## Verification
 
 Install Chromium with `pnpm exec playwright install chromium --only-shell`. Run `pnpm verify` for fresh lint, type checking, builds, Vitest, contract comparison, isolated PostgreSQL and Chromium tests. Stop development servers first to free ports 3000 and 5173. Tests use Docker and the pnpm store populated during installation. Run `pnpm lint`, `pnpm typecheck`, `pnpm build` and then `pnpm test` for individual checks. Tests use compiled API and contracts.

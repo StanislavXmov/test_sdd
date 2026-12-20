@@ -1,11 +1,14 @@
 import { afterEach,expect,test,vi } from 'vitest'
 import { randomBytes,randomUUID } from 'node:crypto'
+import { format, isDeepStrictEqual } from 'node:util'
+import { spawnSync } from 'node:child_process'
 import {drizzle} from 'drizzle-orm/node-postgres'
 import {migrate} from 'drizzle-orm/node-postgres/migrator'
 import { createApi } from '../../dist/app.module.js'
 import { smoke } from '../../../web/smoke.mjs'
 import { checkApplicationGrid, checkFocus } from '../../../web/test/browser/grid.mjs'
 import { withDatabase } from '../fixtures/database.mjs'
+import { artifactSnapshot, inspectAccount, inspectAudit } from '../fixtures/activation-evidence.mjs'
 import { createCli } from '../../dist/cli.module.js'
 import { BootstrapAdminService } from '../../dist/modules/accounts/index.js'
 import { administer } from '../../dist/terminal.js'
@@ -13,19 +16,27 @@ import { administer } from '../../dist/terminal.js'
 const browserOrigin = 'https://127.0.0.1:5183'
 afterEach(() => { vi.unstubAllEnvs() })
 
-async function provision(runtime) {
+async function provision(runtime, pool) {
   const context = await createCli(runtime)
   try {
-    const answers=['Alex','Test','alex@example.test','yes']
-    const links=[]
+    const answers=['SyntheticFirst','SyntheticLast',' ALEX@Example.test ','yes']
+    const output=[]
     const result=await administer('create',{
       interactive:true,
       ask:async()=>answers.shift(),
-      write:line=>{if(line.startsWith('https://')) links.push(line)},
+      write:line=>output.push(line),
     },context.get(BootstrapAdminService))
     expect(result).toBe(0)
-    expect(links).toHaveLength(1)
-    return links[0]
+    expect(answers.length).toBe(0)
+    expect(output.length).toBe(3)
+    expect(output[0] === 'Use a trusted terminal without session recording.').toBe(true)
+    const link = output[2]
+    const prefix = browserOrigin + '/activate#token='
+    expect(link.startsWith(prefix) && /^[\w-]{43}$/.test(link.slice(prefix.length))).toBe(true)
+    const pending = await inspectAccount(pool, link)
+    expect(output[1] === 'Deliver once through a trusted channel. Expires ' + pending.expires_at.toISOString()).toBe(true)
+    await inspectAudit(pool, pending, false)
+    return { link, pending }
   } finally {await context.close()}
 }
 
@@ -162,15 +173,14 @@ async function browserJourney(check, options) {
   const api = await createApi(runtime)
   try {
     await api.listen(3000, '127.0.0.1')
-    const link=await provision(runtime)
-    expect(link?.startsWith(browserOrigin + '/activate#token=')).toBe(true)
+    const { link, pending } = await provision(runtime, pool)
     await smoke(async page => {
       // Start counting after the root page has completed its own probe.
       let readinessRequests = 0
       page.on('request', request => {
         if (new URL(request.url()).pathname === '/api/health/ready') readinessRequests++
       })
-      await check(page, link)
+      await check(page, link, { pool, pending })
       expect(readinessRequests).toBe(0)
     }, options)
     expect((await pool.query("SELECT status FROM rooms.accounts")).rows).toEqual([{status:'ACTIVE'}])
@@ -180,6 +190,111 @@ async function browserJourney(check, options) {
   }
   })
 }
+
+test('redirected CLI process refuses creation before configuration or prompts', () => {
+  const result = spawnSync(process.execPath, ['apps/api/dist/cli.js', 'create'], {
+    env: { NODE_ENV: 'test' }, encoding: 'utf8', timeout: 10000, windowsHide: true,
+  })
+  expect(result.status).toBe(1)
+  expect(result.stdout === '').toBe(true)
+  expect(result.stderr.trim() === 'A trusted interactive terminal and a single command are required.').toBe(true)
+})
+
+test('synthetic CLI to HTTPS activation preserves privacy and rejects replay', async () => {
+  const before = artifactSnapshot()
+  const diagnostics = []
+  const serverOutput = []
+  const secrets = ['SyntheticFirst', 'SyntheticLast', 'alex@example.test', '#token=', '$argon2id$']
+  const spies = ['log', 'info', 'warn', 'error', 'debug'].map(method =>
+    vi.spyOn(console, method).mockImplementation((...args) => { serverOutput.push(format(...args)) }))
+  try {
+    await browserJourney(async (page, link, { pool, pending }) => {
+      const password = '  Ё ' + randomUUID() + '  '
+      secrets.push(new URL(link).hash.slice('#token='.length), password.trim(), process.env.CSRF_SIGNING_KEY,
+        process.env.RATE_LIMIT_KEY, pending.token_digest.toString('hex'))
+      const responses = []
+      page.on('console', message => diagnostics.push(message.text()))
+      page.on('pageerror', error => diagnostics.push(error.message))
+      page.on('request', request => diagnostics.push(request.url(), request.headers().referer ?? ''))
+      page.on('response', response => {
+        const path = new URL(response.url()).pathname
+        if (path === '/activate' || path.startsWith('/api/')) responses.push(response)
+      })
+
+      const input = await openActivation(page, link)
+      await checkActivationStorage(page)
+      expect(isDeepStrictEqual(await inspectAccount(pool, link), pending), 'Validation changed pending state').toBe(true)
+      await inspectAudit(pool, pending, false)
+      const [cookie] = await page.context().cookies()
+      secrets.push(cookie.value)
+      expect(cookie.sameSite === 'Strict' && cookie.path === '/' && cookie.domain === '127.0.0.1').toBe(true)
+      try {
+        await input.fill(password)
+        await input.press('Enter')
+      } catch {
+        throw new Error('Synthetic password submission failed')
+      }
+      await page.getByRole('heading', { name: 'Учётная запись активирована' }).waitFor()
+      await checkActivationStorage(page)
+      const active = await inspectAccount(pool, link, password)
+      expect(active.id === pending.id && active.token_id === pending.token_id &&
+        active.expires_at.getTime() === pending.expires_at.getTime()).toBe(true)
+      await inspectAudit(pool, active, false)
+
+      // Leave the cleaned /activate document first. A fragment-only navigation
+      // would skip startup and never exercise the server's replay check.
+      await page.goto('about:blank')
+      try {
+        await page.goto(link)
+      } catch {
+        throw new Error('Synthetic replay navigation failed')
+      }
+      await page.getByText(/Ссылка недействительна или срок её действия истёк/).waitFor()
+      expect(await input.count()).toBe(0)
+      await checkActivationStorage(page)
+      expect(isDeepStrictEqual(await inspectAccount(pool, link, password), active), 'Replay changed active state').toBe(true)
+      await inspectAudit(pool, active, true)
+      const counters = await pool.query('SELECT scope, key_digest FROM rooms.rate_limit_counters')
+      expect(counters.rows.map(row => row.scope).sort()).toEqual(['activate', 'validate'])
+      for (const row of counters.rows) secrets.push(row.key_digest.toString('hex'))
+
+      const load = ['GET /activate 200', 'GET /api/security/csrf 200']
+      const sequence = []
+      for (const response of responses) {
+        const request = response.request()
+        // Chromium can add Origin after Playwright's initial headers() snapshot.
+        const headers = await request.allHeaders()
+        const url = new URL(response.url())
+        const step = 'Response ' + (sequence.length + 1)
+        expect(url.origin === browserOrigin && !url.search && !url.hash, step + ' origin or URL').toBe(true)
+        expect(response.headers()['cache-control'] === 'no-store', step + ' cache policy').toBe(true)
+        expect(!headers.referer, step + ' referrer').toBe(true)
+        if (url.pathname === '/activate') {
+          expect(response.headers()['referrer-policy'] === 'no-referrer').toBe(true)
+        } else if (request.method() === 'POST') {
+          expect(Boolean(headers.origin), step + ' missing Origin').toBe(true)
+          expect(headers.origin === browserOrigin, step + ' Origin mismatch').toBe(true)
+          const proof = headers['x-csrf-token']
+          expect(Boolean(proof), step + ' missing CSRF proof').toBe(true)
+          secrets.push(proof)
+          expect(await response.headerValue('set-cookie') === null).toBe(true)
+        }
+        sequence.push(request.method() + ' ' + url.pathname + ' ' + response.status())
+      }
+      expect(isDeepStrictEqual(sequence, [
+        ...load, 'POST /api/accounts/activation/validate 200', 'POST /api/accounts/activate 204',
+        ...load, 'POST /api/accounts/activation/validate 400',
+      ]), 'Unexpected activation request sequence').toBe(true)
+    })
+    const server = serverOutput.join('\n').toLowerCase()
+    const browser = diagnostics.join('\n').toLowerCase()
+    expect([...secrets, '127.0.0.1'].some(value => server.includes(value.toLowerCase())), 'Server diagnostics').toBe(false)
+    expect(secrets.some(value => browser.includes(value.toLowerCase())), 'Browser diagnostics and URLs').toBe(false)
+    expect(isDeepStrictEqual(artifactSnapshot(), before), 'Test artifacts changed').toBe(true)
+  } finally {
+    for (const spy of spies) spy.mockRestore()
+  }
+}, 120000)
 
 test('browser loads the API through the development proxy', () => browserJourney(exerciseActivation), 120000)
 
